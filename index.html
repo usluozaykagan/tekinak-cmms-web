@@ -36,7 +36,7 @@
   <!-- SheetJS for authentic Microsoft Excel (.xlsx) Generation -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <!-- 10 İSG Kontrol Listesi Şablonu (136 Konu Başlığı, 1.347 Madde) -->
-  <script src="isg_checklist_templates.js?v=40"></script>
+  <script src="isg_checklist_templates.js?v=41"></script>
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -343,9 +343,9 @@
         </div>
 
         <div class="pt-3 text-center border-t border-slate-100 flex flex-col items-center justify-center gap-2">
-          <a href="app-release.apk?v=40" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
+          <a href="app-release.apk?v=41" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
             <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span id="loginApkBtnText">Android APK İndir (v1.7.1)</span>
+            <span id="loginApkBtnText">Android APK İndir (v1.7.2)</span>
           </a>
           <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -396,15 +396,15 @@
         </div>
 
         <!-- Android APK İndir Butonu (Tüm Kullanıcılar Görür) -->
-        <a href="app-release.apk?v=40" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
+        <a href="app-release.apk?v=41" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
           <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topApkBtnText">APK İndir (v1.7.1)</span>
+          <span id="topApkBtnText">APK İndir (v1.7.2)</span>
         </a>
 
         <!-- Mobil Sürüm Yönetimi Butonu (Sadece usluozaykagan@gmail.com için görünür) -->
         <button id="topAppVersionBtn" onclick="openAppVersionModal()" style="display: none;" class="hidden items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-600/70 hover:bg-emerald-600 text-white border border-emerald-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Firebase Mobil Sürüm Kontrolü ve Güncelleme">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topVersionBadgeText">Sürüm: v1.7.1</span>
+          <span id="topVersionBadgeText">Sürüm: v1.7.2</span>
         </button>
 
         <!-- Saha Chatbox Butonu (Badged) -->
@@ -495,11 +495,11 @@
         </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold text-blue-950">
-              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.1</span>
-              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.1 (Kod: 40)</span>
+              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.2</span>
+              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.2 (Kod: 41)</span>
             </div>
             <div id="webUpdateBannerSummary" class="text-[11px] text-slate-600 mt-0.5 break-words">
-              İSG sayfasına yetkilendirmeli ve fotoğraflı resmi Uygunsuzluk Bildirimi (FR-İSG-UYG) sekmesi eklendi!
+              İSG Uygunsuzluk Bildirimi fotoğraf yükleme düzeltildi ve sayfa düzeni optimize edildi!
             </div>
           </div>
         </div>
@@ -507,9 +507,9 @@
           <button type="button" onclick="toggleWebUpdateChangelog()" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-blue-800 border border-blue-200 rounded-lg font-bold text-[11px] transition">
             Yenilikler
           </button>
-          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=40" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
+          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=41" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.1)</span>
+            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.2)</span>
           </a>
         <button type="button" onclick="dismissWebUpdateBanner()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg" title="Bu sürüm için gizle">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -1639,10 +1639,15 @@
 
       <!-- ALT SEKME 2: İSG UYGUNSUZLUK BİLDİRİMİ (FR-İSG-UYG) -->
       <div id="isgNonconformitySubPane" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 custom-shadow flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-          <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-            <input type="text" id="isgUygSearchInput" oninput="renderIsgNonconformityList()" placeholder="Kayıt no, başlık, bölüm, tespit yeri veya bildiren ara..." class="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-rose-600">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 custom-shadow space-y-2.5">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="isgUygSearchInput" oninput="renderIsgNonconformityList()" placeholder="Kayıt no, başlık, bölüm, tespit yeri veya bildiren ara..." class="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-rose-600 bg-slate-50 focus:bg-white transition">
+            </div>
+            <select id="isgUygDeptFilter" onchange="renderIsgNonconformityList()" class="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-slate-50 focus:bg-white font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#1E3A8A]">
+              <option value="">Tüm Bölümler</option>
+            </select>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <button type="button" onclick="setIsgUygFilterMode('ALL')" id="isgUygFilter_ALL" class="px-3 py-1.5 rounded-lg font-bold bg-[#1E3A8A] text-white transition">Tümü</button>
@@ -2033,7 +2038,7 @@
         <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
           <div class="flex items-center gap-1.5 font-semibold text-slate-700">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            <span id="profSystemVersionText">Sistem Sürümü: v1.7.1</span>
+            <span id="profSystemVersionText">Sistem Sürümü: v1.7.2</span>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Güncel ✓</span>
         </div>
@@ -2799,8 +2804,8 @@
         <div>
           <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Aktif Firebase Sürümü</div>
           <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2" id="verModalCurrentBadge">
-            <span id="verModalVersionName">v1.7.1</span>
-            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 40</span>
+            <span id="verModalVersionName">v1.7.2</span>
+            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 41</span>
           </div>
         </div>
         <div class="text-right text-[11px] text-emerald-700">
@@ -2813,18 +2818,18 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Kodu (Build Code) *</label>
-            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 41" min="1">
+            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 42" min="1">
             <span class="text-[10px] text-slate-400">Yeni sürüm için kod mevcut koddan büyük olmalıdır</span>
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Adı (Version Name) *</label>
-            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.1">
+            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.2">
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Güncelleme Bildirim Başlığı *</label>
-          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.1)">
+          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.2)">
         </div>
 
         <div>
@@ -2843,9 +2848,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t">
-          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.1 (Kod: 40) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
+          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.2 (Kod: 41) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>Mevcut APK ile Eşitle (v1.7.1 - Kod: 40)</span>
+            <span>Mevcut APK ile Eşitle (v1.7.2 - Kod: 41)</span>
           </button>
           <div class="flex gap-2">
             <button type="button" onclick="closeModal('modalAppVersion')" class="px-4 py-2 border rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Kapat</button>
@@ -3169,6 +3174,17 @@
       </div>
     </div>
     <div id="isgUygModalBody" class="flex-1 min-h-0 overflow-auto bg-slate-200 p-3 sm:p-5"></div>
+    <div id="isgUygModalFooter" class="shrink-0 bg-white border-t border-slate-300 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-inner">
+      <div id="isgUygFooterStatus" class="text-[11px] font-semibold text-slate-600">FR-İSG-UYG • Fotoğraflar yüksek netlikle buluta kaydedilir</div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="printIsgNonconformityPdf()" class="px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-xs flex items-center gap-1.5">
+          <i data-lucide="printer" class="w-4 h-4"></i> Yazdır / PDF
+        </button>
+        <button type="button" id="btnSaveIsgUygDocFooter" onclick="saveIsgNonconformityDoc()" class="px-4 py-2 rounded-lg bg-[#1E3A8A] hover:bg-blue-900 text-white font-extrabold text-xs flex items-center gap-1.5 shadow">
+          <i data-lucide="save" class="w-4 h-4"></i> Evrakı Kaydet
+        </button>
+      </div>
+    </div>
     <input type="file" id="isgUygGalleryInput" accept="image/*" multiple class="hidden" onchange="handleIsgUygPhotoSelected(event)">
     <input type="file" id="isgUygCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleIsgUygPhotoSelected(event)">
   </div>
@@ -7101,11 +7117,11 @@
             window.currentAppVersion = data;
             renderAppVersionBadge();
 
-            // Sürüm kodu 40'tan küçükse yalnızca Master oturumda otomatik olarak v1.7.1 (Kod: 40)'a yükselt
+            // Sürüm kodu 41'den küçükse yalnızca Master oturumda otomatik olarak v1.7.2 (Kod: 41)'e yükselt
             const verCodeNum = Number(data.versionCode || 0);
-            if (isMasterNow && verCodeNum < 40 && !hasAutoSyncedV39) {
+            if (isMasterNow && verCodeNum < 41 && !hasAutoSyncedV39) {
               hasAutoSyncedV39 = true;
-              console.log("Firestore app_version sürüm kodu 40 (v1.7.1) olarak otomatik eşitleniyor...");
+              console.log("Firestore app_version sürüm kodu 41 (v1.7.2) olarak otomatik eşitleniyor...");
               seedInitialAppVersionInFirebase();
             }
           } else if (isMasterNow && !hasAutoSyncedV39) {
@@ -17873,18 +17889,18 @@
 
     function renderAppVersionBadge() {
       const v = window.currentAppVersion || {
-        versionName: "1.7.1",
-        versionCode: 40,
+        versionName: "1.7.2",
+        versionCode: 41,
         releaseDate: "2026-11-28",
-        title: "Tekinak CMMS v1.7.1",
+        title: "Tekinak CMMS v1.7.2",
         changelog: [
-          "İSG sayfasına yetkilendirmeli ve fotoğraflı resmi Uygunsuzluk Bildirimi (FR-İSG-UYG) sekmesi eklendi.",
-          "Ekip yetkilendirme panelinden istenen tüm personellere İSG Uygunsuzluk Bildirimi (Gör / Düzenle) izni verilebilir.",
-          "Kamera ve galeri ile çoklu HD fotoğraf yükleme, DÖF takibi, dijital imza ve resmi A4 Yazdır / PDF çıktısı eklendi (v1.7.1 - Kod: 40)."
+          "İSG Uygunsuzluk Bildirimi ekranındaki fotoğraf yükleme hatası giderildi; kamera, galeri ve sürükle-bırak ile hızlı önizleme ve tam ekran büyütme eklendi.",
+          "Mobil fotoğraf önizlemeleri asenkron küçük görsel çözme ile hızlandırıldı, yedek galeri seçici ve klavye/alt çubuk uyumu geliştirildi.",
+          "Açılır-kapanır DÖF bölümü, sabit alt kaydetme çubuğu ve bölüm filtresi ile sayfa düzeni optimize edildi (v1.7.2 - Kod: 41)."
         ]
       };
-      const vName = v.versionName || "1.7.1";
-      const vCode = Number(v.versionCode || 40);
+      const vName = v.versionName || "1.7.2";
+      const vCode = Number(v.versionCode || 41);
       const localApkHref = `app-release.apk?v=${vCode}`;
 
       const badgeText = document.getElementById("topVersionBadgeText");
@@ -17943,7 +17959,7 @@
     };
 
     window.dismissWebUpdateBanner = function() {
-      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 40);
+      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 41);
       localStorage.setItem("tekinak_dismissed_ver_" + vCode, "1");
       const banner = document.getElementById("webAppUpdateBanner");
       if (banner) banner.classList.add("hidden");
@@ -17952,17 +17968,17 @@
     async function seedInitialAppVersionInFirebase() {
       try {
         const initialData = {
-          versionCode: 40,
-          versionName: "1.7.1",
-          releaseTag: "v1.7.1",
+          versionCode: 41,
+          versionName: "1.7.2",
+          releaseTag: "v1.7.2",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.1",
+          title: "Tekinak CMMS v1.7.2",
           changelog: [
-            "İSG sayfasına 'Uygunsuzluk Bildirimi' alt sekmesi ve resmi FR-İSG-UYG Uygunsuzluk Bildirim & Düzeltici Faaliyet Evrakı eklendi.",
-            "Personel & Yetki paneline 'Uygunsuzluk Bildirimi' alt sayfa yetkisi eklendi; yetkilendirilen her personel fotoğraf yükleyerek resmi evrak açabilir.",
-            "Dijital imza, DÖF takibi, canlı bildirimler ve A4 Yazdır / PDF çıktısı mobil ve web arasında eşitlendi (v1.7.1 - Kod: 40)."
+            "İSG Uygunsuzluk Bildirimi ekranındaki fotoğraf yükleme hatası giderildi; kamera, galeri ve sürükle-bırak ile hızlı önizleme ve tam ekran büyütme eklendi.",
+            "Mobil fotoğraf önizlemeleri asenkron küçük görsel çözme ile hızlandırıldı, yedek galeri seçici ve klavye/alt çubuk uyumu geliştirildi.",
+            "Açılır-kapanır DÖF bölümü, sabit alt kaydetme çubuğu ve bölüm filtresi ile sayfa düzeni optimize edildi (v1.7.2 - Kod: 41)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -17981,10 +17997,10 @@
         alert("⛔ Yetkisiz İşlem: Mobil sürüm güncelleme yönetimi yalnızca usluozaykagan@gmail.com hesabına tanımlıdır.");
         return;
       }
-      const v = window.currentAppVersion || { versionCode: 40, versionName: "1.7.1", title: "Tekinak CMMS v1.7.1", apkUrl: "", changelog: [] };
-      document.getElementById("verFormCode").value = v.versionCode || 40;
-      document.getElementById("verFormName").value = v.versionName || "1.7.1";
-      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.1"})`;
+      const v = window.currentAppVersion || { versionCode: 41, versionName: "1.7.2", title: "Tekinak CMMS v1.7.2", apkUrl: "", changelog: [] };
+      document.getElementById("verFormCode").value = v.versionCode || 41;
+      document.getElementById("verFormName").value = v.versionName || "1.7.2";
+      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.2"})`;
       document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk";
       document.getElementById("verFormChangelog").value = (v.changelog && v.changelog.length) ? v.changelog.join("\n") : "Yeni bakım özellikleri ve performans iyileştirmeleri eklendi.";
       document.getElementById("modalAppVersion").classList.remove("hidden");
@@ -18009,7 +18025,7 @@
         return;
       }
       if (!name) {
-        alert("Lütfen sürüm adı giriniz (örn: 1.7.1).");
+        alert("Lütfen sürüm adı giriniz (örn: 1.7.2).");
         return;
       }
 
@@ -18069,17 +18085,17 @@
       }
       try {
         const payload = {
-          versionCode: 40,
-          versionName: "1.7.1",
-          releaseTag: "v1.7.1",
+          versionCode: 41,
+          versionName: "1.7.2",
+          releaseTag: "v1.7.2",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.1",
+          title: "Tekinak CMMS v1.7.2",
           changelog: [
-            "İSG sayfasına 'Uygunsuzluk Bildirimi' alt sekmesi ve resmi FR-İSG-UYG Uygunsuzluk Bildirim & Düzeltici Faaliyet Evrakı eklendi.",
-            "Personel & Yetki paneline 'Uygunsuzluk Bildirimi' alt sayfa yetkisi eklendi; yetkilendirilen her personel fotoğraf yükleyerek resmi evrak açabilir.",
-            "Dijital imza, DÖF takibi, canlı bildirimler ve A4 Yazdır / PDF çıktısı mobil ve web arasında eşitlendi (v1.7.1 - Kod: 40)."
+            "İSG Uygunsuzluk Bildirimi ekranındaki fotoğraf yükleme hatası giderildi; kamera, galeri ve sürükle-bırak ile hızlı önizleme ve tam ekran büyütme eklendi.",
+            "Mobil fotoğraf önizlemeleri asenkron küçük görsel çözme ile hızlandırıldı, yedek galeri seçici ve klavye/alt çubuk uyumu geliştirildi.",
+            "Açılır-kapanır DÖF bölümü, sabit alt kaydetme çubuğu ve bölüm filtresi ile sayfa düzeni optimize edildi (v1.7.2 - Kod: 41)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -18088,7 +18104,7 @@
         window.currentAppVersion = payload;
         renderAppVersionBadge();
         closeModal("modalAppVersion");
-        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.1 (Kod: 40) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
+        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.2 (Kod: 41) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
       } catch (err) {
         alert("Eşitleme hatası: " + err.message);
       }
@@ -21821,6 +21837,7 @@
       }
       return s;
     }
+    window.resolveIsgPhotoUri = resolveIsgPhotoSrc;
 
     async function loadIsgFormPhotosWeb(formId) {
       if (!formId) return 0;
@@ -22287,7 +22304,7 @@
           docObj.managerSignature = pngUri;
           if (!docObj.managerName && window.currentUser) docObj.managerName = window.currentUser.displayName || "";
         }
-        window.renderIsgNonconformityDocBody();
+        window.renderIsgNonconformityDocBody(true);
         return;
       }
       if (!f.signatures) f.signatures = {};
@@ -22796,13 +22813,12 @@
       }
     };
 
-    // Yüksek Netlik (Full HD 1920px, %90 JPEG) — her fotoğraf kendi isg_form_photos belgesine kaydedildiği için netlik bozulmaz
-    function compressIsgFileToDataUri(file, maxSide = 1920, quality = 0.90) {
+    // Yüksek Netlik (Full HD, hızlı createObjectURL + FileReader yedeği) — her fotoğraf ayrı isg_form_photos belgesine kaydedilir
+    function compressIsgFileToDataUri(file, maxSide = 1600, quality = 0.86) {
       return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = function(ev) {
-          const img = new Image();
-          img.onload = function() {
+        if (!file) { resolve(null); return; }
+        const drawAndCompress = (img, cleanupFn) => {
+          try {
             const origW = img.naturalWidth || img.width || 1;
             const origH = img.naturalHeight || img.height || 1;
             let side = maxSide;
@@ -22816,19 +22832,50 @@
               const ctx = canvas.getContext("2d");
               ctx.imageSmoothingEnabled = true;
               ctx.imageSmoothingQuality = "high";
+              ctx.fillStyle = "#FFFFFF";
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
               ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
               uri = canvas.toDataURL("image/jpeg", q);
-              if (uri.length <= 740000) break;
-              if (q > 0.78) q = Math.max(0.76, q - 0.06);
-              else side = Math.round(side * 0.85);
+              if (uri.length <= 720000) break;
+              if (q > 0.72) q = Math.max(0.70, q - 0.06);
+              else side = Math.round(side * 0.84);
             }
+            if (cleanupFn) cleanupFn();
             resolve(uri || null);
-          };
-          img.onerror = () => resolve(null);
-          img.src = ev.target.result;
+          } catch (_) {
+            if (cleanupFn) cleanupFn();
+            resolve(null);
+          }
         };
-        reader.onerror = () => resolve(null);
-        reader.readAsDataURL(file);
+
+        const runFileReaderFallback = () => {
+          try {
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+              const img = new Image();
+              img.onload = () => drawAndCompress(img, null);
+              img.onerror = () => resolve(null);
+              img.src = ev.target.result;
+            };
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(file);
+          } catch (_) {
+            resolve(null);
+          }
+        };
+
+        try {
+          const objUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => drawAndCompress(img, () => { try { URL.revokeObjectURL(objUrl); } catch (_) {} });
+          img.onerror = () => {
+            try { URL.revokeObjectURL(objUrl); } catch (_) {}
+            runFileReaderFallback();
+          };
+          img.src = objUrl;
+        } catch (_) {
+          runFileReaderFallback();
+        }
       });
     }
 
@@ -24467,6 +24514,14 @@
       setText("isgUygKpiClosed", closedCount);
 
       const q = (document.getElementById("isgUygSearchInput")?.value || "").trim().toLowerCase();
+      const deptSel = document.getElementById("isgUygDeptFilter");
+      const activeDept = deptSel ? String(deptSel.value || "").trim() : "";
+      if (deptSel) {
+        const depts = Array.from(new Set(all.map(r => String(r.department || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b, "tr"));
+        const prev = deptSel.value;
+        deptSel.innerHTML = `<option value="">Tüm Bölümler (${depts.length})</option>` +
+          depts.map(d => `<option value="${escapeHtml(d)}" ${d === prev ? "selected" : ""}>${escapeHtml(d)}</option>`).join("");
+      }
       const mode = window.isgUygState.filterMode || "ALL";
       const myIds = new Set([cur.userId, cur.id, cur.username, cur.email].map(x => String(x || "").trim().toLowerCase()).filter(Boolean));
 
@@ -24481,6 +24536,7 @@
             myIds.has(String(r.responsibleUid || "").trim().toLowerCase());
           if (!mine) return false;
         }
+        if (activeDept && String(r.department || "").trim() !== activeDept) return false;
         if (!q) return true;
         return [r.docNo, r.title, r.description, r.department, r.location, r.category, r.reporterName, r.responsibleName, r.riskLevel]
           .some(v => String(v || "").toLowerCase().includes(q));
@@ -24502,9 +24558,15 @@
         const st = String(r.status || "OPEN").toUpperCase();
         const stLabel = ISG_UYG_STATUS_LABELS[st] || "Açık";
         const photoCount = (Array.isArray(r.photos) ? r.photos.length : 0) + (Array.isArray(r.closurePhotos) ? r.closurePhotos.length : 0);
-        const isCriticalOpen = st !== "CLOSED" && String(r.riskLevel || "").toUpperCase().includes("KRİT");
+        const rlUp = String(r.riskLevel || "ORTA").toUpperCase();
+        const accentBar = st === "CLOSED" ? "border-l-emerald-600"
+          : rlUp.includes("KRİT") ? "border-l-rose-600"
+          : rlUp.includes("YÜK") ? "border-l-orange-500"
+          : rlUp.includes("DÜŞ") ? "border-l-emerald-500"
+          : "border-l-amber-500";
+        const isCriticalOpen = st !== "CLOSED" && rlUp.includes("KRİT");
         return `
-          <div class="bg-white rounded-2xl border ${isCriticalOpen ? "border-rose-400 ring-1 ring-rose-200" : "border-slate-200"} p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+          <div class="bg-white rounded-2xl border border-l-4 ${accentBar} ${isCriticalOpen ? "border-rose-400 ring-1 ring-rose-200" : "border-slate-200"} p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
             <div class="space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -24539,6 +24601,19 @@
       }).join("");
       lucide.createIcons();
     };
+
+    function updateIsgUygFooterStatus(customMsg = "") {
+      const docObj = window.isgUygState.activeDoc;
+      const el = document.getElementById("isgUygFooterStatus");
+      if (!el || !docObj) return;
+      if (customMsg) {
+        el.innerHTML = `<span class="text-[#1E3A8A] font-bold">${escapeHtml(customMsg)}</span>`;
+        return;
+      }
+      const evCount = Array.isArray(docObj.photos) ? docObj.photos.length : 0;
+      const clCount = Array.isArray(docObj.closurePhotos) ? docObj.closurePhotos.length : 0;
+      el.textContent = `${docObj.docNo || "FR-İSG-UYG"} • ${evCount} Kanıt + ${clCount} Kapanış Fotoğrafı`;
+    }
 
     window.openIsgNonconformityModal = async function(docId) {
       if (!window.currentUser) return;
@@ -24586,13 +24661,25 @@
           createdAtMillis: now
         };
       }
+      const hasDof = Boolean(
+        rec.rootCause || rec.correctiveAction || rec.responsibleName ||
+        rec.dueDate || rec.closureNotes || (rec.closurePhotos && rec.closurePhotos.length > 0) ||
+        (rec.status && String(rec.status).toUpperCase() !== "OPEN")
+      );
       window.isgUygState.activeDoc = rec;
+      window.isgUygState.processingTarget = null;
+      window.isgUygState.dofExpanded = Boolean(rec.id && (canEditIsgUygDofWeb(rec, cur) || hasDof));
       document.getElementById("modalIsgNonconformityDoc")?.classList.remove("hidden");
-      window.renderIsgNonconformityDocBody();
+      window.renderIsgNonconformityDocBody(false);
       if (rec.id) {
         const loaded = await loadIsgFormPhotosWeb(rec.id);
-        if (loaded > 0) window.renderIsgNonconformityDocBody();
+        if (loaded > 0) window.refreshIsgUygPhotoStrips();
       }
+    };
+
+    window.toggleIsgUygDofSection = function() {
+      window.isgUygState.dofExpanded = !window.isgUygState.dofExpanded;
+      window.renderIsgNonconformityDocBody(true);
     };
 
     window.updateIsgUygField = function(field, value) {
@@ -24607,16 +24694,25 @@
     window.setIsgUygRisk = function(lvl) {
       if (!window.isgUygState.activeDoc || !canEditIsgUygReportWeb(window.isgUygState.activeDoc)) return;
       window.isgUygState.activeDoc.riskLevel = lvl;
-      window.renderIsgNonconformityDocBody();
+      window.renderIsgNonconformityDocBody(true);
     };
 
     window.setIsgUygStatus = function(st) {
       if (!window.isgUygState.activeDoc || !canEditIsgUygDofWeb(window.isgUygState.activeDoc)) return;
       window.isgUygState.activeDoc.status = st;
-      window.renderIsgNonconformityDocBody();
+      window.renderIsgNonconformityDocBody(true);
     };
 
     window.triggerIsgUygPhotoUpload = function(target, useCamera) {
+      const docObj = window.isgUygState.activeDoc;
+      if (!docObj) return;
+      const listKey = target === "CLOSURE" ? "closurePhotos" : "photos";
+      const maxLimit = target === "CLOSURE" ? 6 : 8;
+      const curLen = Array.isArray(docObj[listKey]) ? docObj[listKey].length : 0;
+      if (curLen >= maxLimit) {
+        alert(`Bu alana en fazla ${maxLimit} fotoğraf eklenebilir.`);
+        return;
+      }
       window.isgUygState.photoTarget = target;
       const input = document.getElementById(useCamera ? "isgUygCameraInput" : "isgUygGalleryInput");
       if (input) {
@@ -24625,11 +24721,31 @@
       }
     };
 
+    window.handleIsgUygPhotoDrop = async function(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.currentTarget?.classList?.remove("ring-2", "ring-[#1E3A8A]", "bg-blue-50");
+      const files = Array.from(event.dataTransfer?.files || []).filter(f => f && (!f.type || f.type.startsWith("image/")));
+      if (files.length === 0) return;
+      await window.processIsgUygPhotoFiles(files, target);
+    };
+
     window.handleIsgUygPhotoSelected = async function(event) {
-      const files = Array.from(event?.target?.files || []);
-      const docObj = window.isgUygState.activeDoc;
-      if (!docObj || files.length === 0) return;
+      const input = event?.target;
+      const files = Array.from(input?.files || []);
       const target = window.isgUygState.photoTarget || "EVIDENCE";
+      try {
+        if (files.length > 0) {
+          await window.processIsgUygPhotoFiles(files, target);
+        }
+      } finally {
+        if (input) input.value = "";
+      }
+    };
+
+    window.processIsgUygPhotoFiles = async function(files, target = "EVIDENCE") {
+      const docObj = window.isgUygState.activeDoc;
+      if (!docObj || !Array.isArray(files) || files.length === 0) return;
       const listKey = target === "CLOSURE" ? "closurePhotos" : "photos";
       const maxLimit = target === "CLOSURE" ? 6 : 8;
       if (!Array.isArray(docObj[listKey])) docObj[listKey] = [];
@@ -24638,11 +24754,56 @@
         alert(`Bu alana en fazla ${maxLimit} fotoğraf eklenebilir.`);
         return;
       }
-      for (const file of files.slice(0, remaining)) {
-        const uri = await compressIsgFileToDataUri(file, 1920, 0.90);
-        if (uri) docObj[listKey].push(uri);
+
+      window.isgUygState.processingTarget = target;
+      window.refreshIsgUygPhotoStrips();
+      updateIsgUygFooterStatus("⏳ Fotoğraflar işleniyor, lütfen bekleyin...");
+
+      let addedCount = 0;
+      let failedCount = 0;
+      try {
+        for (const file of files.slice(0, remaining)) {
+          try {
+            const uri = await compressIsgFileToDataUri(file, 1600, 0.86);
+            if (uri) {
+              docObj[listKey].push(uri);
+              addedCount++;
+            } else {
+              failedCount++;
+            }
+          } catch (_) {
+            failedCount++;
+          }
+        }
+      } finally {
+        window.isgUygState.processingTarget = null;
+        window.refreshIsgUygPhotoStrips();
+        if (addedCount > 0) {
+          updateIsgUygFooterStatus(`✅ ${addedCount} fotoğraf eklendi (${docObj[listKey].length}/${maxLimit})`);
+          setTimeout(() => updateIsgUygFooterStatus(), 2500);
+        } else {
+          updateIsgUygFooterStatus();
+          if (failedCount > 0) {
+            alert("Seçilen fotoğraf dosyası okunamadı. Lütfen JPG/PNG/WebP formatında bir görsel seçin.");
+          }
+        }
       }
-      window.renderIsgNonconformityDocBody();
+    };
+
+    window.openIsgUygPhotoLightbox = function(target, startIdx = 0) {
+      const docObj = window.isgUygState.activeDoc;
+      if (!docObj) return;
+      const listKey = target === "CLOSURE" ? "closurePhotos" : "photos";
+      const labelPrefix = target === "CLOSURE" ? "Kapanış Fotoğrafı #" : "Kanıt Fotoğrafı #";
+      const arr = Array.isArray(docObj[listKey]) ? docObj[listKey] : [];
+      const items = arr.map((raw, i) => ({
+        src: resolveIsgPhotoSrc(raw),
+        caption: `${docObj.docNo || "FR-İSG-UYG"} • ${labelPrefix}${i + 1}`,
+        subCaption: docObj.title || docObj.category || ""
+      })).filter(x => x.src);
+      if (items.length > 0 && typeof window.openImageGalleryModal === "function") {
+        window.openImageGalleryModal(items, startIdx);
+      }
     };
 
     window.removeIsgUygPhoto = function(target, idx) {
@@ -24651,7 +24812,8 @@
       const listKey = target === "CLOSURE" ? "closurePhotos" : "photos";
       if (Array.isArray(docObj[listKey])) {
         docObj[listKey].splice(idx, 1);
-        window.renderIsgNonconformityDocBody();
+        window.refreshIsgUygPhotoStrips();
+        updateIsgUygFooterStatus();
       }
     };
 
@@ -24660,21 +24822,73 @@
       if (!docObj) return;
       if (which === "reporter") docObj.reporterSignature = "";
       if (which === "manager") docObj.managerSignature = "";
-      window.renderIsgNonconformityDocBody();
+      window.renderIsgNonconformityDocBody(true);
     };
 
-    window.renderIsgNonconformityDocBody = function() {
+    function buildIsgUygPhotoStripHtml(list, target, canEdit, maxLimit) {
+      const arr = Array.isArray(list) ? list : [];
+      const isBusy = window.isgUygState.processingTarget === target;
+      return `
+        <div class="space-y-2.5"
+             ${canEdit ? `ondragover="event.preventDefault(); this.classList.add('ring-2','ring-[#1E3A8A]','bg-blue-50');" ondragleave="this.classList.remove('ring-2','ring-[#1E3A8A]','bg-blue-50');" ondrop="handleIsgUygPhotoDrop(event, '${target}')"` : ""}>
+          ${canEdit && arr.length < maxLimit ? `
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" ${isBusy ? "disabled" : ""} onclick="triggerIsgUygPhotoUpload('${target}', true)" class="px-3.5 py-2 rounded-lg bg-[#1E3A8A] hover:bg-blue-900 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition">📷 Anlık Çek</button>
+              <button type="button" ${isBusy ? "disabled" : ""} onclick="triggerIsgUygPhotoUpload('${target}', false)" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-50 text-slate-800 font-bold text-xs flex items-center gap-1.5 shadow-sm transition">🖼️ Galeriden Ekle</button>
+              <span class="text-[11px] font-semibold text-slate-500">${arr.length}/${maxLimit} fotoğraf • Sürükle-bırak destekli</span>
+            </div>` : `<div class="text-[11px] font-semibold text-slate-500">${arr.length}/${maxLimit} fotoğraf eklendi</div>`}
+          ${isBusy ? `
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-50 border border-blue-200 text-[#1E3A8A] text-xs font-bold">
+              <span class="inline-block w-3.5 h-3.5 border-2 border-[#1E3A8A] border-t-transparent rounded-full animate-spin"></span>
+              <span>Fotoğraflar sıkıştırılıyor ve ekleniyor...</span>
+            </div>` : ""}
+          ${arr.length === 0 ? `<div class="text-xs text-slate-400 italic bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-4 text-center">Henüz fotoğraf eklenmedi. Yukarıdaki butonları kullanın veya fotoğrafı buraya sürükleyip bırakın.</div>` : `
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+              ${arr.map((raw, idx) => {
+                const src = resolveIsgPhotoSrc(raw);
+                return `
+                  <div class="relative aspect-square rounded-xl overflow-hidden border-2 border-[#1E3A8A] bg-slate-100 shadow-sm group">
+                    ${src ? `<img src="${src}" alt="Fotoğraf ${idx + 1}" onclick="openIsgUygPhotoLightbox('${target}', ${idx})" class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition">`
+                          : `<div class="w-full h-full flex items-center justify-center text-[10px] text-slate-500 font-semibold">Yükleniyor...</div>`}
+                    <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/65 text-white text-[9px] font-bold">#${idx + 1}</span>
+                    ${canEdit ? `<button type="button" onclick="removeIsgUygPhoto('${target}', ${idx})" title="Fotoğrafı Kaldır" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center shadow">×</button>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>`}
+        </div>`;
+    }
+
+    window.refreshIsgUygPhotoStrips = function() {
+      const docObj = window.isgUygState.activeDoc;
+      if (!docObj) return;
+      const canEditReport = canEditIsgUygReportWeb(docObj);
+      const canEditDof = canEditIsgUygDofWeb(docObj);
+      const evEl = document.getElementById("isgUygPhotoZone_EVIDENCE");
+      if (evEl) evEl.innerHTML = buildIsgUygPhotoStripHtml(docObj.photos, "EVIDENCE", canEditReport, 8);
+      const evHdr = document.getElementById("isgUygPhotoHeader_EVIDENCE");
+      if (evHdr) evHdr.textContent = `4. KANIT FOTOĞRAFLARI (${(docObj.photos || []).length}/8)`;
+      const clEl = document.getElementById("isgUygPhotoZone_CLOSURE");
+      if (clEl) clEl.innerHTML = buildIsgUygPhotoStripHtml(docObj.closurePhotos, "CLOSURE", canEditDof, 6);
+      const clHdr = document.getElementById("isgUygPhotoHeader_CLOSURE");
+      if (clHdr) clHdr.textContent = `Kapanış Doğrulama Fotoğrafları (${(docObj.closurePhotos || []).length}/6)`;
+      updateIsgUygFooterStatus();
+    };
+
+    window.renderIsgNonconformityDocBody = function(preserveScroll = false) {
       const body = document.getElementById("isgUygModalBody");
       const docObj = window.isgUygState.activeDoc;
       if (!body || !docObj) return;
+      const prevScrollTop = preserveScroll ? body.scrollTop : 0;
 
       const canEditReport = canEditIsgUygReportWeb(docObj);
       const canEditDof = canEditIsgUygDofWeb(docObj);
       const isMgr = window.isIsgManager(window.currentUser);
+      const canSaveAny = canEditReport || canEditDof;
       const titleEl = document.getElementById("isgUygModalTitle");
       if (titleEl) titleEl.textContent = `${docObj.id ? "Uygunsuzluk Evrakı" : "Yeni Uygunsuzluk Bildirimi"} — ${docObj.docNo || "FR-İSG-UYG"}`;
-      const saveBtn = document.getElementById("btnSaveIsgUygDoc");
-      if (saveBtn) saveBtn.classList.toggle("hidden", !(canEditReport || canEditDof));
+      document.getElementById("btnSaveIsgUygDoc")?.classList.toggle("hidden", !canSaveAny);
+      document.getElementById("btnSaveIsgUygDocFooter")?.classList.toggle("hidden", !canSaveAny);
 
       const deptSet = new Set(["Üretim", "Mekanik Bakım", "Elektrik Bakım", "Paketleme Birimi", "Yardımcı Tesisler", "Kalite Kontrol", "Depo & Lojistik", "İSG", "İdari İşler"]);
       (window.customDepartments || []).forEach(d => { if (d?.name) deptSet.add(d.name); });
@@ -24685,33 +24899,8 @@
         .filter(u => !u.isDeleted && !u.isBlocked)
         .sort((a, b) => String(a.displayName || "").localeCompare(String(b.displayName || ""), "tr"));
 
-      const renderPhotoStrip = (list, target, canEdit, maxLimit) => {
-        const arr = Array.isArray(list) ? list : [];
-        return `
-          <div class="space-y-2">
-            ${canEdit && arr.length < maxLimit ? `
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="triggerIsgUygPhotoUpload('${target}', true)" class="px-3 py-1.5 rounded-lg bg-[#1E3A8A] hover:bg-blue-900 text-white font-bold text-xs flex items-center gap-1.5">📷 Anlık Çek</button>
-                <button type="button" onclick="triggerIsgUygPhotoUpload('${target}', false)" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-xs flex items-center gap-1.5">🖼️ Galeriden Ekle</button>
-                <span class="text-[11px] text-slate-500 self-center">${arr.length}/${maxLimit} fotoğraf</span>
-              </div>` : ""}
-            ${arr.length === 0 ? `<div class="text-xs text-slate-400 italic bg-slate-50 border border-dashed border-slate-300 rounded-lg p-3">Henüz fotoğraf eklenmedi.</div>` : `
-              <div class="flex flex-wrap gap-2.5">
-                ${arr.map((raw, idx) => {
-                  const src = resolveIsgPhotoUri(raw);
-                  return `
-                    <div class="relative w-24 h-24 rounded-lg overflow-hidden border-2 border-[#1E3A8A] bg-slate-100">
-                      ${src ? `<img src="${src}" alt="Fotoğraf ${idx + 1}" onclick="openIsgPhotoLightbox('${escapeJsSingle(raw)}', '${target === "CLOSURE" ? "Kapanış Fotoğrafı #" : "Kanıt Fotoğrafı #"}${idx + 1}')" class="w-full h-full object-cover cursor-zoom-in">`
-                            : `<div class="w-full h-full flex items-center justify-center text-[10px] text-slate-400">Yükleniyor...</div>`}
-                      ${canEdit ? `<button type="button" onclick="removeIsgUygPhoto('${target}', ${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[11px] font-bold flex items-center justify-center shadow">×</button>` : ""}
-                    </div>
-                  `;
-                }).join("")}
-              </div>`}
-          </div>`;
-      };
-
       const st = String(docObj.status || "OPEN").toUpperCase();
+      const dofOpen = Boolean(window.isgUygState.dofExpanded);
       body.innerHTML = `
         <div class="max-w-4xl mx-auto bg-white border-2 border-slate-900 rounded-xl shadow-xl overflow-hidden text-xs">
           <!-- RESMİ EVRAK ÜST KÜNYESİ -->
@@ -24789,14 +24978,17 @@
           </div>
 
           <!-- BÖLÜM 4 -->
-          <div class="bg-[#1E3A8A] text-white font-extrabold px-3.5 py-2 text-[11px] tracking-wide">4. KANIT FOTOĞRAFLARI</div>
-          <div class="p-4 border-b border-slate-300">
-            ${renderPhotoStrip(docObj.photos, "EVIDENCE", canEditReport, 8)}
+          <div id="isgUygPhotoHeader_EVIDENCE" class="bg-[#1E3A8A] text-white font-extrabold px-3.5 py-2 text-[11px] tracking-wide">4. KANIT FOTOĞRAFLARI (${(docObj.photos || []).length}/8)</div>
+          <div id="isgUygPhotoZone_EVIDENCE" class="p-4 border-b border-slate-300">
+            ${buildIsgUygPhotoStripHtml(docObj.photos, "EVIDENCE", canEditReport, 8)}
           </div>
 
-          <!-- BÖLÜM 5 -->
-          <div class="bg-[#1E3A8A] text-white font-extrabold px-3.5 py-2 text-[11px] tracking-wide">5. DÜZELTİCİ / ÖNLEYİCİ FAALİYET (DÖF) VE KAPANIŞ (İSG YÖNETİMİ)</div>
-          <div class="p-4 space-y-3 border-b border-slate-300 bg-slate-50/50">
+          <!-- BÖLÜM 5 (Açılır / Kapanır DÖF Bölümü) -->
+          <button type="button" onclick="toggleIsgUygDofSection()" class="w-full bg-[#1E3A8A] hover:bg-blue-900 text-white font-extrabold px-3.5 py-2.5 text-[11px] tracking-wide flex items-center justify-between text-left transition">
+            <span>5. DÜZELTİCİ / ÖNLEYİCİ FAALİYET (DÖF) VE KAPANIŞ (${escapeHtml(ISG_UYG_STATUS_LABELS[st] || "Açık")})</span>
+            <span class="text-blue-200 font-bold">${dofOpen ? "▲ Gizle" : "▼ Aç (İSG Yönetimi)"}</span>
+          </button>
+          <div class="${dofOpen ? "" : "hidden"} p-4 space-y-3 border-b border-slate-300 bg-slate-50/70">
             <div>
               <label class="block font-bold text-slate-700 mb-1">Evrak Durumu</label>
               <div class="flex flex-wrap gap-1.5">
@@ -24835,8 +25027,10 @@
               <textarea rows="2" ${canEditDof ? "" : "readonly"} oninput="updateIsgUygField('closureNotes', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">${escapeHtml(docObj.closureNotes || "")}</textarea>
             </div>
             <div>
-              <label class="block font-bold text-emerald-800 mb-1">Kapanış Doğrulama Fotoğrafları</label>
-              ${renderPhotoStrip(docObj.closurePhotos, "CLOSURE", canEditDof, 6)}
+              <label id="isgUygPhotoHeader_CLOSURE" class="block font-bold text-emerald-800 mb-1.5">Kapanış Doğrulama Fotoğrafları (${(docObj.closurePhotos || []).length}/6)</label>
+              <div id="isgUygPhotoZone_CLOSURE">
+                ${buildIsgUygPhotoStripHtml(docObj.closurePhotos, "CLOSURE", canEditDof, 6)}
+              </div>
             </div>
           </div>
 
@@ -24851,8 +25045,8 @@
               </div>
               ${canEditReport ? `
                 <div class="flex gap-2">
-                  <button type="button" onclick="openIsgSignaturePad('__uyg_reporter', 'Bildiren Personel İmzası')" class="px-2.5 py-1 rounded-lg bg-[#1E3A8A] text-white font-bold text-[11px]">✍️ İmzala</button>
-                  ${docObj.reporterSignature ? `<button type="button" onclick="clearIsgUygSignature('reporter')" class="px-2.5 py-1 rounded-lg border border-rose-300 text-rose-600 font-bold text-[11px]">Temizle</button>` : ""}
+                  <button type="button" onclick="openIsgSignaturePad('__uyg_reporter', 'Bildiren Personel İmzası')" class="px-2.5 py-1.5 rounded-lg bg-[#1E3A8A] text-white font-bold text-[11px]">✍️ İmzala</button>
+                  ${docObj.reporterSignature ? `<button type="button" onclick="clearIsgUygSignature('reporter')" class="px-2.5 py-1.5 rounded-lg border border-rose-300 text-rose-600 font-bold text-[11px]">Temizle</button>` : ""}
                 </div>` : ""}
             </div>
             <div class="border border-slate-300 rounded-xl p-3 bg-slate-50 space-y-2">
@@ -24863,18 +25057,24 @@
               </div>
               ${isMgr ? `
                 <div class="flex gap-2">
-                  <button type="button" onclick="openIsgSignaturePad('__uyg_manager', 'İSG Sorumlusu Onay İmzası')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold text-[11px]">✍️ Onayla &amp; İmzala</button>
-                  ${docObj.managerSignature ? `<button type="button" onclick="clearIsgUygSignature('manager')" class="px-2.5 py-1 rounded-lg border border-rose-300 text-rose-600 font-bold text-[11px]">Temizle</button>` : ""}
+                  <button type="button" onclick="openIsgSignaturePad('__uyg_manager', 'İSG Sorumlusu Onay İmzası')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white font-bold text-[11px]">✍️ Onayla &amp; İmzala</button>
+                  ${docObj.managerSignature ? `<button type="button" onclick="clearIsgUygSignature('manager')" class="px-2.5 py-1.5 rounded-lg border border-rose-300 text-rose-600 font-bold text-[11px]">Temizle</button>` : ""}
                 </div>` : ""}
             </div>
           </div>
         </div>`;
+      if (preserveScroll) body.scrollTop = prevScrollTop;
+      updateIsgUygFooterStatus();
       lucide.createIcons();
     };
 
     window.saveIsgNonconformityDoc = async function() {
       const docObj = window.isgUygState.activeDoc;
       if (!docObj || !window.currentUser) return;
+      if (window.isgUygState.processingTarget) {
+        alert("Fotoğraflar hâlâ işleniyor, lütfen birkaç saniye bekleyip tekrar deneyin.");
+        return;
+      }
       if (!String(docObj.title || "").trim()) {
         alert("Lütfen kısa uygunsuzluk başlığını girin.");
         return;
@@ -24884,7 +25084,10 @@
         return;
       }
       const btn = document.getElementById("btnSaveIsgUygDoc");
+      const btnFooter = document.getElementById("btnSaveIsgUygDocFooter");
       if (btn) btn.disabled = true;
+      if (btnFooter) btnFooter.disabled = true;
+      updateIsgUygFooterStatus("☁️ Evrak ve fotoğraflar buluta kaydediliyor...");
       try {
         const now = Date.now();
         const docId = String(docObj.id || "").trim() || `uyg_${now}_${Math.random().toString(36).slice(2, 8)}`;
@@ -24947,6 +25150,8 @@
         alert("Uygunsuzluk evrakı kaydedilemedi: " + (e?.message || e));
       } finally {
         if (btn) btn.disabled = false;
+        if (btnFooter) btnFooter.disabled = false;
+        updateIsgUygFooterStatus();
       }
     };
 
@@ -24973,8 +25178,8 @@
 
       const stLabel = ISG_UYG_STATUS_LABELS[String(rec.status || "OPEN").toUpperCase()] || "Açık";
       const allPhotos = [
-        ...(rec.photos || []).map((p, i) => ({ cap: `Tespit Kanıt Fotoğrafı #${i + 1}`, src: resolveIsgPhotoUri(p) })),
-        ...(rec.closurePhotos || []).map((p, i) => ({ cap: `Kapanış Doğrulama Fotoğrafı #${i + 1}`, src: resolveIsgPhotoUri(p) }))
+        ...(rec.photos || []).map((p, i) => ({ cap: `Tespit Kanıt Fotoğrafı #${i + 1}`, src: resolveIsgPhotoSrc(p) })),
+        ...(rec.closurePhotos || []).map((p, i) => ({ cap: `Kapanış Doğrulama Fotoğrafı #${i + 1}`, src: resolveIsgPhotoSrc(p) }))
       ].filter(x => x.src);
 
       const photoPagesHtml = allPhotos.length > 0 ? `
