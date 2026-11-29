@@ -1,15 +1,15 @@
 {
-  "versionCode": 41,
-  "versionName": "1.7.2",
-  "releaseTag": "v1.7.2",
-  "releaseDate": "2026-11-28",
+  "versionCode": 42,
+  "versionName": "1.7.3",
+  "releaseTag": "v1.7.3",
+  "releaseDate": "2026-11-29",
   "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.7.2)",
+  "title": "Yeni Sürüm Mevcut (v1.7.3)",
   "changelog": [
-    "İSG Uygunsuzluk Bildirimi ekranındaki fotoğraf yükleme hatası giderildi; kamera, galeri ve sürükle-bırak ile hızlı önizleme ve tam ekran büyütme eklendi.",
-    "Mobil fotoğraf önizlemeleri asenkron küçük görsel çözme ile hızlandırıldı, yedek galeri seçici ve klavye/alt çubuk uyumu geliştirildi.",
-    "Açılır-kapanır DÖF bölümü, sabit alt kaydetme çubuğu ve bölüm filtresi ile sayfa düzeni optimize edildi (v1.7.2 - Kod: 41)."
+    "İSG Uygunsuzluk Bildirimi kaydetme sorunu hem Android hem Web tarafında giderildi; üst çubuk ve sabit alt Kaydet butonu ile form içi hata bildirimi eklendi.",
+    "Yüksek çözünürlüklü fotoğrafların Firestore 1 MB sınırına takılmadan sıkıştırılması ve kurumsal ağlarda REST yazma yedeği eklendi.",
+    "Web İSG alt sekme yetki kontrolü düzeltildi ve yalnızca başlık, açıklama veya fotoğraf ile hızlı bildirim kaydı desteklendi (v1.7.3 - Kod: 42)."
   ],
   "forceUpdate": false
 }

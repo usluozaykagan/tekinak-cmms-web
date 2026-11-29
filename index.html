@@ -36,7 +36,7 @@
   <!-- SheetJS for authentic Microsoft Excel (.xlsx) Generation -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <!-- 10 İSG Kontrol Listesi Şablonu (136 Konu Başlığı, 1.347 Madde) -->
-  <script src="isg_checklist_templates.js?v=41"></script>
+  <script src="isg_checklist_templates.js?v=42"></script>
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -343,9 +343,9 @@
         </div>
 
         <div class="pt-3 text-center border-t border-slate-100 flex flex-col items-center justify-center gap-2">
-          <a href="app-release.apk?v=41" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
+          <a href="app-release.apk?v=42" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
             <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span id="loginApkBtnText">Android APK İndir (v1.7.2)</span>
+            <span id="loginApkBtnText">Android APK İndir (v1.7.3)</span>
           </a>
           <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -396,15 +396,15 @@
         </div>
 
         <!-- Android APK İndir Butonu (Tüm Kullanıcılar Görür) -->
-        <a href="app-release.apk?v=41" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
+        <a href="app-release.apk?v=42" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
           <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topApkBtnText">APK İndir (v1.7.2)</span>
+          <span id="topApkBtnText">APK İndir (v1.7.3)</span>
         </a>
 
         <!-- Mobil Sürüm Yönetimi Butonu (Sadece usluozaykagan@gmail.com için görünür) -->
         <button id="topAppVersionBtn" onclick="openAppVersionModal()" style="display: none;" class="hidden items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-600/70 hover:bg-emerald-600 text-white border border-emerald-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Firebase Mobil Sürüm Kontrolü ve Güncelleme">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topVersionBadgeText">Sürüm: v1.7.2</span>
+          <span id="topVersionBadgeText">Sürüm: v1.7.3</span>
         </button>
 
         <!-- Saha Chatbox Butonu (Badged) -->
@@ -495,11 +495,11 @@
         </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold text-blue-950">
-              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.2</span>
-              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.2 (Kod: 41)</span>
+              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.3</span>
+              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.3 (Kod: 42)</span>
             </div>
             <div id="webUpdateBannerSummary" class="text-[11px] text-slate-600 mt-0.5 break-words">
-              İSG Uygunsuzluk Bildirimi fotoğraf yükleme düzeltildi ve sayfa düzeni optimize edildi!
+              İSG Uygunsuzluk Bildirimi kaydetme sorunu çözüldü, fotoğraf sıkıştırma ve kayıt hızı iyileştirildi!
             </div>
           </div>
         </div>
@@ -507,9 +507,9 @@
           <button type="button" onclick="toggleWebUpdateChangelog()" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-blue-800 border border-blue-200 rounded-lg font-bold text-[11px] transition">
             Yenilikler
           </button>
-          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=41" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
+          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=42" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.2)</span>
+            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.3)</span>
           </a>
         <button type="button" onclick="dismissWebUpdateBanner()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg" title="Bu sürüm için gizle">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -2038,7 +2038,7 @@
         <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
           <div class="flex items-center gap-1.5 font-semibold text-slate-700">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            <span id="profSystemVersionText">Sistem Sürümü: v1.7.2</span>
+            <span id="profSystemVersionText">Sistem Sürümü: v1.7.3</span>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Güncel ✓</span>
         </div>
@@ -2804,12 +2804,12 @@
         <div>
           <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Aktif Firebase Sürümü</div>
           <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2" id="verModalCurrentBadge">
-            <span id="verModalVersionName">v1.7.2</span>
-            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 41</span>
+            <span id="verModalVersionName">v1.7.3</span>
+            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 42</span>
           </div>
         </div>
         <div class="text-right text-[11px] text-emerald-700">
-          <div>Son Yayın: <span id="verModalReleaseDate" class="font-semibold">2026-11-28</span></div>
+          <div>Son Yayın: <span id="verModalReleaseDate" class="font-semibold">2026-11-29</span></div>
           <div class="text-emerald-600 font-medium flex items-center justify-end gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Anlık Dinlemede</div>
         </div>
       </div>
@@ -2818,18 +2818,18 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Kodu (Build Code) *</label>
-            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 42" min="1">
+            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 43" min="1">
             <span class="text-[10px] text-slate-400">Yeni sürüm için kod mevcut koddan büyük olmalıdır</span>
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Adı (Version Name) *</label>
-            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.2">
+            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.3">
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Güncelleme Bildirim Başlığı *</label>
-          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.2)">
+          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.3)">
         </div>
 
         <div>
@@ -2848,9 +2848,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t">
-          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.2 (Kod: 41) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
+          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.3 (Kod: 42) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>Mevcut APK ile Eşitle (v1.7.2 - Kod: 41)</span>
+            <span>Mevcut APK ile Eşitle (v1.7.3 - Kod: 42)</span>
           </button>
           <div class="flex gap-2">
             <button type="button" onclick="closeModal('modalAppVersion')" class="px-4 py-2 border rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Kapat</button>
@@ -3748,6 +3748,101 @@
         }
       }
       return results;
+    }
+
+    function encodeFirestoreRestValue(val) {
+      if (val === null || val === undefined) return { nullValue: null };
+      if (typeof val === "boolean") return { booleanValue: val };
+      if (typeof val === "number") {
+        if (!Number.isFinite(val)) return { integerValue: "0" };
+        if (Number.isInteger(val)) return { integerValue: String(val) };
+        return { doubleValue: val };
+      }
+      if (typeof val === "string") return { stringValue: val };
+      if (val instanceof Date) return { timestampValue: val.toISOString() };
+      if (Array.isArray(val)) {
+        return { arrayValue: { values: val.map(encodeFirestoreRestValue) } };
+      }
+      if (typeof val === "object") {
+        if (typeof val.toDate === "function") {
+          try { return { timestampValue: val.toDate().toISOString() }; } catch (_) {}
+        }
+        if (typeof val.seconds === "number" && typeof val.nanoseconds === "number") {
+          try { return { timestampValue: new Date(val.seconds * 1000).toISOString() }; } catch (_) {}
+        }
+        if (val._methodName === "serverTimestamp") {
+          return { timestampValue: new Date().toISOString() };
+        }
+        const fields = {};
+        for (const [k, v] of Object.entries(val)) {
+          if (v !== undefined) fields[k] = encodeFirestoreRestValue(v);
+        }
+        return { mapValue: { fields } };
+      }
+      return { stringValue: String(val) };
+    }
+
+    async function writeDocViaRest(collectionName, docId, payload, timeoutMs = 15000) {
+      const baseUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/${encodeURIComponent(FIRESTORE_DATABASE_ID)}/documents/${encodeURIComponent(collectionName)}/${encodeURIComponent(docId)}`;
+      const params = new URLSearchParams({ key: firebaseConfig.apiKey });
+      const fields = {};
+      for (const [k, v] of Object.entries(payload || {})) {
+        if (v !== undefined) fields[k] = encodeFirestoreRestValue(v);
+      }
+      const bodyStr = JSON.stringify({ fields });
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        let headers = { "Content-Type": "application/json", "Accept": "application/json" };
+        let resp = await fetch(`${baseUrl}?${params.toString()}`, {
+          method: "PATCH",
+          headers,
+          body: bodyStr,
+          signal: controller ? controller.signal : undefined
+        });
+        if ((resp.status === 401 || resp.status === 403) && auth.currentUser) {
+          try {
+            const token = await auth.currentUser.getIdToken();
+            headers = { ...headers, "Authorization": `Bearer ${token}` };
+            resp = await fetch(`${baseUrl}?${params.toString()}`, {
+              method: "PATCH",
+              headers,
+              body: bodyStr,
+              signal: controller ? controller.signal : undefined
+            });
+          } catch (_) {}
+        }
+        if (!resp.ok) {
+          let detail = "";
+          try { detail = await resp.text(); } catch (_) {}
+          throw new Error(`REST_HTTP_${resp.status}${detail ? `: ${detail.slice(0, 180)}` : ""}`);
+        }
+        return true;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    async function writeDocResilient(collectionName, docId, payload, sdkTimeoutMs = 12000) {
+      let sdkErr = null;
+      try {
+        await withTimeoutPromise(
+          setDoc(doc(db, collectionName, docId), payload),
+          sdkTimeoutMs,
+          "sdk_write"
+        );
+        return true;
+      } catch (e) {
+        sdkErr = e;
+        console.warn(`SDK write failed for ${collectionName}/${docId}, trying REST fallback:`, e);
+      }
+      try {
+        await writeDocViaRest(collectionName, docId, payload, 15000);
+        return true;
+      } catch (restErr) {
+        const msg = sdkErr?.message || restErr?.message || "Bulut yazma hatası";
+        throw new Error(`${msg} (REST: ${restErr?.message || restErr})`);
+      }
     }
 
     function isFirestoreQuotaError(err) {
@@ -7117,11 +7212,11 @@
             window.currentAppVersion = data;
             renderAppVersionBadge();
 
-            // Sürüm kodu 41'den küçükse yalnızca Master oturumda otomatik olarak v1.7.2 (Kod: 41)'e yükselt
+            // Sürüm kodu 42'den küçükse yalnızca Master oturumda otomatik olarak v1.7.3 (Kod: 42)'e yükselt
             const verCodeNum = Number(data.versionCode || 0);
-            if (isMasterNow && verCodeNum < 41 && !hasAutoSyncedV39) {
+            if (isMasterNow && verCodeNum < 42 && !hasAutoSyncedV39) {
               hasAutoSyncedV39 = true;
-              console.log("Firestore app_version sürüm kodu 41 (v1.7.2) olarak otomatik eşitleniyor...");
+              console.log("Firestore app_version sürüm kodu 42 (v1.7.3) olarak otomatik eşitleniyor...");
               seedInitialAppVersionInFirebase();
             }
           } else if (isMasterNow && !hasAutoSyncedV39) {
@@ -17889,18 +17984,18 @@
 
     function renderAppVersionBadge() {
       const v = window.currentAppVersion || {
-        versionName: "1.7.2",
-        versionCode: 41,
-        releaseDate: "2026-11-28",
-        title: "Tekinak CMMS v1.7.2",
+        versionName: "1.7.3",
+        versionCode: 42,
+        releaseDate: "2026-11-29",
+        title: "Tekinak CMMS v1.7.3",
         changelog: [
-          "İSG Uygunsuzluk Bildirimi ekranındaki fotoğraf yükleme hatası giderildi; kamera, galeri ve sürükle-bırak ile hızlı önizleme ve tam ekran büyütme eklendi.",
-          "Mobil fotoğraf önizlemeleri asenkron küçük görsel çözme ile hızlandırıldı, yedek galeri seçici ve klavye/alt çubuk uyumu geliştirildi.",
-          "Açılır-kapanır DÖF bölümü, sabit alt kaydetme çubuğu ve bölüm filtresi ile sayfa düzeni optimize edildi (v1.7.2 - Kod: 41)."
+          "İSG Uygunsuzluk Bildirimi kaydetme sorunu hem Android hem Web tarafında giderildi; üst çubuk ve sabit alt Kaydet butonu ile form içi hata bildirimi eklendi.",
+          "Yüksek çözünürlüklü fotoğrafların Firestore 1 MB sınırına takılmadan sıkıştırılması ve kurumsal ağlarda REST yazma yedeği eklendi.",
+          "Web İSG alt sekme yetki kontrolü düzeltildi ve yalnızca başlık, açıklama veya fotoğraf ile hızlı bildirim kaydı desteklendi (v1.7.3 - Kod: 42)."
         ]
       };
-      const vName = v.versionName || "1.7.2";
-      const vCode = Number(v.versionCode || 41);
+      const vName = v.versionName || "1.7.3";
+      const vCode = Number(v.versionCode || 42);
       const localApkHref = `app-release.apk?v=${vCode}`;
 
       const badgeText = document.getElementById("topVersionBadgeText");
@@ -17959,7 +18054,7 @@
     };
 
     window.dismissWebUpdateBanner = function() {
-      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 41);
+      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 42);
       localStorage.setItem("tekinak_dismissed_ver_" + vCode, "1");
       const banner = document.getElementById("webAppUpdateBanner");
       if (banner) banner.classList.add("hidden");
@@ -17968,17 +18063,17 @@
     async function seedInitialAppVersionInFirebase() {
       try {
         const initialData = {
-          versionCode: 41,
-          versionName: "1.7.2",
-          releaseTag: "v1.7.2",
+          versionCode: 42,
+          versionName: "1.7.3",
+          releaseTag: "v1.7.3",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.2",
+          title: "Tekinak CMMS v1.7.3",
           changelog: [
-            "İSG Uygunsuzluk Bildirimi ekranındaki fotoğraf yükleme hatası giderildi; kamera, galeri ve sürükle-bırak ile hızlı önizleme ve tam ekran büyütme eklendi.",
-            "Mobil fotoğraf önizlemeleri asenkron küçük görsel çözme ile hızlandırıldı, yedek galeri seçici ve klavye/alt çubuk uyumu geliştirildi.",
-            "Açılır-kapanır DÖF bölümü, sabit alt kaydetme çubuğu ve bölüm filtresi ile sayfa düzeni optimize edildi (v1.7.2 - Kod: 41)."
+            "İSG Uygunsuzluk Bildirimi kaydetme sorunu hem Android hem Web tarafında giderildi; üst çubuk ve sabit alt Kaydet butonu ile form içi hata bildirimi eklendi.",
+            "Yüksek çözünürlüklü fotoğrafların Firestore 1 MB sınırına takılmadan sıkıştırılması ve kurumsal ağlarda REST yazma yedeği eklendi.",
+            "Web İSG alt sekme yetki kontrolü düzeltildi ve yalnızca başlık, açıklama veya fotoğraf ile hızlı bildirim kaydı desteklendi (v1.7.3 - Kod: 42)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -17997,10 +18092,10 @@
         alert("⛔ Yetkisiz İşlem: Mobil sürüm güncelleme yönetimi yalnızca usluozaykagan@gmail.com hesabına tanımlıdır.");
         return;
       }
-      const v = window.currentAppVersion || { versionCode: 41, versionName: "1.7.2", title: "Tekinak CMMS v1.7.2", apkUrl: "", changelog: [] };
-      document.getElementById("verFormCode").value = v.versionCode || 41;
-      document.getElementById("verFormName").value = v.versionName || "1.7.2";
-      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.2"})`;
+      const v = window.currentAppVersion || { versionCode: 42, versionName: "1.7.3", title: "Tekinak CMMS v1.7.3", apkUrl: "", changelog: [] };
+      document.getElementById("verFormCode").value = v.versionCode || 42;
+      document.getElementById("verFormName").value = v.versionName || "1.7.3";
+      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.3"})`;
       document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk";
       document.getElementById("verFormChangelog").value = (v.changelog && v.changelog.length) ? v.changelog.join("\n") : "Yeni bakım özellikleri ve performans iyileştirmeleri eklendi.";
       document.getElementById("modalAppVersion").classList.remove("hidden");
@@ -18025,7 +18120,7 @@
         return;
       }
       if (!name) {
-        alert("Lütfen sürüm adı giriniz (örn: 1.7.2).");
+        alert("Lütfen sürüm adı giriniz (örn: 1.7.3).");
         return;
       }
 
@@ -18085,17 +18180,17 @@
       }
       try {
         const payload = {
-          versionCode: 41,
-          versionName: "1.7.2",
-          releaseTag: "v1.7.2",
+          versionCode: 42,
+          versionName: "1.7.3",
+          releaseTag: "v1.7.3",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.2",
+          title: "Tekinak CMMS v1.7.3",
           changelog: [
-            "İSG Uygunsuzluk Bildirimi ekranındaki fotoğraf yükleme hatası giderildi; kamera, galeri ve sürükle-bırak ile hızlı önizleme ve tam ekran büyütme eklendi.",
-            "Mobil fotoğraf önizlemeleri asenkron küçük görsel çözme ile hızlandırıldı, yedek galeri seçici ve klavye/alt çubuk uyumu geliştirildi.",
-            "Açılır-kapanır DÖF bölümü, sabit alt kaydetme çubuğu ve bölüm filtresi ile sayfa düzeni optimize edildi (v1.7.2 - Kod: 41)."
+            "İSG Uygunsuzluk Bildirimi kaydetme sorunu hem Android hem Web tarafında giderildi; üst çubuk ve sabit alt Kaydet butonu ile form içi hata bildirimi eklendi.",
+            "Yüksek çözünürlüklü fotoğrafların Firestore 1 MB sınırına takılmadan sıkıştırılması ve kurumsal ağlarda REST yazma yedeği eklendi.",
+            "Web İSG alt sekme yetki kontrolü düzeltildi ve yalnızca başlık, açıklama veya fotoğraf ile hızlı bildirim kaydı desteklendi (v1.7.3 - Kod: 42)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -18104,7 +18199,7 @@
         window.currentAppVersion = payload;
         renderAppVersionBadge();
         closeModal("modalAppVersion");
-        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.2 (Kod: 41) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
+        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.3 (Kod: 42) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
       } catch (err) {
         alert("Eşitleme hatası: " + err.message);
       }
@@ -21434,7 +21529,7 @@
       if (!user) return false;
       if (window.isIsgManager(user)) return true;
       return typeof window.canUserViewSubPage === "function"
-        ? window.canUserViewSubPage(user, "isg_nonconformity")
+        ? window.canUserViewSubPage("isg_nonconformity", user)
         : window.getUserAllowedTabs(user).includes("isg");
     };
 
@@ -21442,7 +21537,7 @@
       if (!user) return false;
       if (window.isIsgManager(user)) return true;
       return typeof window.canUserEditSubPage === "function"
-        ? window.canUserEditSubPage(user, "isg_nonconformity")
+        ? window.canUserEditSubPage("isg_nonconformity", user)
         : false;
     };
 
@@ -21458,7 +21553,7 @@
       const isMgr = window.isIsgManager(cur);
       const all = window.allIsgForms || [];
       const hasAssigned = all.some(f => window.isIsgFormAssignedToUser(f, cur));
-      const canViewForms = isMgr || (typeof window.canUserViewSubPage === "function" ? window.canUserViewSubPage(cur, "isg_forms") : window.getUserAllowedTabs(cur).includes("isg")) || hasAssigned;
+      const canViewForms = isMgr || (typeof window.canUserViewSubPage === "function" ? window.canUserViewSubPage("isg_forms", cur) : window.getUserAllowedTabs(cur).includes("isg")) || hasAssigned;
       const canViewNonconf = window.canViewIsgNonconformityWeb(cur);
       const canReportNonconf = window.canReportIsgNonconformityWeb(cur);
 
@@ -21518,7 +21613,7 @@
         return;
       }
 
-      const canSeeAll = isMgr || (typeof window.canUserViewSubPage === "function" ? window.canUserViewSubPage(cur, "isg_forms") : window.getUserAllowedTabs(cur).includes("isg"));
+      const canSeeAll = isMgr || (typeof window.canUserViewSubPage === "function" ? window.canUserViewSubPage("isg_forms", cur) : window.getUserAllowedTabs(cur).includes("isg"));
       const visible = canSeeAll ? all : all.filter(f => window.isIsgFormAssignedToUser(f, cur));
 
       const pendingCount = visible.filter(f => f.status !== "COMPLETED").length;
@@ -21866,7 +21961,7 @@
       const safeRow = String(rowKey).replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 24) || "row";
       const rand = Math.random().toString(36).slice(2, 8);
       const photoId = `${docId}_${safeRow}_${now}_${rand}`;
-      await setDoc(doc(db, "isg_form_photos", photoId), {
+      await writeDocResilient("isg_form_photos", photoId, {
         id: photoId,
         formId: docId,
         rowKey: String(rowKey),
@@ -22824,7 +22919,7 @@
             let side = maxSide;
             let q = quality;
             let uri = "";
-            for (let attempt = 0; attempt < 5; attempt++) {
+            for (let attempt = 0; attempt < 9; attempt++) {
               const scale = Math.min(1, side / Math.max(origW, origH));
               const canvas = document.createElement("canvas");
               canvas.width = Math.max(1, Math.round(origW * scale));
@@ -22836,9 +22931,10 @@
               ctx.fillRect(0, 0, canvas.width, canvas.height);
               ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
               uri = canvas.toDataURL("image/jpeg", q);
-              if (uri.length <= 720000) break;
-              if (q > 0.72) q = Math.max(0.70, q - 0.06);
-              else side = Math.round(side * 0.84);
+              if (uri.length <= 640000) break;
+              if (q > 0.54 && attempt % 2 === 0) q = Math.max(0.50, q - 0.08);
+              else if (side > 720) side = Math.max(640, Math.round(side * 0.80));
+              else q = Math.max(0.40, q - 0.08);
             }
             if (cleanupFn) cleanupFn();
             resolve(uri || null);
@@ -24602,17 +24698,48 @@
       lucide.createIcons();
     };
 
-    function updateIsgUygFooterStatus(customMsg = "") {
+    function updateIsgUygFooterStatus(customMsg = "", isError = false) {
       const docObj = window.isgUygState.activeDoc;
       const el = document.getElementById("isgUygFooterStatus");
-      if (!el || !docObj) return;
+      if (!el) return;
       if (customMsg) {
-        el.innerHTML = `<span class="text-[#1E3A8A] font-bold">${escapeHtml(customMsg)}</span>`;
+        el.innerHTML = isError
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 font-extrabold">⚠️ ${escapeHtml(customMsg)}</span>`
+          : `<span class="text-[#1E3A8A] font-bold">${escapeHtml(customMsg)}</span>`;
         return;
       }
+      if (!docObj) return;
       const evCount = Array.isArray(docObj.photos) ? docObj.photos.length : 0;
       const clCount = Array.isArray(docObj.closurePhotos) ? docObj.closurePhotos.length : 0;
       el.textContent = `${docObj.docNo || "FR-İSG-UYG"} • ${evCount} Kanıt + ${clCount} Kapanış Fotoğrafı`;
+    }
+
+    function syncIsgUygDomToState() {
+      const docObj = window.isgUygState.activeDoc;
+      if (!docObj) return;
+      const fieldMap = [
+        ["department", "isgUygInput_department"],
+        ["location", "isgUygInput_location"],
+        ["category", "isgUygInput_category"],
+        ["title", "isgUygInput_title"],
+        ["description", "isgUygInput_description"],
+        ["immediateAction", "isgUygInput_immediateAction"],
+        ["responsibleUid", "isgUygInput_responsibleUid"],
+        ["dueDate", "isgUygInput_dueDate"],
+        ["rootCause", "isgUygInput_rootCause"],
+        ["correctiveAction", "isgUygInput_correctiveAction"],
+        ["closureNotes", "isgUygInput_closureNotes"]
+      ];
+      fieldMap.forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (el && !el.disabled && !el.readOnly) {
+          docObj[key] = el.value;
+          if (key === "responsibleUid") {
+            const u = (window.allUsers || []).find(x => (x.userId || x.id) === el.value);
+            docObj.responsibleName = u ? (u.displayName || "") : "";
+          }
+        }
+      });
     }
 
     window.openIsgNonconformityModal = async function(docId) {
@@ -24678,6 +24805,7 @@
     };
 
     window.toggleIsgUygDofSection = function() {
+      syncIsgUygDomToState();
       window.isgUygState.dofExpanded = !window.isgUygState.dofExpanded;
       window.renderIsgNonconformityDocBody(true);
     };
@@ -24693,12 +24821,14 @@
 
     window.setIsgUygRisk = function(lvl) {
       if (!window.isgUygState.activeDoc || !canEditIsgUygReportWeb(window.isgUygState.activeDoc)) return;
+      syncIsgUygDomToState();
       window.isgUygState.activeDoc.riskLevel = lvl;
       window.renderIsgNonconformityDocBody(true);
     };
 
     window.setIsgUygStatus = function(st) {
       if (!window.isgUygState.activeDoc || !canEditIsgUygDofWeb(window.isgUygState.activeDoc)) return;
+      syncIsgUygDomToState();
       window.isgUygState.activeDoc.status = st;
       window.renderIsgNonconformityDocBody(true);
     };
@@ -24930,13 +25060,13 @@
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Bölüm / Departman</label>
-              <select ${canEditReport ? "" : "disabled"} onchange="updateIsgUygField('department', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              <select id="isgUygInput_department" ${canEditReport ? "" : "disabled"} onchange="updateIsgUygField('department', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
                 ${deptOptions.map(d => `<option value="${escapeHtml(d)}" ${d === docObj.department ? "selected" : ""}>${escapeHtml(d)}</option>`).join("")}
               </select>
             </div>
             <div class="sm:col-span-2">
               <label class="block font-bold text-slate-700 mb-1">Tespit Yeri / Makine / Hat</label>
-              <input type="text" ${canEditReport ? "" : "readonly"} value="${escapeHtml(docObj.location || "")}" oninput="updateIsgUygField('location', this.value)" placeholder="Örn: Makarna Hat-3, Kompresör Dairesi, Değirmen 2. Kat" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+              <input id="isgUygInput_location" type="text" ${canEditReport ? "" : "readonly"} value="${escapeHtml(docObj.location || "")}" oninput="updateIsgUygField('location', this.value)" placeholder="Örn: Makarna Hat-3, Kompresör Dairesi, Değirmen 2. Kat" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
             </div>
           </div>
 
@@ -24945,7 +25075,7 @@
           <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 border-b border-slate-300">
             <div>
               <label class="block font-bold text-slate-700 mb-1">Uygunsuzluk Kategorisi</label>
-              <select ${canEditReport ? "" : "disabled"} onchange="updateIsgUygField('category', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              <select id="isgUygInput_category" ${canEditReport ? "" : "disabled"} onchange="updateIsgUygField('category', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
                 ${ISG_UYG_CATEGORIES.map(c => `<option value="${escapeHtml(c)}" ${c === docObj.category ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}
               </select>
             </div>
@@ -24965,15 +25095,15 @@
           <div class="p-4 space-y-3 border-b border-slate-300">
             <div>
               <label class="block font-bold text-slate-700 mb-1">Konu / Kısa Başlık *</label>
-              <input type="text" ${canEditReport ? "" : "readonly"} value="${escapeHtml(docObj.title || "")}" oninput="updateIsgUygField('title', this.value)" placeholder="Örn: Konveyör koruyucu kapağı açık" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold">
+              <input id="isgUygInput_title" type="text" ${canEditReport ? "" : "readonly"} value="${escapeHtml(docObj.title || "")}" oninput="updateIsgUygField('title', this.value)" placeholder="Örn: Konveyör koruyucu kapağı açık" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-semibold">
             </div>
             <div>
-              <label class="block font-bold text-slate-700 mb-1">Uygunsuzluğun Detaylı Tanımı *</label>
-              <textarea rows="3" ${canEditReport ? "" : "readonly"} oninput="updateIsgUygField('description', this.value)" placeholder="Gözlemlenen tehlikeyi ve riski ayrıntılı yazınız..." class="w-full px-3 py-2 border border-slate-300 rounded-lg">${escapeHtml(docObj.description || "")}</textarea>
+              <label class="block font-bold text-slate-700 mb-1">Uygunsuzluğun Detaylı Tanımı</label>
+              <textarea id="isgUygInput_description" rows="3" ${canEditReport ? "" : "readonly"} oninput="updateIsgUygField('description', this.value)" placeholder="Gözlemlenen tehlikeyi ve riski ayrıntılı yazınız..." class="w-full px-3 py-2 border border-slate-300 rounded-lg">${escapeHtml(docObj.description || "")}</textarea>
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Olay Yerinde Alınan Anlık / Geçici Tedbir</label>
-              <textarea rows="2" ${canEditReport ? "" : "readonly"} oninput="updateIsgUygField('immediateAction', this.value)" placeholder="Örn: Alan güvenlik şeridiyle çevrildi, amire bildirildi..." class="w-full px-3 py-2 border border-slate-300 rounded-lg">${escapeHtml(docObj.immediateAction || "")}</textarea>
+              <textarea id="isgUygInput_immediateAction" rows="2" ${canEditReport ? "" : "readonly"} oninput="updateIsgUygField('immediateAction', this.value)" placeholder="Örn: Alan güvenlik şeridiyle çevrildi, amire bildirildi..." class="w-full px-3 py-2 border border-slate-300 rounded-lg">${escapeHtml(docObj.immediateAction || "")}</textarea>
             </div>
           </div>
 
@@ -25001,7 +25131,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Faaliyet Sorumlusu</label>
-                <select ${canEditDof ? "" : "disabled"} onchange="updateIsgUygField('responsibleUid', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                <select id="isgUygInput_responsibleUid" ${canEditDof ? "" : "disabled"} onchange="updateIsgUygField('responsibleUid', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
                   <option value="">Atanmadı</option>
                   ${activeUsers.map(u => {
                     const uid = u.userId || u.id || "";
@@ -25011,20 +25141,20 @@
               </div>
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Termin Tarihi (GG.AA.YYYY)</label>
-                <input type="text" ${canEditDof ? "" : "readonly"} value="${escapeHtml(docObj.dueDate || "")}" oninput="updateIsgUygField('dueDate', this.value)" placeholder="Örn: 15.12.2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                <input id="isgUygInput_dueDate" type="text" ${canEditDof ? "" : "readonly"} value="${escapeHtml(docObj.dueDate || "")}" oninput="updateIsgUygField('dueDate', this.value)" placeholder="Örn: 15.12.2026" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
               </div>
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Kök Neden Analizi</label>
-              <textarea rows="2" ${canEditDof ? "" : "readonly"} oninput="updateIsgUygField('rootCause', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">${escapeHtml(docObj.rootCause || "")}</textarea>
+              <textarea id="isgUygInput_rootCause" rows="2" ${canEditDof ? "" : "readonly"} oninput="updateIsgUygField('rootCause', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">${escapeHtml(docObj.rootCause || "")}</textarea>
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Planlanan / Uygulanan Düzeltici Faaliyet</label>
-              <textarea rows="2" ${canEditDof ? "" : "readonly"} oninput="updateIsgUygField('correctiveAction', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">${escapeHtml(docObj.correctiveAction || "")}</textarea>
+              <textarea id="isgUygInput_correctiveAction" rows="2" ${canEditDof ? "" : "readonly"} oninput="updateIsgUygField('correctiveAction', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">${escapeHtml(docObj.correctiveAction || "")}</textarea>
             </div>
             <div>
               <label class="block font-bold text-slate-700 mb-1">Kapanış &amp; Doğrulama Açıklaması</label>
-              <textarea rows="2" ${canEditDof ? "" : "readonly"} oninput="updateIsgUygField('closureNotes', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">${escapeHtml(docObj.closureNotes || "")}</textarea>
+              <textarea id="isgUygInput_closureNotes" rows="2" ${canEditDof ? "" : "readonly"} oninput="updateIsgUygField('closureNotes', this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">${escapeHtml(docObj.closureNotes || "")}</textarea>
             </div>
             <div>
               <label id="isgUygPhotoHeader_CLOSURE" class="block font-bold text-emerald-800 mb-1.5">Kapanış Doğrulama Fotoğrafları (${(docObj.closurePhotos || []).length}/6)</label>
@@ -25071,18 +25201,29 @@
     window.saveIsgNonconformityDoc = async function() {
       const docObj = window.isgUygState.activeDoc;
       if (!docObj || !window.currentUser) return;
+      syncIsgUygDomToState();
       if (window.isgUygState.processingTarget) {
-        alert("Fotoğraflar hâlâ işleniyor, lütfen birkaç saniye bekleyip tekrar deneyin.");
+        updateIsgUygFooterStatus("Fotoğraflar hâlâ işleniyor, lütfen birkaç saniye bekleyip tekrar deneyin.", true);
         return;
       }
-      if (!String(docObj.title || "").trim()) {
-        alert("Lütfen kısa uygunsuzluk başlığını girin.");
+      const cleanTitle = String(docObj.title || "").trim();
+      const cleanDesc = String(docObj.description || "").trim();
+      const hasPhotos = Array.isArray(docObj.photos) && docObj.photos.length > 0;
+      if (!cleanTitle && !cleanDesc && !hasPhotos) {
+        updateIsgUygFooterStatus("Kaydetmek için en azından Konu/Başlık, Uygunsuzluk Tanımı veya Fotoğraf ekleyin.", true);
+        const titleInput = document.getElementById("isgUygInput_title");
+        if (titleInput) {
+          titleInput.focus();
+          titleInput.classList.add("ring-2", "ring-rose-500", "border-rose-500");
+          setTimeout(() => titleInput.classList.remove("ring-2", "ring-rose-500", "border-rose-500"), 3000);
+        }
         return;
       }
-      if (!String(docObj.description || "").trim()) {
-        alert("Lütfen uygunsuzluk tanımını girin.");
-        return;
-      }
+      const effectiveTitle = cleanTitle
+        || (cleanDesc ? cleanDesc.split(/\r?\n/)[0].slice(0, 80).trim() : "")
+        || String(docObj.category || "İSG Uygunsuzluk Bildirimi").trim();
+      const effectiveDesc = cleanDesc || effectiveTitle;
+
       const btn = document.getElementById("btnSaveIsgUygDoc");
       const btnFooter = document.getElementById("btnSaveIsgUygDocFooter");
       if (btn) btn.disabled = true;
@@ -25116,8 +25257,8 @@
           location: String(docObj.location || "").trim(),
           category: String(docObj.category || ISG_UYG_CATEGORIES[0]).trim(),
           riskLevel: String(docObj.riskLevel || "ORTA").trim(),
-          title: String(docObj.title || "").trim(),
-          description: String(docObj.description || "").trim(),
+          title: effectiveTitle,
+          description: effectiveDesc,
           immediateAction: String(docObj.immediateAction || "").trim(),
           photos: extPhotos,
           rootCause: String(docObj.rootCause || "").trim(),
@@ -25143,15 +25284,37 @@
         };
         if (!docObj.id) payload.createdAt = serverTimestamp();
 
-        await setDoc(doc(db, "isg_nonconformities", docId), payload);
-        closeModal("modalIsgNonconformityDoc");
+        await writeDocResilient("isg_nonconformities", docId, payload);
+
+        // Yerel listeyi anında güncelle (onSnapshot gecikse bile kayıt anında görünür)
+        const localRec = { ...payload, docId, id: docId };
+        const arr = Array.isArray(window.allIsgNonconformities) ? [...window.allIsgNonconformities] : [];
+        const existingIdx = arr.findIndex(r => r.id === docId);
+        if (existingIdx >= 0) arr[existingIdx] = localRec;
+        else arr.unshift(localRec);
+        window.allIsgNonconformities = arr;
+
+        window.isgUygState.activeDoc = null;
+        if (typeof window.closeModal === "function") window.closeModal("modalIsgNonconformityDoc");
+        else document.getElementById("modalIsgNonconformityDoc")?.classList.add("hidden");
+        if (typeof window.updateIsgTabBadge === "function") window.updateIsgTabBadge();
         window.renderIsgNonconformityList();
       } catch (e) {
-        alert("Uygunsuzluk evrakı kaydedilemedi: " + (e?.message || e));
+        const rawMsg = String(e?.message || e || "Bilinmeyen hata");
+        let friendly = "Uygunsuzluk evrakı kaydedilemedi: " + rawMsg;
+        if (/permission/i.test(rawMsg) || /403/.test(rawMsg)) {
+          friendly = "Veritabanı yazma izni reddedildi (PERMISSION_DENIED). Lütfen sayfayı yenileyip tekrar deneyin.";
+        } else if (/resource[-_]exhausted|429|quota/i.test(rawMsg)) {
+          friendly = "Bulut veritabanı günlük kotası doldu (RESOURCE_EXHAUSTED).";
+        } else if (/maximum size|too large|400/i.test(rawMsg)) {
+          friendly = "Evrak veya fotoğraf boyutu sınırı aşıldı. Lütfen daha az fotoğraf deneyin.";
+        }
+        updateIsgUygFooterStatus(friendly, true);
+        console.error("saveIsgNonconformityDoc failed:", e);
+        try { alert(friendly); } catch (_) {}
       } finally {
         if (btn) btn.disabled = false;
         if (btnFooter) btnFooter.disabled = false;
-        updateIsgUygFooterStatus();
       }
     };
 
