@@ -1,15 +1,15 @@
 {
-  "versionCode": 42,
-  "versionName": "1.7.3",
-  "releaseTag": "v1.7.3",
+  "versionCode": 43,
+  "versionName": "1.7.4",
+  "releaseTag": "v1.7.4",
   "releaseDate": "2026-11-29",
   "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.7.3)",
+  "title": "Yeni Sürüm Mevcut (v1.7.4)",
   "changelog": [
-    "İSG Uygunsuzluk Bildirimi kaydetme sorunu hem Android hem Web tarafında giderildi; üst çubuk ve sabit alt Kaydet butonu ile form içi hata bildirimi eklendi.",
-    "Yüksek çözünürlüklü fotoğrafların Firestore 1 MB sınırına takılmadan sıkıştırılması ve kurumsal ağlarda REST yazma yedeği eklendi.",
-    "Web İSG alt sekme yetki kontrolü düzeltildi ve yalnızca başlık, açıklama veya fotoğraf ile hızlı bildirim kaydı desteklendi (v1.7.3 - Kod: 42)."
+    "Koyu tema kullanan Android telefonlarda İSG Uygunsuzluk Evrakı ve form alanlarındaki görünmez beyaz yazı, siyah buton metni ve soluk etiket sorunu tamamen giderildi.",
+    "Uygunsuzluk Evrakı tam ekran pencere düzeni ve alt Kaydet / PDF çubuğu sistem gezinme çubuğuna göre optimize edildi.",
+    "Web portalında personel girişindeki yetki kontrolü döngü hatası düzeltildi (v1.7.4 - Kod: 43)."
   ],
   "forceUpdate": false
 }
