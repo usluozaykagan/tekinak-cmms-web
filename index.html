@@ -4515,7 +4515,7 @@
       if (u.hasSubPagePermissions === true) {
         return window.normalizeSubPageList(u.allowedSubPages).filter(subId => {
           const def = window.SUB_PAGE_MAP[subId];
-          return def && allowedTabs.includes(def.parentTab);
+          return def && (allowedTabs.includes(def.parentTab) || subId === "isg_nonconformity");
         });
       }
       if (u.hasExplicitPermissions !== true) {
@@ -4523,7 +4523,7 @@
         if (roleDef && Array.isArray(roleDef.allowedSubPages) && roleDef.allowedSubPages.length > 0) {
           return window.normalizeSubPageList(roleDef.allowedSubPages).filter(subId => {
             const def = window.SUB_PAGE_MAP[subId];
-            return def && allowedTabs.includes(def.parentTab);
+            return def && (allowedTabs.includes(def.parentTab) || subId === "isg_nonconformity");
           });
         }
       }
@@ -4606,7 +4606,23 @@
 
     window.hasAssignedIsgForms = function(u = window.currentUser) {
       if (!u) return false;
-      if (window.canUserViewSubPage && window.canUserViewSubPage("isg_nonconformity", u)) return true;
+      // Doğrudan alt sayfa izinlerinden kontrol et (canUserViewSubPage <-> canUserViewTab sonsuz döngüsünü önler)
+      if (u.hasSubPagePermissions === true) {
+        const directAllowedSubs = window.normalizeSubPageList(u.allowedSubPages);
+        const directEditableSubs = window.normalizeSubPageList(u.editableSubPages);
+        if (directAllowedSubs.includes("isg_nonconformity") || directEditableSubs.includes("isg_nonconformity")) {
+          return true;
+        }
+      } else if (u.hasExplicitPermissions !== true) {
+        const roleDef = window.findRoleDefinition(u.role);
+        if (roleDef) {
+          const roleAllowedSubs = window.normalizeSubPageList(roleDef.allowedSubPages);
+          const roleEditableSubs = window.normalizeSubPageList(roleDef.editableSubPages);
+          if (roleAllowedSubs.includes("isg_nonconformity") || roleEditableSubs.includes("isg_nonconformity")) {
+            return true;
+          }
+        }
+      }
       const hasForm = (window.allIsgForms || []).some(f => window.isIsgFormAssignedToUser(f, u));
       if (hasForm) return true;
       const myIds = new Set([u.userId, u.id, u.username, u.email].map(v => String(v || "").trim().toLowerCase()).filter(Boolean));
@@ -4633,8 +4649,9 @@
       const tabId = window.TAB_ID_MAP[tabKeyOrId] || tabKeyOrId;
       if (tabId === "team" || tabId === "energy_management") return window.isMasterUser(u);
       if (window.isMasterUser(u)) return true;
+      if (window.getUserAllowedTabs(u).includes(tabId)) return true;
       if (tabId === "isg" && window.hasAssignedIsgForms(u)) return true;
-      return window.getUserAllowedTabs(u).includes(tabId);
+      return false;
     };
 
     window.canUserEditTab = function(tabKeyOrId, u = window.currentUser) {
