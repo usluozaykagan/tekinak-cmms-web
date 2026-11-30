@@ -36,7 +36,7 @@
   <!-- SheetJS for authentic Microsoft Excel (.xlsx) Generation -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <!-- 10 İSG Kontrol Listesi Şablonu (136 Konu Başlığı, 1.347 Madde) -->
-  <script src="isg_checklist_templates.js?v=45"></script>
+  <script src="isg_checklist_templates.js?v=46"></script>
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -343,9 +343,9 @@
         </div>
 
         <div class="pt-3 text-center border-t border-slate-100 flex flex-col items-center justify-center gap-2">
-          <a href="app-release.apk?v=45" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
+          <a href="app-release.apk?v=46" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
             <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span id="loginApkBtnText">Android APK İndir (v1.7.6)</span>
+            <span id="loginApkBtnText">Android APK İndir (v1.7.7)</span>
           </a>
           <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -396,15 +396,15 @@
         </div>
 
         <!-- Android APK İndir Butonu (Tüm Kullanıcılar Görür) -->
-        <a href="app-release.apk?v=45" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
+        <a href="app-release.apk?v=46" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
           <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topApkBtnText">APK İndir (v1.7.6)</span>
+          <span id="topApkBtnText">APK İndir (v1.7.7)</span>
         </a>
 
         <!-- Mobil Sürüm Yönetimi Butonu (Sadece usluozaykagan@gmail.com için görünür) -->
         <button id="topAppVersionBtn" onclick="openAppVersionModal()" style="display: none;" class="hidden items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-600/70 hover:bg-emerald-600 text-white border border-emerald-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Firebase Mobil Sürüm Kontrolü ve Güncelleme">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topVersionBadgeText">Sürüm: v1.7.6</span>
+          <span id="topVersionBadgeText">Sürüm: v1.7.7</span>
         </button>
 
         <!-- Saha Chatbox Butonu (Badged) -->
@@ -495,11 +495,11 @@
         </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold text-blue-950">
-              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.6</span>
-              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.6 (Kod: 45)</span>
+              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.7</span>
+              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.7 (Kod: 46)</span>
             </div>
             <div id="webUpdateBannerSummary" class="text-[11px] text-slate-600 mt-0.5 break-words">
-              Paketleme FR-59 Çift E-İmza, Periyodik Bakımlar ve Ay Sonu Sarf Malzeme tablosu yayında!
+              Sarf Malzeme + ekleme &amp; tek tık düzenleme, Arıtma/Tesis Sarf ve Kazan Dairesi Otomatik TL Fatura yayında!
             </div>
           </div>
         </div>
@@ -507,9 +507,9 @@
           <button type="button" onclick="toggleWebUpdateChangelog()" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-blue-800 border border-blue-200 rounded-lg font-bold text-[11px] transition">
             Yenilikler
           </button>
-          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=45" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
+          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=46" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.6)</span>
+            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.7)</span>
           </a>
         <button type="button" onclick="dismissWebUpdateBanner()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg" title="Bu sürüm için gizle">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -1091,15 +1091,18 @@
           <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
             <div>
               <div id="pkgConsSheetTitle" class="font-black text-base text-[#1E3A8A]">30.11.2026 AY SONU SARF MALZEME</div>
-              <div id="pkgConsSheetMeta" class="text-[11px] font-semibold text-slate-500">19 Sarf Malzeme Kalemi • Tek dönem tek belge (en düşük bulut okuma maliyeti)</div>
+              <div id="pkgConsSheetMeta" class="text-[11px] font-semibold text-slate-500">27 Sarf Malzeme Kalemi • Düzenlemek için doğrudan satıra tıklayın</div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div id="pkgConsPeriodChips" class="flex flex-wrap items-center gap-1.5"></div>
               <button type="button" id="btnNewPkgConsPeriod" onclick="openPkgConsumablePeriodModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold">+ Yeni Dönem</button>
+              <button type="button" id="btnAddPkgConsRowInline" onclick="openPkgConsumableRowModal()" class="px-3 py-1.5 rounded-lg bg-[#1E3A8A] hover:bg-blue-900 text-amber-300 text-[11px] font-extrabold shadow-sm flex items-center gap-1 transition" title="Tabloya yeni sarf malzeme ekle">
+                <span class="text-sm leading-none">+</span> Malzeme Ekle
+              </button>
             </div>
           </div>
           <div id="pkgConsUnsavedBanner" class="hidden px-3 py-2 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold flex items-center justify-between">
-            <span>⚠️ Kaydedilmemiş değişiklikler var — üstteki "Buluta Kaydet" butonuna basın.</span>
+            <span>⚠️ Kaydedilmemiş değişiklikler var — "Buluta Kaydet" butonuna basın.</span>
             <button type="button" onclick="savePackagingConsumablesSheet()" class="px-3 py-1 bg-emerald-700 text-white rounded-lg text-[11px] font-bold">Şimdi Kaydet</button>
           </div>
           <div class="overflow-x-auto rounded-xl border border-slate-400">
@@ -1107,14 +1110,19 @@
               <thead>
                 <tr class="bg-[#1E3A8A] text-amber-200 text-left">
                   <th class="border border-slate-600 px-2.5 py-2 w-10 text-center">#</th>
-                  <th class="border border-slate-600 px-3 py-2">ÜRÜN ADI</th>
+                  <th class="border border-slate-600 px-3 py-2">ÜRÜN ADI <span class="font-normal text-[10px] text-amber-100/80">(Düzenlemek için satıra tıklayın)</span></th>
                   <th class="border border-slate-600 px-3 py-2 w-44">KOLİ</th>
                   <th class="border border-slate-600 px-3 py-2 w-36">ADET</th>
-                  <th class="border border-slate-600 px-2 py-2 w-24 text-center">İŞLEM</th>
+                  <th class="border border-slate-600 px-2 py-1.5 w-16 text-center">
+                    <button type="button" id="btnPkgConsHeaderPlus" onclick="openPkgConsumableRowModal()" class="w-7 h-7 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#1E3A8A] font-black text-base leading-none inline-flex items-center justify-center shadow-sm transition" title="Yeni Sarf Malzeme Ekle">+</button>
+                  </th>
                 </tr>
               </thead>
               <tbody id="pkgConsumablesTableBody"></tbody>
             </table>
+            <button type="button" id="pkgConsFooterAddBar" onclick="openPkgConsumableRowModal()" class="w-full py-2.5 bg-slate-100 hover:bg-blue-50 text-[#1E3A8A] font-extrabold text-xs border-t border-slate-300 flex items-center justify-center gap-1.5 transition">
+              <span class="text-base leading-none">+</span> Yeni Sarf Malzeme Ekle
+            </button>
           </div>
           <!-- Sayımı Yapan & Yetkili Kontrol Eden E-İmza Kartları -->
           <div id="pkgConsumablesSignRow" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1"></div>
@@ -1305,7 +1313,7 @@
           </div>
         </div>
 
-        <!-- Görünüm Modu Seçici (Varsayılan: Saatlik Tek Sayfa Giriş / Yetkili: Tüm Tablolar / Su Arıtma: Membran & Filtre) -->
+        <!-- Görünüm Modu Seçici (Varsayılan: Saatlik Tek Sayfa Giriş / Yetkili: Tüm Tablolar / Su Arıtma / Kazan Enerji & Fatura) -->
         <div id="utilityViewModeBar" class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
           <button type="button" onclick="setUtilityViewMode('hourly')" id="utilModeBtn_hourly" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#1E3A8A] text-amber-300 shadow-sm transition">
             ⏰ Saatlik Giriş (Tek Sayfa)
@@ -1315,6 +1323,12 @@
           </button>
           <button type="button" onclick="setUtilityViewMode('filter')" id="utilModeBtn_filter" class="hidden px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
             🧪 Membran &amp; Filtre Değişikliği
+          </button>
+          <button type="button" onclick="setUtilityViewMode('consumables')" id="utilModeBtn_consumables" class="hidden px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            🧫 Arıtma &amp; Tesis Sarf Sayımı
+          </button>
+          <button type="button" onclick="setUtilityViewMode('boilerBilling')" id="utilModeBtn_boilerBilling" class="hidden px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            🔥 Kazan Dairesi • Enerji &amp; Fatura (TL)
           </button>
         </div>
 
@@ -1354,6 +1368,12 @@
 
       <!-- Arıtma Tesisi Membran & Filtre Değişikliği Sekmesi İçeriği -->
       <div id="utilityWaterFilterContainer" class="hidden space-y-4"></div>
+
+      <!-- Arıtma Kimyasalları, Filtreler, Kompresör & Forklift Yağları Sarf Sayımı -->
+      <div id="utilityConsumablesContainer" class="hidden space-y-4"></div>
+
+      <!-- Kazan Dairesi Enerji (Makarna/Değirmen Trafo kWh + Kargaz m³) & Otomatik TL Fatura -->
+      <div id="utilityBoilerBillingContainer" class="hidden space-y-4"></div>
 
       <!-- Alt İmza, Görevli & Notlar Kartı -->
       <div id="utilityBottomMetaCard" class="bg-white p-4 rounded-2xl border border-slate-200 custom-shadow space-y-3">
@@ -2136,7 +2156,7 @@
         <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
           <div class="flex items-center gap-1.5 font-semibold text-slate-700">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            <span id="profSystemVersionText">Sistem Sürümü: v1.7.6</span>
+            <span id="profSystemVersionText">Sistem Sürümü: v1.7.7</span>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Güncel ✓</span>
         </div>
@@ -2902,8 +2922,8 @@
         <div>
           <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Aktif Firebase Sürümü</div>
           <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2" id="verModalCurrentBadge">
-            <span id="verModalVersionName">v1.7.6</span>
-            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 45</span>
+            <span id="verModalVersionName">v1.7.7</span>
+            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 46</span>
           </div>
         </div>
         <div class="text-right text-[11px] text-emerald-700">
@@ -2916,18 +2936,18 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Kodu (Build Code) *</label>
-            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 45" min="1">
+            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 46" min="1">
             <span class="text-[10px] text-slate-400">Yeni sürüm için kod mevcut koddan büyük olmalıdır</span>
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Adı (Version Name) *</label>
-            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.6">
+            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.7">
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Güncelleme Bildirim Başlığı *</label>
-          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.6)">
+          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.7)">
         </div>
 
         <div>
@@ -2946,9 +2966,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t">
-          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.6 (Kod: 45) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
+          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.7 (Kod: 46) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>Mevcut APK ile Eşitle (v1.7.6 - Kod: 45)</span>
+            <span>Mevcut APK ile Eşitle (v1.7.7 - Kod: 46)</span>
           </button>
           <div class="flex gap-2">
             <button type="button" onclick="closeModal('modalAppVersion')" class="px-4 py-2 border rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Kapat</button>
@@ -3487,6 +3507,43 @@
       <div class="flex justify-end gap-2 pt-2 border-t">
         <button type="button" onclick="closeModal('modalPkgConsumableRow')" class="px-3.5 py-2 border rounded-xl text-xs font-semibold text-slate-600">İptal</button>
         <button type="button" onclick="savePkgConsumableRow()" class="px-4 py-2 bg-[#1E3A8A] text-white rounded-xl text-xs font-bold">Uygula</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ARITMA & TESİS SARF MALZEME SATIR EKLE / DÜZENLE -->
+  <div id="modalUtilConsumableRow" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b pb-2.5">
+        <h3 id="utilConsRowModalTitle" class="font-extrabold text-sm text-[#1E3A8A]">Arıtma &amp; Tesis Sarf Malzeme</h3>
+        <button type="button" onclick="closeModal('modalUtilConsumableRow')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <input type="hidden" id="utilConsRowEditId">
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">BİRİM / KATEGORİ *</label>
+          <select id="utilConsRowCategory" class="w-full border border-slate-300 rounded-lg p-2 font-semibold bg-white">
+            <option value="Su Arıtma Kimyasalları">Su Arıtma Kimyasalları</option>
+            <option value="Su Arıtma Filtreleri">Su Arıtma Filtreleri</option>
+            <option value="Kompresör & Forklift Yağları">Kompresör &amp; Forklift Yağları</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">MALZEME / KİMYASAL ADI *</label>
+          <input type="text" id="utilConsRowProduct" placeholder="Örn: H 601 DEN, KLOR, KOMPRESÖR YAĞI" class="w-full border border-slate-300 rounded-lg p-2 font-semibold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">MEVCUT MİKTAR (Örn: 180 Litre, 30 Adet)</label>
+          <input type="text" id="utilConsRowQty" placeholder="180 Litre" class="w-full border border-slate-300 rounded-lg p-2 font-semibold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">SİPARİŞ / AÇIKLAMA NOTU</label>
+          <input type="text" id="utilConsRowNote" placeholder="Örn: *** 200 lt sipariş ***" class="w-full border border-slate-300 rounded-lg p-2">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t">
+        <button type="button" onclick="closeModal('modalUtilConsumableRow')" class="px-3.5 py-2 border rounded-xl text-xs font-semibold text-slate-600">İptal</button>
+        <button type="button" onclick="saveUtilConsumableRow()" class="px-4 py-2 bg-[#1E3A8A] text-white rounded-xl text-xs font-bold">Uygula</button>
       </div>
     </div>
   </div>
@@ -4691,6 +4748,8 @@
       { id: "util_chiller", parentTab: "utility_controls", title: "Chiller Soğutma Sistemi (FR-129)", hint: "Gör: FR-129 chiller tablosu • Düzenle: Veri girişi ve buluta kayıt" },
       { id: "util_boiler", parentTab: "utility_controls", title: "Kazan & Buhar Dairesi (FR-37)", hint: "Gör: FR-37 kazan/buhar tablosu • Düzenle: Veri girişi ve buluta kayıt" },
       { id: "util_water", parentTab: "utility_controls", title: "Su Arıtma Tesisi (FR-41)", hint: "Gör: FR-41 su arıtma tablosu • Düzenle: Veri girişi ve buluta kayıt" },
+      { id: "util_consumables", parentTab: "utility_controls", title: "Arıtma & Tesis Sarf Sayımı", hint: "Gör: Arıtma kimyasalları, filtreler, kompresör ve forklift yağları • Düzenle: Sayım girişi ve yeni kalem ekleme" },
+      { id: "util_boiler_billing", parentTab: "utility_controls", title: "Kazan Dairesi Enerji & Fatura", hint: "Gör: Trafo kWh & Kargaz m³ TL fatura özeti • Düzenle: Yalnızca yetkilendirilen personel sayaç ve birim fiyat girebilir" },
       { id: "util_references", parentTab: "utility_controls", title: "Referans Alt/Üst Limit Kuralları", hint: "Gör: Referans aralık ve uyarı bandı • Düzenle: Limit kurallarını düzenleme" },
 
       { id: "prod_data", parentTab: "production", title: "Üretim Verileri", hint: "Gör: Üretim verileri sekmesi • Düzenle: Üretim verisi ekleme ve düzenleme" },
@@ -4841,6 +4900,7 @@
         if (!allowedSubSet.has(s.id)) return false;
         if (s.id === "util_references") return u.canEditUtilityReferences === true;
         if (s.id === "pkg_control_sign") return window.canSignPackagingControl(u);
+        if (s.id === "util_boiler_billing") return window.canEditBoilerEnergyBilling(u);
         if (s.id === "elec_schedules") return window.canUserEditTab("electrical_maintenance", u) || u.canManageSchedules === true;
         return window.canUserEditTab(s.parentTab, u);
       }).map(s => s.id);
@@ -4862,6 +4922,25 @@
         }
       }
       return Array.isArray(u.editableSubPages) && u.editableSubPages.includes("pkg_control_sign");
+    };
+
+    // Kazan Dairesi Enerji (Makarna/Değirmen Trafo kWh + Kargaz m³) & TL Fatura Sıkı Veri Giriş Yetkisi:
+    // Yalnızca Master Yönetici, ADMIN rolü veya Personel & Yetki'den açıkça "util_boiler_billing" düzenleme yetkisi verilenler veri girebilir.
+    window.canEditBoilerEnergyBilling = function(u = window.currentUser) {
+      if (!u) return false;
+      if (window.isMasterUser(u)) return true;
+      if (String(u.role || "").trim().toUpperCase() === "ADMIN") return true;
+      if (!window.getUserAllowedTabs(u).includes("utility_controls")) return false;
+      if (u.hasSubPagePermissions === true) {
+        return Array.isArray(u.editableSubPages) && u.editableSubPages.includes("util_boiler_billing");
+      }
+      if (u.hasExplicitPermissions !== true) {
+        const roleDef = window.findRoleDefinition(u.role);
+        if (roleDef && Array.isArray(roleDef.editableSubPages) && roleDef.editableSubPages.includes("util_boiler_billing")) {
+          return true;
+        }
+      }
+      return Array.isArray(u.editableSubPages) && u.editableSubPages.includes("util_boiler_billing");
     };
 
     window.isIsgFormAssignedToUser = function(form, u = window.currentUser) {
@@ -7172,7 +7251,7 @@
           window.currentAppVersion = data;
           renderAppVersionBadge();
           const verCodeNum = Number(data.versionCode || 0);
-          if (isMasterNow && verCodeNum < 45) {
+          if (isMasterNow && verCodeNum < 46) {
             seedInitialAppVersionInFirebase();
           }
         } else if (isMasterNow) {
@@ -13885,8 +13964,11 @@
     }
 
     window.setUtilityViewMode = function(mode) {
-      const canAll = window.canUserViewAllUtilityTables(window.currentUser);
-      const canWater = window.canUserViewSubPage("util_water", window.currentUser);
+      const u = window.currentUser;
+      const canAll = window.canUserViewAllUtilityTables(u);
+      const canWater = window.canUserViewSubPage("util_water", u);
+      const canCons = window.canUserViewSubPage("util_consumables", u) || canWater || window.canUserViewSubPage("util_compressor", u);
+      const canBill = window.canUserViewSubPage("util_boiler_billing", u) || window.canEditBoilerEnergyBilling(u);
       if (mode === "tables" && !canAll) {
         alert("⛔ Tüm tablolar görünümü yalnızca yetkili kullanıcılar için açıktır.");
         return;
@@ -13895,12 +13977,27 @@
         alert("⛔ Membran & Filtre bölümü için Su Arıtma görüntüleme yetkisi gereklidir.");
         return;
       }
-      window.utilityUiState.viewMode = (mode === "tables" || mode === "filter") ? mode : "hourly";
+      if (mode === "consumables" && !canCons) {
+        alert("⛔ Arıtma & Tesis Sarf Sayımı görüntüleme yetkiniz bulunmuyor.");
+        return;
+      }
+      if (mode === "boilerBilling" && !canBill) {
+        alert("⛔ Kazan Dairesi Enerji & Fatura görüntüleme yetkiniz bulunmuyor.");
+        return;
+      }
+      const allowedModes = ["hourly", "tables", "filter", "consumables", "boilerBilling"];
+      window.utilityUiState.viewMode = allowedModes.includes(mode) ? mode : "hourly";
       if (mode === "filter") {
         window.utilityUiState.formType = "WATER_TREATMENT";
         window.utilityUiState.waterInnerMode = "filter";
       } else {
         window.utilityUiState.waterInnerMode = "daily";
+      }
+      if (mode === "consumables" && typeof window.ensureUtilityConsumablesLoadedOnce === "function") {
+        window.ensureUtilityConsumablesLoadedOnce();
+      }
+      if (mode === "boilerBilling" && typeof window.ensureBoilerEnergyBillsLoadedOnce === "function") {
+        window.ensureBoilerEnergyBillsLoadedOnce();
       }
       window.renderUtilityControls();
     };
@@ -14767,25 +14864,33 @@
         countDateDisplay: "30.11.2026",
         title: "AY SONU SARF MALZEME",
         rows: [
-          { id: "c_01", productName: "TEFLON BANT", boxInfo: "3-4 metre", pieceInfo: "-", notes: "" },
-          { id: "c_02", productName: "KOLİ BANT 110Gr ÖZEL", boxInfo: "-", pieceInfo: "-", notes: "" },
-          { id: "c_03", productName: "KOLİ BANT 1000'lik", boxInfo: "78x12", pieceInfo: "936", notes: "" },
-          { id: "c_04", productName: "KOLİ BANT 100'lük", boxInfo: "4x100", pieceInfo: "400", notes: "" },
-          { id: "c_05", productName: "ÇİFT TARAFLI BANT \"İNCE\"", boxInfo: "-", pieceInfo: "15", notes: "" },
-          { id: "c_06", productName: "STREÇ ROBOT 23 mic.", boxInfo: "140", pieceInfo: "140", notes: "" },
-          { id: "c_07", productName: "STREÇ MANUEL 17 mic.", boxInfo: "74", pieceInfo: "74", notes: "" },
-          { id: "c_08", productName: "TUTKAL", boxInfo: "47x25kg", pieceInfo: "1175kg", notes: "" },
-          { id: "c_09", productName: "ÇUVAL İPİ DİKİŞ MAKİNA", boxInfo: "4x120", pieceInfo: "480", notes: "" },
-          { id: "c_10", productName: "MARKEM KATI MÜREKKEP", boxInfo: "-", pieceInfo: "7", notes: "" },
-          { id: "c_11", productName: "VİDEO JET KARTUŞ", boxInfo: "UNIVERSA 15", pieceInfo: "Premium -", notes: "" },
-          { id: "c_12", productName: "VİDEO JET RİBON", boxInfo: "40x10", pieceInfo: "400", notes: "" },
-          { id: "c_13", productName: "MARKEM RİBON 55x600", boxInfo: "15x30", pieceInfo: "450", notes: "" },
-          { id: "c_14", productName: "SARI ETİKET", boxInfo: "8", pieceInfo: "-", notes: "" },
-          { id: "c_15", productName: "BEYAZ ETİKET", boxInfo: "8", pieceInfo: "-", notes: "" },
-          { id: "c_16", productName: "YEŞİL ETİKET", boxInfo: "8", pieceInfo: "-", notes: "" },
-          { id: "c_17", productName: "MAVİ ETİKET", boxInfo: "8", pieceInfo: "-", notes: "" },
-          { id: "c_18", productName: "YENİ MARKEM KODLAMA (9410) — MB 175 / A 188 / M 512K", boxInfo: "ESKİ 4", pieceInfo: "9 Adet", notes: "MB 175 / A 188 / M 512K" },
-          { id: "c_19", productName: "VİDEOJET KESME (Farklı)", boxInfo: "4x30", pieceInfo: "120", notes: "" }
+          { id: "c01", productName: "TEFLON BANT", boxInfo: "2 m var", pieceInfo: "2 m", notes: "10M sipariş" },
+          { id: "c02", productName: "KOLİ BANT 110 GR ÖZEL", boxInfo: "-", pieceInfo: "-", notes: "Gerek yok" },
+          { id: "c03", productName: "KOLİ BANT 1000m 45 (KOLİDE 12 ADET)", boxInfo: "78x12", pieceInfo: "936", notes: "*** AY ORTASI GELSİN 100 KOLİ SİPARİŞ ***" },
+          { id: "c04", productName: "KOLİ BANT 100m 45 (KOLİDE 100 ADET)", boxInfo: "4x100", pieceInfo: "400", notes: "Bitsin numune isteyebilirsin" },
+          { id: "c05", productName: "ÇİFT TARAFLI BANT 30 mm 100 metre", boxInfo: "-", pieceInfo: "15", notes: "*** 100 adet sipariş ***" },
+          { id: "c06", productName: "STREÇ 17 MİC MANUEL (1500m = 18kg/rulo)", boxInfo: "71", pieceInfo: "71", notes: "*** Sipariş ay ortasında 1 ton ***" },
+          { id: "c07", productName: "STREÇ 23 MİC ROBOT İÇİN", boxInfo: "140", pieceInfo: "140", notes: "*** AY ORTASINA İSTİYELİM *** 2 ton" },
+          { id: "c08", productName: "TUTKAL", boxInfo: "47x25kg", pieceInfo: "1175 kg", notes: "47 çuval" },
+          { id: "c09", productName: "KÜÇÜK ÇUVAL İPİ DİKİŞ MAKİNA", boxInfo: "4x120", pieceInfo: "480", notes: "" },
+          { id: "c10", productName: "ÇEMBER ARABİSTAN", boxInfo: "5 top", pieceInfo: "5 top", notes: "" },
+          { id: "c11", productName: "MARKEM KATI MÜREKKEP (5803)", boxInfo: "-", pieceInfo: "10", notes: "5803" },
+          { id: "c12", productName: "İNKJET VİDEOJET KARTUŞ", boxInfo: "ÜNİVERSAL BLACK: 15", pieceInfo: "PREMİNYUM: 17", notes: "" },
+          { id: "c13", productName: "VİDEOJET RİBON 55x600", boxInfo: "40x10", pieceInfo: "400", notes: "Güzel ORJİNAL ay ortası İSTEYELİM" },
+          { id: "c14", productName: "MARKEM RİBON 55x600", boxInfo: "15x30", pieceInfo: "450", notes: "*** Ay ortası isteyelim" },
+          { id: "c15", productName: "SARI ÜRÜN ETİKETİ", boxInfo: "7 KOLİ", pieceInfo: "7 koli", notes: "" },
+          { id: "c16", productName: "MAVİ ÜRÜN ETİKETİ", boxInfo: "7 KOLİ", pieceInfo: "7 koli", notes: "" },
+          { id: "c17", productName: "YEŞİL KOLİ ETİKETİ", boxInfo: "7 KOLİ", pieceInfo: "7 koli", notes: "" },
+          { id: "c18", productName: "BEYAZ ETİKET", boxInfo: "7 KOLİ", pieceInfo: "7 koli", notes: "" },
+          { id: "c19", productName: "9410 MARKEM KAFA YIKAMA SUYU", boxInfo: "-", pieceInfo: "19", notes: "" },
+          { id: "c20", productName: "YENİ MARKEM KODLAMA 9410 İÇİN / A 188", boxInfo: "-", pieceInfo: "9", notes: "**** 12 adet sipariş ****" },
+          { id: "c21", productName: "MB175 (ESKİ)", boxInfo: "-", pieceInfo: "4", notes: "Yeterli" },
+          { id: "c22", productName: "M512 K VİDEOJET", boxInfo: "-", pieceInfo: "2", notes: "*** 1 küçük sipariş edelim ***" },
+          { id: "c23", productName: "VİDEOJET KESME (Farklı)", boxInfo: "4x30", pieceInfo: "120", notes: "" },
+          { id: "c24", productName: "MARKEM START 3 YAZICI KAFA", boxInfo: "-", pieceInfo: "2", notes: "" },
+          { id: "c25", productName: "VİDEOJET YAZICI KAFASI 6530", boxInfo: "-", pieceInfo: "-", notes: "RİBONLA HEDİYE ALALIM" },
+          { id: "c26", productName: "MARKEM X40 YAZICI KAFA", boxInfo: "-", pieceInfo: "1", notes: "1 HEDİYE ALALIM" },
+          { id: "c27", productName: "MARKEM 65 S YAZICI KAFA", boxInfo: "-", pieceInfo: "1", notes: "1 adet alalım" }
         ],
         countedBy: "",
         countedByUid: "",
@@ -15862,7 +15967,7 @@
       const metaEl = document.getElementById("pkgConsSheetMeta");
       if (metaEl) metaEl.textContent = `${rows.length} Sarf Malzeme Kalemi • Dönem: ${sheet.periodKey} ${sheet.updatedByName ? "• Son Kayıt: " + sheet.updatedByName : ""}`;
 
-      ["btnAddPkgConsRow", "btnSavePkgConsSheet", "btnNewPkgConsPeriod"].forEach(id => {
+      ["btnAddPkgConsRow", "btnAddPkgConsRowInline", "btnPkgConsHeaderPlus", "pkgConsFooterAddBar", "btnSavePkgConsSheet", "btnNewPkgConsPeriod"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle("hidden", !canEdit);
       });
@@ -15879,22 +15984,27 @@
 
       const tbody = document.getElementById("pkgConsumablesTableBody");
       if (tbody) {
-        tbody.innerHTML = rows.map((row, idx) => `
-          <tr class="${idx % 2 === 1 ? "bg-slate-50" : "bg-white"} hover:bg-blue-50/40">
+        tbody.innerHTML = rows.map((row, idx) => {
+          const safeRowId = escapeHtml(row.id);
+          const noteStr = String(row.notes || "");
+          const isOrderNote = /sipariş|alalım|istiyelim|isteyelim|hediye/i.test(noteStr);
+          return `
+          <tr ${canEdit ? `onclick="openPkgConsumableRowModal('${safeRowId}')" title="Düzenlemek için satıra tıklayın"` : ""} class="${idx % 2 === 1 ? "bg-slate-50" : "bg-white"} ${canEdit ? "cursor-pointer hover:bg-blue-50/70 transition" : ""}">
             <td class="border border-slate-300 px-2 py-2 text-center font-bold text-slate-500">${idx + 1}</td>
             <td class="border border-slate-300 px-3 py-2 font-extrabold text-slate-900">
               ${escapeHtml(row.productName || "-")}
-              ${row.notes ? `<div class="text-[10px] font-medium text-slate-500">${escapeHtml(row.notes)}</div>` : ""}
+              ${noteStr ? `<div class="text-[10px] ${isOrderNote ? "font-bold text-amber-700" : "font-medium text-slate-500"}">${escapeHtml(noteStr)}</div>` : ""}
             </td>
             <td class="border border-slate-300 px-3 py-2 font-semibold text-slate-800">${escapeHtml(row.boxInfo || "-")}</td>
             <td class="border border-slate-300 px-3 py-2 font-black text-[#1E3A8A]">${escapeHtml(row.pieceInfo || "-")}</td>
             <td class="border border-slate-300 px-2 py-1.5 text-center">
               ${canEdit
-                ? `<div class="flex items-center justify-center gap-1"><button type="button" onclick="openPkgConsumableRowModal('${escapeHtml(row.id)}')" class="px-2 py-1 rounded bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold">Düzenle</button><button type="button" onclick="deletePkgConsumableRow('${escapeHtml(row.id)}')" class="px-1.5 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Sil</button></div>`
+                ? `<button type="button" onclick="event.stopPropagation(); deletePkgConsumableRow('${safeRowId}')" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold">Sil</button>`
                 : `<span class="text-[10px] text-slate-400">🔒</span>`}
             </td>
           </tr>
-        `).join("");
+        `;
+        }).join("");
       }
 
       const signRow = document.getElementById("pkgConsumablesSignRow");
@@ -18064,11 +18174,1015 @@
       }
     }
 
+    // ================= YARDIMCI TESİSLER: ARITMA & TESİS SARF SAYIMI =================
+    window.allUtilityConsumablesSheets = window.allUtilityConsumablesSheets || [];
+    window.utilConsUiState = window.utilConsUiState || {
+      selectedPeriodKey: "2026-11",
+      selectedCategory: "ALL",
+      activeDraft: null,
+      hasUnsaved: false
+    };
+
+    window.getDefaultNov2026UtilityConsumablesSheet = function() {
+      return {
+        id: "2026-11",
+        periodKey: "2026-11",
+        countDateDisplay: "30.11.2026",
+        title: "ARITMA & TESİS SARF MALZEME SAYIMI",
+        rows: [
+          { id: "u01", unitCategory: "Su Arıtma Kimyasalları", productName: "H 601 DEN", quantityInfo: "180 Litre", orderNote: "Mevcut" },
+          { id: "u02", unitCategory: "Su Arıtma Kimyasalları", productName: "3360", quantityInfo: "440 Litre", orderNote: "Mevcut" },
+          { id: "u03", unitCategory: "Su Arıtma Kimyasalları", productName: "9901", quantityInfo: "60 Litre", orderNote: "*** 200 lt sipariş ***" },
+          { id: "u04", unitCategory: "Su Arıtma Kimyasalları", productName: "1401 ÇÖKELTİCİ 8750", quantityInfo: "320 Litre", orderNote: "Mevcut" },
+          { id: "u05", unitCategory: "Su Arıtma Kimyasalları", productName: "KLOR", quantityInfo: "80 Litre", orderNote: "Mevcut" },
+          { id: "u06", unitCategory: "Su Arıtma Filtreleri", productName: "Torba Filtre", quantityInfo: "30 Adet", orderNote: "Mevcut" },
+          { id: "u07", unitCategory: "Su Arıtma Filtreleri", productName: "Kartuş Filtre Orta (75 cm'lik)", quantityInfo: "75 Adet", orderNote: "** 50 adet sipariş ***" },
+          { id: "u08", unitCategory: "Su Arıtma Filtreleri", productName: "Kartuş Filtre (100'lük)", quantityInfo: "1 Kutu (25 Adet)", orderNote: "Mevcut" },
+          { id: "u09", unitCategory: "Su Arıtma Filtreleri", productName: "Küçük Kartuş Filtre (50 cm'lik)", quantityInfo: "34 Adet", orderNote: "Mevcut" },
+          { id: "u10", unitCategory: "Kompresör & Forklift Yağları", productName: "KOMPRESÖR YAĞI", quantityInfo: "40 Litre", orderNote: "MOBİL Rarus 426 ?" },
+          { id: "u11", unitCategory: "Kompresör & Forklift Yağları", productName: "FORKLİFTLER İÇİN HİDROLİK YAĞ", quantityInfo: "-", orderNote: "1 teneke alalım (Tellus 37 veya 46)" }
+        ],
+        updatedByUid: "",
+        updatedByName: "",
+        updatedAtMillis: Date.now()
+      };
+    };
+
+    window.ensureUtilityConsumablesLoadedOnce = async function(force = false) {
+      if (!force && window._webStartedGroups && window._webStartedGroups.has("utility_consumables")) return;
+      if (window._webStartedGroups) window._webStartedGroups.add("utility_consumables");
+      try {
+        const snap = await getDocs(query(collection(db, "utility_consumables"), limit(24)));
+        const list = [];
+        snap.forEach(d => {
+          const data = d.data() || {};
+          list.push({
+            id: d.id,
+            periodKey: data.periodKey || d.id,
+            countDateDisplay: data.countDateDisplay || data.periodKey || d.id,
+            title: data.title || "ARITMA & TESİS SARF MALZEME SAYIMI",
+            rows: Array.isArray(data.rows) ? data.rows : [],
+            updatedByUid: data.updatedByUid || "",
+            updatedByName: data.updatedByName || "",
+            updatedAtMillis: Number(data.updatedAtMillis || 0)
+          });
+        });
+        list.sort((a, b) => String(b.periodKey || "").localeCompare(String(a.periodKey || "")));
+        window.allUtilityConsumablesSheets = list;
+        if (!window.utilConsUiState.hasUnsaved) {
+          window.utilConsUiState.activeDraft = null;
+        }
+        if (window.utilityUiState && window.utilityUiState.viewMode === "consumables") {
+          window.renderUtilityControls();
+        }
+      } catch (e) {
+        console.warn("utility_consumables load notice:", e);
+      }
+    };
+
+    window.getActiveUtilConsSheet = function() {
+      const st = window.utilConsUiState;
+      const pKey = st.selectedPeriodKey || "2026-11";
+      if (st.activeDraft && st.activeDraft.periodKey === pKey) {
+        return st.activeDraft;
+      }
+      const found = (window.allUtilityConsumablesSheets || []).find(s => s.periodKey === pKey || s.id === pKey);
+      const base = found
+        ? JSON.parse(JSON.stringify(found))
+        : (pKey === "2026-11"
+            ? window.getDefaultNov2026UtilityConsumablesSheet()
+            : {
+                id: pKey,
+                periodKey: pKey,
+                countDateDisplay: pKey,
+                title: "ARITMA & TESİS SARF MALZEME SAYIMI",
+                rows: window.getDefaultNov2026UtilityConsumablesSheet().rows.map(r => ({ ...r, quantityInfo: "", orderNote: "" })),
+                updatedByUid: "",
+                updatedByName: "",
+                updatedAtMillis: Date.now()
+              });
+      st.activeDraft = base;
+      st.hasUnsaved = false;
+      return base;
+    };
+
+    window.selectUtilConsPeriod = function(periodKey) {
+      if (!periodKey) return;
+      window.utilConsUiState.selectedPeriodKey = periodKey;
+      window.utilConsUiState.activeDraft = null;
+      window.utilConsUiState.hasUnsaved = false;
+      window.renderUtilityControls();
+    };
+
+    window.setUtilConsCategory = function(cat) {
+      window.utilConsUiState.selectedCategory = cat || "ALL";
+      window.renderUtilityControls();
+    };
+
+    window.openUtilConsumableRowModal = function(rowId = "") {
+      const u = window.currentUser;
+      if (!window.canUserEditSubPage("util_consumables", u)) {
+        alert("⛔ Arıtma & Tesis sarf malzeme düzenleme yetkiniz bulunmuyor.");
+        return;
+      }
+      const sheet = window.getActiveUtilConsSheet();
+      const existing = rowId ? (sheet.rows || []).find(r => r.id === rowId) : null;
+      const titleEl = document.getElementById("utilConsRowModalTitle");
+      if (titleEl) titleEl.innerText = existing ? "Sarf Malzeme Satırını Düzenle" : "Yeni Arıtma / Tesis Sarf Malzemesi Ekle";
+      const idEl = document.getElementById("utilConsRowEditId");
+      if (idEl) idEl.value = existing ? existing.id : "";
+      const catEl = document.getElementById("utilConsRowCategory");
+      if (catEl) {
+        const defCat = existing
+          ? existing.unitCategory
+          : (window.utilConsUiState.selectedCategory && window.utilConsUiState.selectedCategory !== "ALL"
+              ? window.utilConsUiState.selectedCategory
+              : "Su Arıtma Kimyasalları");
+        catEl.value = defCat;
+      }
+      const prodEl = document.getElementById("utilConsRowProduct");
+      if (prodEl) prodEl.value = existing ? (existing.productName || "") : "";
+      const qtyEl = document.getElementById("utilConsRowQty");
+      if (qtyEl) qtyEl.value = existing ? (existing.quantityInfo || "") : "";
+      const noteEl = document.getElementById("utilConsRowNote");
+      if (noteEl) noteEl.value = existing ? (existing.orderNote || "") : "";
+      window.openModal("modalUtilConsumableRow");
+      if (prodEl) setTimeout(() => prodEl.focus(), 80);
+    };
+
+    window.saveUtilConsumableRow = function() {
+      const u = window.currentUser;
+      if (!window.canUserEditSubPage("util_consumables", u)) return;
+      const editId = (document.getElementById("utilConsRowEditId")?.value || "").trim();
+      const unitCategory = (document.getElementById("utilConsRowCategory")?.value || "Su Arıtma Kimyasalları").trim();
+      const productName = (document.getElementById("utilConsRowProduct")?.value || "").trim();
+      const quantityInfo = (document.getElementById("utilConsRowQty")?.value || "").trim();
+      const orderNote = (document.getElementById("utilConsRowNote")?.value || "").trim();
+      if (!productName) {
+        alert("Lütfen malzeme / kimyasal adını giriniz.");
+        return;
+      }
+      const sheet = window.getActiveUtilConsSheet();
+      const rows = Array.isArray(sheet.rows) ? [...sheet.rows] : [];
+      if (editId) {
+        const idx = rows.findIndex(r => r.id === editId);
+        if (idx >= 0) {
+          rows[idx] = { ...rows[idx], unitCategory, productName, quantityInfo, orderNote };
+        }
+      } else {
+        rows.push({
+          id: "uc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+          unitCategory,
+          productName,
+          quantityInfo,
+          orderNote
+        });
+      }
+      sheet.rows = rows;
+      window.utilConsUiState.hasUnsaved = true;
+      window.closeModal("modalUtilConsumableRow");
+      window.renderUtilityControls();
+    };
+
+    window.deleteUtilConsumableRow = function(rowId) {
+      const u = window.currentUser;
+      if (!window.canUserEditSubPage("util_consumables", u)) return;
+      const sheet = window.getActiveUtilConsSheet();
+      const target = (sheet.rows || []).find(r => r.id === rowId);
+      if (!target) return;
+      if (!confirm(`"${target.productName}" satırını listeden silmek istiyor musunuz?`)) return;
+      sheet.rows = (sheet.rows || []).filter(r => r.id !== rowId);
+      window.utilConsUiState.hasUnsaved = true;
+      window.renderUtilityControls();
+    };
+
+    window.createUtilityConsumablesPeriod = async function() {
+      const u = window.currentUser;
+      if (!window.canUserEditSubPage("util_consumables", u)) {
+        alert("⛔ Yeni dönem açma yetkiniz bulunmuyor.");
+        return;
+      }
+      const now = new Date();
+      const defaultKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const pKey = (prompt("Yeni sayım dönem kodunu giriniz (YYYY-AA):", defaultKey) || "").trim();
+      if (!pKey) return;
+      if (!/^\d{4}-\d{2}$/.test(pKey)) {
+        alert("Dönem kodu YYYY-AA biçiminde olmalıdır (Örn: 2026-12).");
+        return;
+      }
+      const lastDay = new Date(Number(pKey.slice(0, 4)), Number(pKey.slice(5, 7)), 0).getDate();
+      const defaultDate = `${String(lastDay).padStart(2, "0")}.${pKey.slice(5, 7)}.${pKey.slice(0, 4)}`;
+      const dateDisp = (prompt("Sayım tarihi (GG.AA.YYYY):", defaultDate) || defaultDate).trim();
+      const active = window.getActiveUtilConsSheet();
+      const newSheet = {
+        id: pKey,
+        periodKey: pKey,
+        countDateDisplay: dateDisp || defaultDate,
+        title: "ARITMA & TESİS SARF MALZEME SAYIMI",
+        rows: (active.rows || window.getDefaultNov2026UtilityConsumablesSheet().rows).map((r, i) => ({
+          id: r.id || `u${String(i + 1).padStart(2, "0")}`,
+          unitCategory: r.unitCategory || "Su Arıtma Kimyasalları",
+          productName: r.productName || "",
+          quantityInfo: "",
+          orderNote: ""
+        })),
+        updatedByUid: u?.userId || "",
+        updatedByName: u?.displayName || u?.email || "",
+        updatedAtMillis: Date.now(),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "utility_consumables", pKey), newSheet, { merge: true });
+        const cleanCopy = JSON.parse(JSON.stringify({ ...newSheet, createdAt: null, updatedAt: null }));
+        const idx = (window.allUtilityConsumablesSheets || []).findIndex(s => s.periodKey === pKey);
+        if (idx >= 0) window.allUtilityConsumablesSheets[idx] = cleanCopy;
+        else window.allUtilityConsumablesSheets.unshift(cleanCopy);
+        window.utilConsUiState.selectedPeriodKey = pKey;
+        window.utilConsUiState.activeDraft = JSON.parse(JSON.stringify(cleanCopy));
+        window.utilConsUiState.hasUnsaved = false;
+        window.renderUtilityControls();
+      } catch (err) {
+        alert("Yeni dönem oluşturulamadı: " + err.message);
+      }
+    };
+
+    window.saveUtilityConsumablesSheet = async function() {
+      const u = window.currentUser;
+      if (!window.canUserEditSubPage("util_consumables", u)) {
+        alert("⛔ Kaydetme yetkiniz bulunmuyor.");
+        return;
+      }
+      const sheet = window.getActiveUtilConsSheet();
+      const now = Date.now();
+      const payload = {
+        periodKey: sheet.periodKey,
+        countDateDisplay: sheet.countDateDisplay || sheet.periodKey,
+        title: sheet.title || "ARITMA & TESİS SARF MALZEME SAYIMI",
+        rows: (sheet.rows || []).map(r => ({
+          id: r.id || ("uc_" + Math.random().toString(36).slice(2, 8)),
+          unitCategory: r.unitCategory || "Su Arıtma Kimyasalları",
+          productName: r.productName || "",
+          quantityInfo: r.quantityInfo || "",
+          orderNote: r.orderNote || ""
+        })),
+        updatedByUid: u?.userId || "",
+        updatedByName: u?.displayName || u?.email || "",
+        updatedAtMillis: now,
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "utility_consumables", sheet.periodKey), payload, { merge: true });
+        window.utilConsUiState.hasUnsaved = false;
+        const cleanCopy = JSON.parse(JSON.stringify({
+          id: sheet.periodKey,
+          periodKey: payload.periodKey,
+          countDateDisplay: payload.countDateDisplay,
+          title: payload.title,
+          rows: payload.rows,
+          updatedByUid: payload.updatedByUid,
+          updatedByName: payload.updatedByName,
+          updatedAtMillis: now
+        }));
+        const idx = (window.allUtilityConsumablesSheets || []).findIndex(s => s.periodKey === sheet.periodKey);
+        if (idx >= 0) window.allUtilityConsumablesSheets[idx] = cleanCopy;
+        else window.allUtilityConsumablesSheets.unshift(cleanCopy);
+        window.utilConsUiState.activeDraft = JSON.parse(JSON.stringify(cleanCopy));
+        alert("✅ Arıtma & Tesis Sarf Sayımı buluta kaydedildi.");
+        window.renderUtilityControls();
+      } catch (err) {
+        alert("Kaydetme hatası: " + err.message);
+      }
+    };
+
+    window.printUtilityConsumablesList = function() {
+      const sheet = window.getActiveUtilConsSheet();
+      const rows = sheet.rows || [];
+      const w = window.open("", "_blank");
+      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
+      const trs = rows.map((r, i) => `
+        <tr style="${i % 2 === 1 ? "background:#f8fafc;" : ""}">
+          <td style="text-align:center;">${i + 1}</td>
+          <td style="font-size:9.5px;color:#334155;">${escapeHtml(r.unitCategory || "-")}</td>
+          <td style="font-weight:700;">${escapeHtml(r.productName || "-")}</td>
+          <td style="font-weight:700;color:#1e3a8a;">${escapeHtml(r.quantityInfo || "-")}</td>
+          <td style="${String(r.orderNote || "").toLowerCase().includes("sipariş") || String(r.orderNote || "").toLowerCase().includes("alalım") ? "color:#b45309;font-weight:700;" : "color:#475569;"}">${escapeHtml(r.orderNote || "-")}</td>
+        </tr>`).join("");
+      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${escapeHtml(sheet.countDateDisplay)} ${escapeHtml(sheet.title)}</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10.5px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:8px;margin:0 0 8px 0;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #000;padding:5px 7px;}th{background:#1e3a8a;color:#fff;text-align:left;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Yazdır / PDF</button></div><h2>${escapeHtml(sheet.countDateDisplay || "")} • ${escapeHtml(sheet.title || "ARITMA & TESİS SARF MALZEME SAYIMI")} — TEKİNAK GIDA</h2><table><thead><tr><th style="width:28px;text-align:center;">#</th><th style="width:24%;">BİRİM / KATEGORİ</th><th>MALZEME / KİMYASAL</th><th style="width:18%;">MEVCUT MİKTAR</th><th style="width:24%;">SİPARİŞ / NOT</th></tr></thead><tbody>${trs}</tbody></table></body></html>`);
+      w.document.close();
+    };
+
+    window.renderUtilityConsumablesSection = function(canEdit) {
+      const container = document.getElementById("utilityConsumablesContainer");
+      if (!container) return;
+      const sheet = window.getActiveUtilConsSheet();
+      const allPeriodsMap = new Map();
+      allPeriodsMap.set("2026-11", "30.11.2026");
+      (window.allUtilityConsumablesSheets || []).forEach(s => {
+        if (s.periodKey) allPeriodsMap.set(s.periodKey, s.countDateDisplay || s.periodKey);
+      });
+      if (sheet.periodKey) allPeriodsMap.set(sheet.periodKey, sheet.countDateDisplay || sheet.periodKey);
+      const periods = Array.from(allPeriodsMap.entries()).sort((a, b) => String(b[0]).localeCompare(String(a[0])));
+
+      const cats = [
+        { key: "ALL", label: "Tümü" },
+        { key: "Su Arıtma Kimyasalları", label: "💧 Su Arıtma Kimyasalları" },
+        { key: "Su Arıtma Filtreleri", label: "🧪 Su Arıtma Filtreleri" },
+        { key: "Kompresör & Forklift Yağları", label: "🛢️ Kompresör & Forklift Yağları" }
+      ];
+      const activeCat = window.utilConsUiState.selectedCategory || "ALL";
+      const allRows = Array.isArray(sheet.rows) ? sheet.rows : [];
+      const filteredRows = activeCat === "ALL" ? allRows : allRows.filter(r => r.unitCategory === activeCat);
+      const orderAlertCount = allRows.filter(r => {
+        const n = String(r.orderNote || "").toLowerCase();
+        return n.includes("sipariş") || n.includes("alalım") || n.includes("isteyelim") || n.includes("***");
+      }).length;
+
+      const periodPillsHtml = periods.map(([pk, label]) => `
+        <button type="button" onclick="selectUtilConsPeriod('${escapeJsSingle(pk)}')"
+          class="px-3 py-1.5 rounded-full text-xs font-extrabold transition ${pk === sheet.periodKey ? 'bg-[#1E3A8A] text-amber-300 shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+          ${escapeHtml(label)}
+        </button>
+      `).join("");
+
+      const catPillsHtml = cats.map(c => {
+        const cnt = c.key === "ALL" ? allRows.length : allRows.filter(r => r.unitCategory === c.key).length;
+        return `
+          <button type="button" onclick="setUtilConsCategory('${escapeJsSingle(c.key)}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${activeCat === c.key ? 'bg-indigo-700 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+            ${escapeHtml(c.label)} <span class="opacity-80">(${cnt})</span>
+          </button>
+        `;
+      }).join("");
+
+      const rowsHtml = filteredRows.length ? filteredRows.map((r, idx) => {
+        const noteLow = String(r.orderNote || "").toLowerCase();
+        const isOrder = noteLow.includes("sipariş") || noteLow.includes("alalım") || noteLow.includes("isteyelim") || noteLow.includes("***");
+        const catBadgeCls = r.unitCategory === "Su Arıtma Kimyasalları"
+          ? "bg-sky-100 text-sky-800 border-sky-200"
+          : (r.unitCategory === "Su Arıtma Filtreleri"
+              ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+              : "bg-amber-100 text-amber-900 border-amber-200");
+        return `
+          <tr ${canEdit ? `onclick="openUtilConsumableRowModal('${escapeJsSingle(r.id)}')" title="Düzenlemek için satıra tıklayın"` : ""}
+              class="border-b border-slate-100 ${canEdit ? 'cursor-pointer hover:bg-blue-50/70' : 'hover:bg-slate-50'} transition">
+            <td class="px-3 py-2.5 text-center font-bold text-slate-400 text-xs">${idx + 1}</td>
+            <td class="px-3 py-2.5">
+              <span class="inline-block px-2 py-0.5 rounded-md border text-[10px] font-bold ${catBadgeCls}">${escapeHtml(r.unitCategory || "-")}</span>
+            </td>
+            <td class="px-3 py-2.5 font-extrabold text-slate-900 text-xs sm:text-sm">${escapeHtml(r.productName || "-")}</td>
+            <td class="px-3 py-2.5 font-extrabold text-[#1E3A8A] text-xs sm:text-sm">${escapeHtml(r.quantityInfo || "-")}</td>
+            <td class="px-3 py-2.5 text-xs ${isOrder ? 'font-extrabold text-amber-700' : 'text-slate-600'}">${escapeHtml(r.orderNote || "-")}</td>
+            ${canEdit ? `
+              <td class="px-2 py-2 text-right">
+                <button type="button" onclick="event.stopPropagation(); deleteUtilConsumableRow('${escapeJsSingle(r.id)}')"
+                  class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold transition">
+                  Sil
+                </button>
+              </td>
+            ` : ""}
+          </tr>
+        `;
+      }).join("") : `
+        <tr>
+          <td colspan="${canEdit ? 6 : 5}" class="px-4 py-8 text-center text-xs text-slate-500">
+            Bu kategoride kayıtlı sarf malzeme bulunmuyor.
+          </td>
+        </tr>
+      `;
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 custom-shadow p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-[#1E3A8A]">🧪 ${escapeHtml(sheet.countDateDisplay || "")} • ${escapeHtml(sheet.title || "ARITMA & TESİS SARF MALZEME SAYIMI")}</h3>
+              <p class="text-[11px] text-slate-500">
+                ${canEdit ? "Satıra doğrudan tıklayarak miktar/not düzenleyebilir, + butonuyla yeni malzeme ekleyebilirsiniz." : "Salt okunur görünüm."}
+                ${sheet.updatedByName ? ` • Son Kayıt: <b>${escapeHtml(sheet.updatedByName)}</b>` : ""}
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1E3A8A] border border-blue-200 text-xs font-extrabold">${allRows.length} Kalem</span>
+              ${orderAlertCount > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold">⚠️ ${orderAlertCount} Sipariş Notu</span>` : ""}
+              <button type="button" onclick="printUtilityConsumablesList()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                🖨️ PDF / Yazdır
+              </button>
+              ${canEdit ? `
+                <button type="button" onclick="openUtilConsumableRowModal()" class="px-3.5 py-1.5 rounded-xl bg-[#1E3A8A] hover:bg-blue-800 text-amber-300 text-xs font-extrabold shadow-sm transition">
+                  + Malzeme Ekle
+                </button>
+                <button type="button" onclick="saveUtilityConsumablesSheet()" class="px-3.5 py-1.5 rounded-xl ${window.utilConsUiState.hasUnsaved ? 'bg-amber-600 hover:bg-amber-700 animate-pulse' : 'bg-emerald-700 hover:bg-emerald-800'} text-white text-xs font-extrabold shadow-sm transition">
+                  💾 Buluta Kaydet${window.utilConsUiState.hasUnsaved ? ' *' : ''}
+                </button>
+              ` : ""}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+            <span class="text-[11px] font-bold text-slate-500">Dönem:</span>
+            ${periodPillsHtml}
+            ${canEdit ? `<button type="button" onclick="createUtilityConsumablesPeriod()" class="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold transition">+ Yeni Dönem</button>` : ""}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${catPillsHtml}
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-[#1E3A8A] text-amber-300 text-[11px] uppercase tracking-wider">
+                  <th class="px-3 py-2.5 text-center w-10">#</th>
+                  <th class="px-3 py-2.5 w-48">Birim / Kategori</th>
+                  <th class="px-3 py-2.5">Malzeme / Kimyasal</th>
+                  <th class="px-3 py-2.5 w-36">Mevcut Miktar</th>
+                  <th class="px-3 py-2.5">Sipariş / Not</th>
+                  ${canEdit ? `
+                    <th class="px-2 py-2 text-right w-20">
+                      <button type="button" onclick="openUtilConsumableRowModal()" title="Yeni Malzeme Ekle"
+                        class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#1E3A8A] font-black text-base leading-none shadow-sm transition">+</button>
+                    </th>
+                  ` : ""}
+                </tr>
+              </thead>
+              <tbody class="bg-white">${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          ${canEdit ? `
+            <button type="button" onclick="openUtilConsumableRowModal()"
+              class="w-full py-2.5 rounded-xl border-2 border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-50 text-[#1E3A8A] text-xs font-extrabold transition">
+              + Yeni Arıtma / Tesis Sarf Malzemesi Ekle
+            </button>
+          ` : ""}
+        </div>
+      `;
+    };
+
+    // ================= KAZAN DAİRESİ: ENERJİ & OTOMATİK TL FATURA =================
+    window.allBoilerEnergyBills = window.allBoilerEnergyBills || [];
+    window.boilerBillUiState = window.boilerBillUiState || {
+      selectedPeriodKey: "2026-11",
+      activeDraft: null,
+      hasUnsaved: false,
+      showTariffs: false
+    };
+
+    window.getDefaultNov2026BoilerBill = function() {
+      return {
+        id: "2026-11",
+        periodKey: "2026-11",
+        periodLabel: "30.11.2026 Dönemi",
+        makarnaTrafoKwh: 1466600,
+        degirmenTrafoKwh: 1256850,
+        kazanKargazM3: 306696,
+        electricActiveRateTl: 3.45,
+        electricDistributionRateTl: 0.80,
+        electricEtvPercent: 1.0,
+        electricVatPercent: 20.0,
+        gasUnitRateTl: 14.50,
+        gasOtvPerM3Tl: 0.0747,
+        gasVatPercent: 20.0,
+        notes: "Makarna trafo, Değirmen trafo ve Kazan dairesi Kargaz aylık tüketim faturası",
+        updatedByUid: "",
+        updatedByName: "",
+        updatedAtMillis: Date.now()
+      };
+    };
+
+    window.ensureBoilerEnergyBillsLoadedOnce = async function(force = false) {
+      if (!force && window._webStartedGroups && window._webStartedGroups.has("boiler_energy_bills")) return;
+      if (window._webStartedGroups) window._webStartedGroups.add("boiler_energy_bills");
+      try {
+        const snap = await getDocs(query(collection(db, "boiler_energy_bills"), limit(24)));
+        const list = [];
+        snap.forEach(d => {
+          const data = d.data() || {};
+          const def = window.getDefaultNov2026BoilerBill();
+          list.push({
+            id: d.id,
+            periodKey: data.periodKey || d.id,
+            periodLabel: data.periodLabel || data.periodKey || d.id,
+            makarnaTrafoKwh: Number(data.makarnaTrafoKwh ?? 0),
+            degirmenTrafoKwh: Number(data.degirmenTrafoKwh ?? 0),
+            kazanKargazM3: Number(data.kazanKargazM3 ?? 0),
+            electricActiveRateTl: Number(data.electricActiveRateTl ?? def.electricActiveRateTl),
+            electricDistributionRateTl: Number(data.electricDistributionRateTl ?? def.electricDistributionRateTl),
+            electricEtvPercent: Number(data.electricEtvPercent ?? def.electricEtvPercent),
+            electricVatPercent: Number(data.electricVatPercent ?? def.electricVatPercent),
+            gasUnitRateTl: Number(data.gasUnitRateTl ?? def.gasUnitRateTl),
+            gasOtvPerM3Tl: Number(data.gasOtvPerM3Tl ?? def.gasOtvPerM3Tl),
+            gasVatPercent: Number(data.gasVatPercent ?? def.gasVatPercent),
+            notes: data.notes || "",
+            updatedByUid: data.updatedByUid || "",
+            updatedByName: data.updatedByName || "",
+            updatedAtMillis: Number(data.updatedAtMillis || 0)
+          });
+        });
+        list.sort((a, b) => String(b.periodKey || "").localeCompare(String(a.periodKey || "")));
+        window.allBoilerEnergyBills = list;
+        if (!window.boilerBillUiState.hasUnsaved) {
+          window.boilerBillUiState.activeDraft = null;
+        }
+        if (window.utilityUiState && window.utilityUiState.viewMode === "boilerBilling") {
+          window.renderUtilityControls();
+        }
+      } catch (e) {
+        console.warn("boiler_energy_bills load notice:", e);
+      }
+    };
+
+    window.getActiveBoilerBillRecord = function() {
+      const st = window.boilerBillUiState;
+      const pKey = st.selectedPeriodKey || "2026-11";
+      if (st.activeDraft && st.activeDraft.periodKey === pKey) {
+        return st.activeDraft;
+      }
+      const found = (window.allBoilerEnergyBills || []).find(r => r.periodKey === pKey || r.id === pKey);
+      const def = window.getDefaultNov2026BoilerBill();
+      const base = found
+        ? JSON.parse(JSON.stringify(found))
+        : (pKey === "2026-11"
+            ? def
+            : {
+                ...def,
+                id: pKey,
+                periodKey: pKey,
+                periodLabel: `${pKey} Dönemi`,
+                makarnaTrafoKwh: 0,
+                degirmenTrafoKwh: 0,
+                kazanKargazM3: 0,
+                notes: ""
+              });
+      st.activeDraft = base;
+      st.hasUnsaved = false;
+      return base;
+    };
+
+    window.formatTrNum = function(val, decimals = 2) {
+      const num = Number.isFinite(Number(val)) ? Number(val) : 0;
+      return num.toLocaleString("tr-TR", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    };
+
+    window.formatTrTl = function(val) {
+      return `${window.formatTrNum(val, 2)} ₺`;
+    };
+
+    window.calculateBoilerEnergyBill = function(rec) {
+      const r = rec || window.getDefaultNov2026BoilerBill();
+      const numPos = (v) => Math.max(0, Number.isFinite(Number(v)) ? Number(v) : 0);
+      const activeRate = numPos(r.electricActiveRateTl);
+      const distRate = numPos(r.electricDistributionRateTl);
+      const etvPct = numPos(r.electricEtvPercent);
+      const eVatPct = numPos(r.electricVatPercent);
+      const gasRate = numPos(r.gasUnitRateTl);
+      const gasOtvRate = numPos(r.gasOtvPerM3Tl);
+      const gVatPct = numPos(r.gasVatPercent);
+
+      const calcElec = (kwhRaw) => {
+        const kwh = numPos(kwhRaw);
+        const activeTl = kwh * activeRate;
+        const distributionTl = kwh * distRate;
+        const etvTl = activeTl * (etvPct / 100);
+        const subTotalTl = activeTl + distributionTl + etvTl;
+        const vatTl = subTotalTl * (eVatPct / 100);
+        return { kwh, activeTl, distributionTl, etvTl, subTotalTl, vatTl, grandTotalTl: subTotalTl + vatTl };
+      };
+
+      const makarnaElectric = calcElec(r.makarnaTrafoKwh);
+      const degirmenElectric = calcElec(r.degirmenTrafoKwh);
+      const totalElectric = {
+        kwh: makarnaElectric.kwh + degirmenElectric.kwh,
+        activeTl: makarnaElectric.activeTl + degirmenElectric.activeTl,
+        distributionTl: makarnaElectric.distributionTl + degirmenElectric.distributionTl,
+        etvTl: makarnaElectric.etvTl + degirmenElectric.etvTl,
+        subTotalTl: makarnaElectric.subTotalTl + degirmenElectric.subTotalTl,
+        vatTl: makarnaElectric.vatTl + degirmenElectric.vatTl,
+        grandTotalTl: makarnaElectric.grandTotalTl + degirmenElectric.grandTotalTl
+      };
+
+      const m3 = numPos(r.kazanKargazM3);
+      const baseGasTl = m3 * gasRate;
+      const otvTl = m3 * gasOtvRate;
+      const gasSub = baseGasTl + otvTl;
+      const gasVat = gasSub * (gVatPct / 100);
+      const kazanGas = { m3, baseGasTl, otvTl, subTotalTl: gasSub, vatTl: gasVat, grandTotalTl: gasSub + gasVat };
+
+      const grandSubTotalTl = totalElectric.subTotalTl + kazanGas.subTotalTl;
+      const grandVatTl = totalElectric.vatTl + kazanGas.vatTl;
+      const grandTotalTl = totalElectric.grandTotalTl + kazanGas.grandTotalTl;
+      const electricSharePct = grandTotalTl > 0 ? (totalElectric.grandTotalTl / grandTotalTl) * 100 : 0;
+      const gasSharePct = grandTotalTl > 0 ? (kazanGas.grandTotalTl / grandTotalTl) * 100 : 0;
+
+      return {
+        makarnaElectric,
+        degirmenElectric,
+        totalElectric,
+        kazanGas,
+        grandSubTotalTl,
+        grandVatTl,
+        grandTotalTl,
+        electricSharePct,
+        gasSharePct
+      };
+    };
+
+    window.selectBoilerBillPeriod = function(periodKey) {
+      if (!periodKey) return;
+      window.boilerBillUiState.selectedPeriodKey = periodKey;
+      window.boilerBillUiState.activeDraft = null;
+      window.boilerBillUiState.hasUnsaved = false;
+      window.renderUtilityControls();
+    };
+
+    window.toggleBoilerTariffPanel = function() {
+      window.boilerBillUiState.showTariffs = !window.boilerBillUiState.showTariffs;
+      window.renderUtilityControls();
+    };
+
+    window.parseBoilerNumericInput = function(rawVal) {
+      const s = String(rawVal ?? "").trim().replace(/\s+/g, "");
+      if (!s) return 0;
+      // Eğer hem nokta hem virgül varsa (örn 1.466.600,50) noktaları binlik say, virgülü ondalık yap
+      let normalized = s;
+      if (normalized.includes(",") && normalized.includes(".")) {
+        normalized = normalized.replace(/\./g, "").replace(",", ".");
+      } else if (normalized.includes(",")) {
+        normalized = normalized.replace(",", ".");
+      } else if ((normalized.match(/\./g) || []).length > 1) {
+        normalized = normalized.replace(/\./g, "");
+      }
+      const n = parseFloat(normalized);
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    };
+
+    window.updateBoilerBillLiveSummaryDom = function() {
+      const rec = window.getActiveBoilerBillRecord();
+      const calc = window.calculateBoilerEnergyBill(rec);
+      const setTxt = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = text;
+      };
+      setTxt("bbMakarnaTotalTl", window.formatTrTl(calc.makarnaElectric.grandTotalTl));
+      setTxt("bbMakarnaSubMeta", `Aktif: ${window.formatTrTl(calc.makarnaElectric.activeTl)} • Dağıtım: ${window.formatTrTl(calc.makarnaElectric.distributionTl)} • ETV: ${window.formatTrTl(calc.makarnaElectric.etvTl)} • KDV: ${window.formatTrTl(calc.makarnaElectric.vatTl)}`);
+      setTxt("bbDegirmenTotalTl", window.formatTrTl(calc.degirmenElectric.grandTotalTl));
+      setTxt("bbDegirmenSubMeta", `Aktif: ${window.formatTrTl(calc.degirmenElectric.activeTl)} • Dağıtım: ${window.formatTrTl(calc.degirmenElectric.distributionTl)} • ETV: ${window.formatTrTl(calc.degirmenElectric.etvTl)} • KDV: ${window.formatTrTl(calc.degirmenElectric.vatTl)}`);
+      setTxt("bbTotalElectricKwh", `${window.formatTrNum(calc.totalElectric.kwh, 0)} kWh`);
+      setTxt("bbTotalElectricTl", window.formatTrTl(calc.totalElectric.grandTotalTl));
+      setTxt("bbKazanGasTotalTl", window.formatTrTl(calc.kazanGas.grandTotalTl));
+      setTxt("bbKazanGasSubMeta", `Gaz Bedeli: ${window.formatTrTl(calc.kazanGas.baseGasTl)} • ÖTV: ${window.formatTrTl(calc.kazanGas.otvTl)} • KDV: ${window.formatTrTl(calc.kazanGas.vatTl)}`);
+      setTxt("bbGrandSubTotalTl", window.formatTrTl(calc.grandSubTotalTl));
+      setTxt("bbGrandVatTl", window.formatTrTl(calc.grandVatTl));
+      setTxt("bbGrandTotalTl", window.formatTrTl(calc.grandTotalTl));
+      setTxt("bbShareLegend", `⚡ Elektrik: %${window.formatTrNum(calc.electricSharePct, 1)} (${window.formatTrTl(calc.totalElectric.grandTotalTl)})  •  🔥 Kargaz: %${window.formatTrNum(calc.gasSharePct, 1)} (${window.formatTrTl(calc.kazanGas.grandTotalTl)})`);
+      const elecBar = document.getElementById("bbElectricShareBar");
+      if (elecBar) elecBar.style.width = `${Math.max(0, Math.min(100, calc.electricSharePct)).toFixed(1)}%`;
+      const saveBtn = document.getElementById("btnBoilerBillSave");
+      if (saveBtn) {
+        saveBtn.innerText = window.boilerBillUiState.hasUnsaved ? "💾 Fatura Verilerini Kaydet *" : "💾 Fatura Verilerini Kaydet";
+      }
+    };
+
+    window.onBoilerBillInputChange = function(fieldName, rawValue, isText = false) {
+      if (!window.canEditBoilerEnergyBilling(window.currentUser)) return;
+      const rec = window.getActiveBoilerBillRecord();
+      rec[fieldName] = isText ? String(rawValue ?? "") : window.parseBoilerNumericInput(rawValue);
+      window.boilerBillUiState.hasUnsaved = true;
+      window.updateBoilerBillLiveSummaryDom();
+    };
+
+    window.createBoilerEnergyBillPeriod = async function() {
+      const u = window.currentUser;
+      if (!window.canEditBoilerEnergyBilling(u)) {
+        alert("⛔ Kazan Dairesi enerji ve fatura verisi girme yetkiniz bulunmuyor.");
+        return;
+      }
+      const now = new Date();
+      const defKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const pKey = (prompt("Yeni fatura dönem kodunu giriniz (YYYY-AA):", defKey) || "").trim();
+      if (!pKey) return;
+      if (!/^\d{4}-\d{2}$/.test(pKey)) {
+        alert("Dönem kodu YYYY-AA biçiminde olmalıdır (Örn: 2026-12).");
+        return;
+      }
+      const lastDay = new Date(Number(pKey.slice(0, 4)), Number(pKey.slice(5, 7)), 0).getDate();
+      const defLabel = `${String(lastDay).padStart(2, "0")}.${pKey.slice(5, 7)}.${pKey.slice(0, 4)} Dönemi`;
+      const pLabel = (prompt("Dönem başlığı:", defLabel) || defLabel).trim();
+      const cur = window.getActiveBoilerBillRecord();
+      const newRec = {
+        id: pKey,
+        periodKey: pKey,
+        periodLabel: pLabel || defLabel,
+        makarnaTrafoKwh: 0,
+        degirmenTrafoKwh: 0,
+        kazanKargazM3: 0,
+        electricActiveRateTl: cur.electricActiveRateTl,
+        electricDistributionRateTl: cur.electricDistributionRateTl,
+        electricEtvPercent: cur.electricEtvPercent,
+        electricVatPercent: cur.electricVatPercent,
+        gasUnitRateTl: cur.gasUnitRateTl,
+        gasOtvPerM3Tl: cur.gasOtvPerM3Tl,
+        gasVatPercent: cur.gasVatPercent,
+        notes: "",
+        updatedByUid: u?.userId || "",
+        updatedByName: u?.displayName || u?.email || "",
+        updatedAtMillis: Date.now(),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "boiler_energy_bills", pKey), newRec, { merge: true });
+        const cleanCopy = JSON.parse(JSON.stringify({ ...newRec, createdAt: null, updatedAt: null }));
+        const idx = (window.allBoilerEnergyBills || []).findIndex(b => b.periodKey === pKey);
+        if (idx >= 0) window.allBoilerEnergyBills[idx] = cleanCopy;
+        else window.allBoilerEnergyBills.unshift(cleanCopy);
+        window.boilerBillUiState.selectedPeriodKey = pKey;
+        window.boilerBillUiState.activeDraft = JSON.parse(JSON.stringify(cleanCopy));
+        window.boilerBillUiState.hasUnsaved = false;
+        window.renderUtilityControls();
+      } catch (err) {
+        alert("Yeni fatura dönemi oluşturulamadı: " + err.message);
+      }
+    };
+
+    window.saveBoilerEnergyBill = async function() {
+      const u = window.currentUser;
+      if (!window.canEditBoilerEnergyBilling(u)) {
+        alert("⛔ Yetkisiz İşlem: Kazan Dairesi enerji ve fatura verilerini yalnızca yetkilendirilmiş kişiler kaydedebilir.");
+        return;
+      }
+      const rec = window.getActiveBoilerBillRecord();
+      const now = Date.now();
+      const payload = {
+        periodKey: rec.periodKey,
+        periodLabel: rec.periodLabel || `${rec.periodKey} Dönemi`,
+        makarnaTrafoKwh: Number(rec.makarnaTrafoKwh || 0),
+        degirmenTrafoKwh: Number(rec.degirmenTrafoKwh || 0),
+        kazanKargazM3: Number(rec.kazanKargazM3 || 0),
+        electricActiveRateTl: Number(rec.electricActiveRateTl || 0),
+        electricDistributionRateTl: Number(rec.electricDistributionRateTl || 0),
+        electricEtvPercent: Number(rec.electricEtvPercent || 0),
+        electricVatPercent: Number(rec.electricVatPercent || 0),
+        gasUnitRateTl: Number(rec.gasUnitRateTl || 0),
+        gasOtvPerM3Tl: Number(rec.gasOtvPerM3Tl || 0),
+        gasVatPercent: Number(rec.gasVatPercent || 0),
+        notes: rec.notes || "",
+        updatedByUid: u?.userId || "",
+        updatedByName: u?.displayName || u?.email || "",
+        updatedAtMillis: now,
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "boiler_energy_bills", rec.periodKey), payload, { merge: true });
+        window.boilerBillUiState.hasUnsaved = false;
+        const cleanCopy = JSON.parse(JSON.stringify({ id: rec.periodKey, ...payload, updatedAt: null }));
+        const idx = (window.allBoilerEnergyBills || []).findIndex(b => b.periodKey === rec.periodKey);
+        if (idx >= 0) window.allBoilerEnergyBills[idx] = cleanCopy;
+        else window.allBoilerEnergyBills.unshift(cleanCopy);
+        window.boilerBillUiState.activeDraft = JSON.parse(JSON.stringify(cleanCopy));
+        alert("✅ Kazan Dairesi enerji sarfiyatı ve otomatik TL faturası buluta kaydedildi.");
+        window.renderUtilityControls();
+      } catch (err) {
+        alert("Fatura kaydı başarısız: " + err.message);
+      }
+    };
+
+    window.printBoilerEnergyBillInvoice = function() {
+      const rec = window.getActiveBoilerBillRecord();
+      const calc = window.calculateBoilerEnergyBill(rec);
+      const w = window.open("", "_blank");
+      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
+      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Kazan Dairesi Enerji Faturası - ${escapeHtml(rec.periodLabel)}</title><style>@page{size:A4 portrait;margin:12mm;}body{font-family:Arial,sans-serif;font-size:11px;color:#0f172a;}h2{background:#1e3a8a;color:#fff;padding:10px;text-align:center;margin:0 0 10px 0;}table{width:100%;border-collapse:collapse;margin-bottom:12px;}th,td{border:1px solid #334155;padding:6px 8px;}th{background:#1e3a8a;color:#fff;text-align:left;}.num{text-align:right;font-variant-numeric:tabular-nums;}.tot{background:#f1f5f9;font-weight:700;}.grand{background:#0f172a;color:#fbbf24;font-weight:700;font-size:13px;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Fatura PDF / Yazdır</button></div><h2>TEKİNAK GIDA • KAZAN DAİRESİ ENERJİ SARFİYAT &amp; OTOMATİK TL FATURA ÖZETİ (${escapeHtml(rec.periodLabel)})</h2><table><thead><tr><th>KALEM</th><th class="num">TÜKETİM</th><th class="num">ANA BEDEL (TL)</th><th class="num">DAĞITIM / ÖTV (TL)</th><th class="num">ETV (TL)</th><th class="num">KDV (TL)</th><th class="num">TOPLAM (TL)</th></tr></thead><tbody><tr><td><b>Makarna Trafo Sarfiyatı</b></td><td class="num">${window.formatTrNum(calc.makarnaElectric.kwh, 0)} kWh</td><td class="num">${window.formatTrTl(calc.makarnaElectric.activeTl)}</td><td class="num">${window.formatTrTl(calc.makarnaElectric.distributionTl)}</td><td class="num">${window.formatTrTl(calc.makarnaElectric.etvTl)}</td><td class="num">${window.formatTrTl(calc.makarnaElectric.vatTl)}</td><td class="num"><b>${window.formatTrTl(calc.makarnaElectric.grandTotalTl)}</b></td></tr><tr><td><b>Değirmen Trafo Sarfiyatı</b></td><td class="num">${window.formatTrNum(calc.degirmenElectric.kwh, 0)} kWh</td><td class="num">${window.formatTrTl(calc.degirmenElectric.activeTl)}</td><td class="num">${window.formatTrTl(calc.degirmenElectric.distributionTl)}</td><td class="num">${window.formatTrTl(calc.degirmenElectric.etvTl)}</td><td class="num">${window.formatTrTl(calc.degirmenElectric.vatTl)}</td><td class="num"><b>${window.formatTrTl(calc.degirmenElectric.grandTotalTl)}</b></td></tr><tr class="tot"><td>TOPLAM ELEKTRİK</td><td class="num">${window.formatTrNum(calc.totalElectric.kwh, 0)} kWh</td><td class="num">${window.formatTrTl(calc.totalElectric.activeTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.distributionTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.etvTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.vatTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.grandTotalTl)}</td></tr><tr><td><b>Kazan Dairesi Kargaz Tüketim</b></td><td class="num">${window.formatTrNum(calc.kazanGas.m3, 0)} m³</td><td class="num">${window.formatTrTl(calc.kazanGas.baseGasTl)}</td><td class="num">${window.formatTrTl(calc.kazanGas.otvTl)}</td><td class="num">-</td><td class="num">${window.formatTrTl(calc.kazanGas.vatTl)}</td><td class="num"><b>${window.formatTrTl(calc.kazanGas.grandTotalTl)}</b></td></tr><tr class="grand"><td colspan="5">GENEL FATURA TOPLAMI (KDV Hariç: ${window.formatTrTl(calc.grandSubTotalTl)} • KDV: ${window.formatTrTl(calc.grandVatTl)})</td><td colspan="2" class="num">${window.formatTrTl(calc.grandTotalTl)}</td></tr></tbody></table><p style="font-size:10px;color:#475569;"><b>Uygulanan Tarifeler:</b> Elektrik Aktif ${window.formatTrNum(rec.electricActiveRateTl, 4)} TL/kWh • Dağıtım ${window.formatTrNum(rec.electricDistributionRateTl, 4)} TL/kWh • ETV %${window.formatTrNum(rec.electricEtvPercent, 2)} • Elektrik KDV %${window.formatTrNum(rec.electricVatPercent, 1)} | Kargaz ${window.formatTrNum(rec.gasUnitRateTl, 4)} TL/m³ • ÖTV ${window.formatTrNum(rec.gasOtvPerM3Tl, 4)} TL/m³ • Gaz KDV %${window.formatTrNum(rec.gasVatPercent, 1)}</p>${rec.notes ? `<p style="font-size:10.5px;"><b>Not:</b> ${escapeHtml(rec.notes)}</p>` : ""}<p style="font-size:10px;color:#64748b;">Kaydeden Yetkili: ${escapeHtml(rec.updatedByName || "-")}</p></body></html>`);
+      w.document.close();
+    };
+
+    window.renderBoilerEnergyBillingSection = function(canEdit) {
+      const container = document.getElementById("utilityBoilerBillingContainer");
+      if (!container) return;
+      const rec = window.getActiveBoilerBillRecord();
+      const calc = window.calculateBoilerEnergyBill(rec);
+      const showTariffs = !!window.boilerBillUiState.showTariffs;
+      const disabledAttr = canEdit ? "" : "disabled readonly";
+      const inputCls = canEdit
+        ? "w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-extrabold text-slate-900 bg-white focus:ring-2 focus:ring-[#1E3A8A] outline-none"
+        : "w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold text-slate-500 bg-slate-100 cursor-not-allowed";
+
+      const periodsMap = new Map();
+      periodsMap.set("2026-11", "30.11.2026 Dönemi");
+      (window.allBoilerEnergyBills || []).forEach(b => {
+        if (b.periodKey) periodsMap.set(b.periodKey, b.periodLabel || b.periodKey);
+      });
+      if (rec.periodKey) periodsMap.set(rec.periodKey, rec.periodLabel || rec.periodKey);
+      const periods = Array.from(periodsMap.entries()).sort((a, b) => String(b[0]).localeCompare(String(a[0])));
+
+      const periodPills = periods.map(([pk, label]) => `
+        <button type="button" onclick="selectBoilerBillPeriod('${escapeJsSingle(pk)}')"
+          class="px-3 py-1.5 rounded-full text-xs font-extrabold transition ${pk === rec.periodKey ? 'bg-[#1E3A8A] text-amber-300 shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+          ${escapeHtml(label)}
+        </button>
+      `).join("");
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          ${!canEdit ? `
+            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 flex items-start gap-3">
+              <span class="text-xl">🔒</span>
+              <div class="text-xs text-rose-900">
+                <div class="font-extrabold text-sm">Yalnızca Yetkilendirilmiş Personel Veri Girebilir</div>
+                <p class="mt-0.5 text-rose-800">Kazan Dairesi enerji sarfiyatı ve otomatik TL fatura tutarlarını yalnızca Yönetici veya <b>Kazan Enerji &amp; Fatura</b> düzenleme yetkisi verilmiş personel değiştirebilir. Şu an salt okunur moddasınız.</p>
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Üst Kontrol & Dönem Barı -->
+          <div class="bg-white rounded-2xl border border-slate-200 custom-shadow p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-[#1E3A8A]">🔥 KAZAN DAİRESİ • ENERJİ SARFİYATI &amp; OTOMATİK TL FATURA</h3>
+                <p class="text-[11px] text-slate-500">
+                  Makarna Trafo (kWh), Değirmen Trafo (kWh) ve Kazan Dairesi Kargaz (m³) verileri anlık olarak sanayi tarifesiyle TL faturaya dönüştürülür.
+                  ${rec.updatedByName ? ` • Son Kayıt: <b>${escapeHtml(rec.updatedByName)}</b>` : ""}
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="toggleBoilerTariffPanel()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold transition">
+                  ⚙️ Birim Tarifeler ${showTariffs ? '▴' : '▾'}
+                </button>
+                <button type="button" onclick="printBoilerEnergyBillInvoice()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                  🖨️ Fatura PDF
+                </button>
+                ${canEdit ? `
+                  <button type="button" id="btnBoilerBillSave" onclick="saveBoilerEnergyBill()" class="px-4 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-sm transition">
+                    💾 Fatura Verilerini Kaydet${window.boilerBillUiState.hasUnsaved ? ' *' : ''}
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+              <span class="text-[11px] font-bold text-slate-500">Fatura Dönemi:</span>
+              ${periodPills}
+              ${canEdit ? `<button type="button" onclick="createBoilerEnergyBillPeriod()" class="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold transition">+ Yeni Dönem</button>` : ""}
+            </div>
+          </div>
+
+          <!-- Executive Özet Kartı (KDV Dahil Genel Toplam TL) -->
+          <div class="bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#0F172A] text-white rounded-2xl p-5 shadow-lg space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">OTOMATİK HESAPLANAN TOPLAM ENERJİ FATURASI (${escapeHtml(rec.periodLabel)})</div>
+                <div id="bbGrandTotalTl" class="text-2xl sm:text-4xl font-black text-amber-300 mt-1 tabular-nums">${window.formatTrTl(calc.grandTotalTl)}</div>
+                <div class="text-[11px] text-blue-200 mt-1">KDV Dahil Genel Toplam</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 text-right">
+                <div class="bg-white/10 rounded-xl px-3.5 py-2 border border-white/15">
+                  <div class="text-[10px] text-blue-200 font-semibold">KDV HARİÇ ARA TOPLAM</div>
+                  <div id="bbGrandSubTotalTl" class="text-sm sm:text-base font-extrabold text-white tabular-nums">${window.formatTrTl(calc.grandSubTotalTl)}</div>
+                </div>
+                <div class="bg-white/10 rounded-xl px-3.5 py-2 border border-white/15">
+                  <div class="text-[10px] text-blue-200 font-semibold">TOPLAM KDV</div>
+                  <div id="bbGrandVatTl" class="text-sm sm:text-base font-extrabold text-emerald-300 tabular-nums">${window.formatTrTl(calc.grandVatTl)}</div>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-1.5 pt-1">
+              <div class="w-full h-3 bg-orange-500/80 rounded-full overflow-hidden flex">
+                <div id="bbElectricShareBar" class="h-full bg-amber-300 transition-all duration-300" style="width:${Math.max(0, Math.min(100, calc.electricSharePct)).toFixed(1)}%"></div>
+              </div>
+              <div id="bbShareLegend" class="text-[11px] font-bold text-blue-100">
+                ⚡ Elektrik: %${window.formatTrNum(calc.electricSharePct, 1)} (${window.formatTrTl(calc.totalElectric.grandTotalTl)})  •  🔥 Kargaz: %${window.formatTrNum(calc.gasSharePct, 1)} (${window.formatTrTl(calc.kazanGas.grandTotalTl)})
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Ana Tüketim & Fatura Kartı -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Makarna Trafo -->
+            <div class="bg-white rounded-2xl border-2 border-blue-200 custom-shadow p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-[#1E3A8A]">⚡ MAKARNA TRAFO SARFİYAT</span>
+                <span class="px-2 py-0.5 rounded-md bg-blue-50 text-[#1E3A8A] text-[10px] font-extrabold">kWh</span>
+              </div>
+              <input type="number" step="any" min="0" value="${Number(rec.makarnaTrafoKwh || 0)}" ${disabledAttr}
+                oninput="onBoilerBillInputChange('makarnaTrafoKwh', this.value)" class="${inputCls}">
+              <div class="bg-blue-50/70 rounded-xl p-3 border border-blue-100">
+                <div class="text-[10px] font-bold text-slate-500 uppercase">Otomatik Fatura Tutarı (KDV Dahil)</div>
+                <div id="bbMakarnaTotalTl" class="text-lg font-black text-[#1E3A8A] tabular-nums">${window.formatTrTl(calc.makarnaElectric.grandTotalTl)}</div>
+                <div id="bbMakarnaSubMeta" class="text-[10px] text-slate-600 mt-1 leading-relaxed">
+                  Aktif: ${window.formatTrTl(calc.makarnaElectric.activeTl)} • Dağıtım: ${window.formatTrTl(calc.makarnaElectric.distributionTl)} • ETV: ${window.formatTrTl(calc.makarnaElectric.etvTl)} • KDV: ${window.formatTrTl(calc.makarnaElectric.vatTl)}
+                </div>
+              </div>
+            </div>
+
+            <!-- Değirmen Trafo -->
+            <div class="bg-white rounded-2xl border-2 border-indigo-200 custom-shadow p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-indigo-900">⚡ DEĞİRMEN TRAFO SARFİYAT</span>
+                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 text-[10px] font-extrabold">kWh</span>
+              </div>
+              <input type="number" step="any" min="0" value="${Number(rec.degirmenTrafoKwh || 0)}" ${disabledAttr}
+                oninput="onBoilerBillInputChange('degirmenTrafoKwh', this.value)" class="${inputCls}">
+              <div class="bg-indigo-50/70 rounded-xl p-3 border border-indigo-100">
+                <div class="text-[10px] font-bold text-slate-500 uppercase">Otomatik Fatura Tutarı (KDV Dahil)</div>
+                <div id="bbDegirmenTotalTl" class="text-lg font-black text-indigo-900 tabular-nums">${window.formatTrTl(calc.degirmenElectric.grandTotalTl)}</div>
+                <div id="bbDegirmenSubMeta" class="text-[10px] text-slate-600 mt-1 leading-relaxed">
+                  Aktif: ${window.formatTrTl(calc.degirmenElectric.activeTl)} • Dağıtım: ${window.formatTrTl(calc.degirmenElectric.distributionTl)} • ETV: ${window.formatTrTl(calc.degirmenElectric.etvTl)} • KDV: ${window.formatTrTl(calc.degirmenElectric.vatTl)}
+                </div>
+              </div>
+            </div>
+
+            <!-- Kazan Dairesi Kargaz -->
+            <div class="bg-white rounded-2xl border-2 border-orange-200 custom-shadow p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-orange-900">🔥 KAZAN DAİRESİ KARGAZ TÜKETİM</span>
+                <span class="px-2 py-0.5 rounded-md bg-orange-50 text-orange-800 text-[10px] font-extrabold">m³</span>
+              </div>
+              <input type="number" step="any" min="0" value="${Number(rec.kazanKargazM3 || 0)}" ${disabledAttr}
+                oninput="onBoilerBillInputChange('kazanKargazM3', this.value)" class="${inputCls}">
+              <div class="bg-orange-50/70 rounded-xl p-3 border border-orange-100">
+                <div class="text-[10px] font-bold text-slate-500 uppercase">Otomatik Fatura Tutarı (KDV Dahil)</div>
+                <div id="bbKazanGasTotalTl" class="text-lg font-black text-orange-800 tabular-nums">${window.formatTrTl(calc.kazanGas.grandTotalTl)}</div>
+                <div id="bbKazanGasSubMeta" class="text-[10px] text-slate-600 mt-1 leading-relaxed">
+                  Gaz Bedeli: ${window.formatTrTl(calc.kazanGas.baseGasTl)} • ÖTV: ${window.formatTrTl(calc.kazanGas.otvTl)} • KDV: ${window.formatTrTl(calc.kazanGas.vatTl)}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toplam Elektrik Şeridi -->
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="font-extrabold text-[#1E3A8A]">⚡ TOPLAM ELEKTRİK (Makarna + Değirmen Trafo): <span id="bbTotalElectricKwh" class="text-slate-900">${window.formatTrNum(calc.totalElectric.kwh, 0)} kWh</span></div>
+            <div id="bbTotalElectricTl" class="text-sm sm:text-base font-black text-[#1E3A8A] tabular-nums">${window.formatTrTl(calc.totalElectric.grandTotalTl)}</div>
+          </div>
+
+          <!-- Genişletilebilir Sanayi Birim Tarife Ayarları -->
+          ${showTariffs ? `
+            <div class="bg-white rounded-2xl border border-indigo-200 custom-shadow p-4 space-y-3">
+              <div class="font-extrabold text-xs sm:text-sm text-indigo-950">⚙️ SANAYİ ELEKTRİK &amp; KARGAZ BİRİM TARİFE AYARLARI (TL)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Elektrik Aktif Birim (TL/kWh)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.electricActiveRateTl || 0)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('electricActiveRateTl', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Elektrik Dağıtım (TL/kWh)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.electricDistributionRateTl || 0)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('electricDistributionRateTl', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Belediye ETV (%)</label>
+                  <input type="number" step="0.1" min="0" value="${Number(rec.electricEtvPercent || 0)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('electricEtvPercent', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Elektrik KDV (%)</label>
+                  <input type="number" step="0.1" min="0" value="${Number(rec.electricVatPercent || 0)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('electricVatPercent', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Kargaz Birim Fiyat (TL/m³)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.gasUnitRateTl || 0)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('gasUnitRateTl', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Kargaz ÖTV (TL/m³)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.gasOtvPerM3Tl || 0)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('gasOtvPerM3Tl', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Kargaz KDV (%)</label>
+                  <input type="number" step="0.1" min="0" value="${Number(rec.gasVatPercent || 0)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('gasVatPercent', this.value)" class="${inputCls}">
+                </div>
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Açıklama / Not -->
+          <div class="bg-white rounded-2xl border border-slate-200 custom-shadow p-4 space-y-2 text-xs">
+            <label class="block font-extrabold text-slate-700">FATURA / DÖNEM AÇIKLAMA NOTU</label>
+            <input type="text" value="${escapeHtml(rec.notes || "")}" ${disabledAttr}
+              oninput="onBoilerBillInputChange('notes', this.value, true)"
+              placeholder="Örn: Kasım 2026 sanayi elektrik ve kargaz fatura verileri"
+              class="${inputCls}">
+          </div>
+        </div>
+      `;
+    };
+
     window.renderUtilityControls = function() {
       const u = window.currentUser;
       const allFormKeys = Object.keys(UTILITY_FORM_DEFS);
       const visibleFormKeys = allFormKeys.filter(fid => window.canUserViewSubPage(window.utilityFormToSubPage(fid), u));
       const canViewWater = window.canUserViewSubPage("util_water", u);
+      const canViewCons = window.canUserViewSubPage("util_consumables", u) || canViewWater || window.canUserViewSubPage("util_compressor", u);
+      const canEditCons = window.canUserEditSubPage("util_consumables", u);
+      const canViewBill = window.canUserViewSubPage("util_boiler_billing", u) || window.canEditBoilerEnergyBilling(u);
+      const canEditBill = window.canEditBoilerEnergyBilling(u);
       const canViewAllTables = window.canUserViewAllUtilityTables(u);
 
       if (window.utilityUiState.formType === "WATER_FILTER") {
@@ -18084,10 +19198,23 @@
       if (!canViewWater && window.utilityUiState.viewMode === "filter") {
         window.utilityUiState.viewMode = "hourly";
       }
+      if (!canViewCons && window.utilityUiState.viewMode === "consumables") {
+        window.utilityUiState.viewMode = "hourly";
+      }
+      if (!canViewBill && window.utilityUiState.viewMode === "boilerBilling") {
+        window.utilityUiState.viewMode = "hourly";
+      }
+      if (visibleFormKeys.length === 0 && (window.utilityUiState.viewMode === "hourly" || window.utilityUiState.viewMode === "tables")) {
+        if (canViewBill) window.utilityUiState.viewMode = "boilerBilling";
+        else if (canViewCons) window.utilityUiState.viewMode = "consumables";
+      }
 
       const viewMode = window.utilityUiState.viewMode || "hourly";
       const formType = window.utilityUiState.formType;
       const isWaterFilter = (viewMode === "filter" && canViewWater);
+      const isConsumables = (viewMode === "consumables" && canViewCons);
+      const isBoilerBilling = (viewMode === "boilerBilling" && canViewBill);
+      const isSpecialTab = isWaterFilter || isConsumables || isBoilerBilling;
       const isHourlyMode = (viewMode === "hourly");
       const hasFormAccess = visibleFormKeys.length > 0;
       const canViewRefs = window.canUserViewSubPage("util_references", u);
@@ -18097,7 +19224,7 @@
       const def = UTILITY_FORM_DEFS[formType] || UTILITY_FORM_DEFS.COMPRESSOR;
       const canEdit = hasFormAccess && window.canUserEditSubPage(window.utilityFormToSubPage(formType), u);
 
-      if (hasFormAccess) {
+      if (hasFormAccess && !isSpecialTab) {
         syncAllUtilityDraftsFromCloud(window.utilityUiState.loadedDateIso !== dateIso);
       }
 
@@ -18108,23 +19235,35 @@
 
       const codeBadge = document.getElementById("utilityFormCodeBadge");
       if (codeBadge) {
-        codeBadge.innerText = isWaterFilter ? "FR-41 EK" : (isHourlyMode ? `SAAT ${window.utilityUiState.selectedHour}` : (hasFormAccess ? def.shortBadge : "REF"));
+        codeBadge.innerText = isBoilerBilling
+          ? "KAZAN TL"
+          : (isConsumables
+              ? "SARF"
+              : (isWaterFilter ? "FR-41 EK" : (isHourlyMode ? `SAAT ${window.utilityUiState.selectedHour}` : (hasFormAccess ? def.shortBadge : "REF"))));
       }
       const titleEl = document.getElementById("utilityFormMainTitle");
       if (titleEl) {
-        titleEl.innerText = isWaterFilter
-          ? "SU ARITMA • MEMBRAN VE FİLTRE DEĞİŞİMİ"
-          : (isHourlyMode
-              ? "YARDIMCI TESİSLER SAATLİK KONTROL (TEK SAYFA)"
-              : (hasFormAccess ? def.documentTitle : "YARDIMCI TESİSLER KONTROL PANELİ"));
+        titleEl.innerText = isBoilerBilling
+          ? "KAZAN DAİRESİ • ENERJİ & OTOMATİK TL FATURA"
+          : (isConsumables
+              ? "ARITMA & TESİS SARF MALZEME SAYIMI"
+              : (isWaterFilter
+                  ? "SU ARITMA • MEMBRAN VE FİLTRE DEĞİŞİMİ"
+                  : (isHourlyMode
+                      ? "YARDIMCI TESİSLER SAATLİK KONTROL (TEK SAYFA)"
+                      : (hasFormAccess ? def.documentTitle : "YARDIMCI TESİSLER KONTROL PANELİ"))));
       }
 
-      const existing = (!isWaterFilter && hasFormAccess)
+      const existing = (!isSpecialTab && hasFormAccess)
         ? (window.allUtilityLogs || []).find(l => l.id === `${formType}_${dateIso}` || (l.formType === formType && l.dateIso === dateIso))
         : null;
       const metaEl = document.getElementById("utilityFormMetaText");
       if (metaEl) {
-        if (isWaterFilter) {
+        if (isBoilerBilling) {
+          metaEl.innerText = "TEKİNAK GIDA • Makarna Trafo (kWh), Değirmen Trafo (kWh) & Kazan Dairesi Kargaz (m³) Otomatik TL Fatura Hesabı";
+        } else if (isConsumables) {
+          metaEl.innerText = "TEKİNAK GIDA • Su Arıtma Kimyasalları, Filtreler, Kompresör & Forklift Hidrolik Yağ Sayım Tablosu";
+        } else if (isWaterFilter) {
           metaEl.innerText = "TEKİNAK GIDA SAN. VE TİC. A.Ş. • Su Arıtma (FR-41) • Torba Filtre, Kartuş Filtre & Membran Değişim Takibi";
         } else if (isHourlyMode) {
           metaEl.innerText = `TEKİNAK GIDA SAN. VE TİC. A.Ş. • Seçili saatte doldurulması gereken tesisler tek sayfada listelenir • ${formatDisplayDateTr(dateIso)}`;
@@ -18146,8 +19285,9 @@
       const btnModeHourly = document.getElementById("utilModeBtn_hourly");
       const btnModeTables = document.getElementById("utilModeBtn_tables");
       const btnModeFilter = document.getElementById("utilModeBtn_filter");
+      const btnModeCons = document.getElementById("utilModeBtn_consumables");
+      const btnModeBill = document.getElementById("utilModeBtn_boilerBilling");
       if (btnModeHourly) {
-        btnModeHourly.classList.toggle("hidden", !hasFormAccess);
         btnModeHourly.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${!hasFormAccess ? 'hidden ' : ''}${isHourlyMode ? 'bg-[#1E3A8A] text-amber-300 shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
       }
       if (btnModeTables) {
@@ -18157,6 +19297,12 @@
       if (btnModeFilter) {
         btnModeFilter.innerText = dayFilterCount > 0 ? `🧪 Membran & Filtre (${dayFilterCount})` : "🧪 Membran & Filtre Değişikliği";
         btnModeFilter.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${!canViewWater ? 'hidden ' : ''}${isWaterFilter ? 'bg-[#1E3A8A] text-amber-300 shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+      }
+      if (btnModeCons) {
+        btnModeCons.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${!canViewCons ? 'hidden ' : ''}${isConsumables ? 'bg-[#1E3A8A] text-amber-300 shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+      }
+      if (btnModeBill) {
+        btnModeBill.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${!canViewBill ? 'hidden ' : ''}${isBoilerBilling ? 'bg-[#1E3A8A] text-amber-300 shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
       }
 
       // Form Alt Sekmeleri (Yalnızca Tüm Tablolar Modunda)
@@ -18175,22 +19321,22 @@
         }
       });
 
-      updateUtilityWaterFilterAlertBanner(dateIso, canViewWater);
+      updateUtilityWaterFilterAlertBanner(dateIso, canViewWater && !isConsumables && !isBoilerBilling);
 
       const canExport = hasFormAccess && window.canUserExportExcel(u);
       const utilBanner = document.getElementById("utilityReadOnlyBanner");
       const anyEditableVisible = visibleFormKeys.some(fid => window.canUserEditSubPage(window.utilityFormToSubPage(fid), u));
-      if (utilBanner) utilBanner.classList.toggle("hidden", !hasFormAccess || (isHourlyMode ? anyEditableVisible : canEdit));
+      if (utilBanner) utilBanner.classList.toggle("hidden", isSpecialTab || !hasFormAccess || (isHourlyMode ? anyEditableVisible : canEdit));
       const btnTop = document.getElementById("btnUtilitySaveTop");
-      if (btnTop) btnTop.classList.toggle("hidden", isWaterFilter || isHourlyMode || !canEdit);
+      if (btnTop) btnTop.classList.toggle("hidden", isSpecialTab || isHourlyMode || !canEdit);
       const btnBot = document.getElementById("btnUtilitySaveBottom");
-      if (btnBot) btnBot.classList.toggle("hidden", isWaterFilter || isHourlyMode || !canEdit);
+      if (btnBot) btnBot.classList.toggle("hidden", isSpecialTab || isHourlyMode || !canEdit);
       const btnCopyMeta = document.getElementById("btnUtilCopyPrevMeta");
-      if (btnCopyMeta) btnCopyMeta.classList.toggle("hidden", isWaterFilter || isHourlyMode || !canEdit);
+      if (btnCopyMeta) btnCopyMeta.classList.toggle("hidden", isSpecialTab || isHourlyMode || !canEdit);
       const btnRef = document.getElementById("btnUtilityReferenceEditor");
-      if (btnRef) btnRef.classList.toggle("hidden", isWaterFilter || !canEditRefs);
+      if (btnRef) btnRef.classList.toggle("hidden", isSpecialTab || !canEditRefs);
       const btnExcelAll = document.getElementById("btnUtilityExcelAll");
-      if (btnExcelAll) btnExcelAll.classList.toggle("hidden", isWaterFilter || !canExport);
+      if (btnExcelAll) btnExcelAll.classList.toggle("hidden", isSpecialTab || !canExport);
       const btnExcel = document.getElementById("btnUtilityExcel");
       if (btnExcel) {
         btnExcel.classList.toggle("hidden", !(canExport && (isWaterFilter || viewMode === "tables")));
@@ -18202,15 +19348,17 @@
       const hourlyContainer = document.getElementById("utilityHourlyContainer");
       const container = document.getElementById("utilityFormTablesContainer");
       const wfContainer = document.getElementById("utilityWaterFilterContainer");
+      const consContainer = document.getElementById("utilityConsumablesContainer");
+      const billContainer = document.getElementById("utilityBoilerBillingContainer");
       const eomCard = document.getElementById("utilityCompressorEomCard");
       const bottomMeta = document.getElementById("utilityBottomMetaCard");
       const noFormsNotice = document.getElementById("utilNoSubPagesNotice");
       const savedDatesBar = document.getElementById("utilitySavedDatesBar");
 
-      if (noFormsNotice) noFormsNotice.classList.toggle("hidden", hasFormAccess);
-      if (savedDatesBar) savedDatesBar.classList.toggle("hidden", !hasFormAccess || isWaterFilter);
+      if (noFormsNotice) noFormsNotice.classList.toggle("hidden", hasFormAccess || isConsumables || isBoilerBilling);
+      if (savedDatesBar) savedDatesBar.classList.toggle("hidden", !hasFormAccess || isSpecialTab);
 
-      if (isWaterFilter) {
+      if (isSpecialTab) {
         const anomBanner = document.getElementById("utilityAnomalyBanner");
         if (anomBanner) anomBanner.classList.add("hidden");
         const recentAlertsBar = document.getElementById("utilityRecentAlertsBar");
@@ -18219,15 +19367,25 @@
         if (container) { container.classList.add("hidden"); container.innerHTML = ""; }
         if (eomCard) { eomCard.classList.add("hidden"); eomCard.innerHTML = ""; }
         if (bottomMeta) bottomMeta.classList.add("hidden");
-        if (wfContainer) {
-          wfContainer.classList.remove("hidden");
+        if (wfContainer) wfContainer.classList.toggle("hidden", !isWaterFilter);
+        if (consContainer) consContainer.classList.toggle("hidden", !isConsumables);
+        if (billContainer) billContainer.classList.toggle("hidden", !isBoilerBilling);
+        if (isWaterFilter) {
           renderWaterFilterSection(window.canUserEditSubPage("util_water", u), dateIso);
+        } else if (isConsumables) {
+          if (typeof window.ensureUtilityConsumablesLoadedOnce === "function") window.ensureUtilityConsumablesLoadedOnce();
+          window.renderUtilityConsumablesSection(canEditCons);
+        } else if (isBoilerBilling) {
+          if (typeof window.ensureBoilerEnergyBillsLoadedOnce === "function") window.ensureBoilerEnergyBillsLoadedOnce();
+          window.renderBoilerEnergyBillingSection(canEditBill);
         }
         lucide.createIcons();
         return;
       }
 
       if (wfContainer) { wfContainer.classList.add("hidden"); wfContainer.innerHTML = ""; }
+      if (consContainer) { consContainer.classList.add("hidden"); consContainer.innerHTML = ""; }
+      if (billContainer) { billContainer.classList.add("hidden"); billContainer.innerHTML = ""; }
 
       if (!hasFormAccess) {
         const anomBanner = document.getElementById("utilityAnomalyBanner");
@@ -19295,18 +20453,18 @@
 
     function renderAppVersionBadge() {
       const v = window.currentAppVersion || {
-        versionName: "1.7.6",
-        versionCode: 45,
+        versionName: "1.7.7",
+        versionCode: 46,
         releaseDate: "2026-11-30",
-        title: "Tekinak CMMS v1.7.6",
+        title: "Tekinak CMMS v1.7.7",
         changelog: [
-          "Paketleme Arıza (FR-59) tablosuna ayrı ayrı Arızayı Gideren ve Yetkili Kontrol Eden E-İmza alanları ile PDF imza çıktısı eklendi.",
-          "Paketleme Birimi altına ekipman kontrol listeli ve çift e-imzalı Periyodik Bakımlar sekmesi eklendi.",
-          "Paketleme Birimi altına 30.11.2026 şablonlu, otomatik AxB hesaplamalı ve imzalı Ay Sonu Sarf Malzeme tablosu eklendi (v1.7.6 - Kod: 45)."
+          "Sarf Malzeme tablosuna doğrudan + malzeme ekleme butonları eklendi, Düzenle butonu kaldırılıp satıra tek tıkla düzenleme getirildi ve Paketleme listesi 27 kalemle güncellendi.",
+          "Yardımcı Tesisler altına Su Arıtma Kimyasalları, Filtreler, Kompresör & Forklift Hidrolik Yağlarını içeren Arıtma & Tesis Sarf Sayımı sekmesi eklendi.",
+          "Kazan Dairesi altına yalnızca yetkilendirilmiş kişilerin girebildiği Makarna Trafo, Değirmen Trafo ve Kargaz tüketimlerini otomatik TL faturaya çeviren Enerji & Fatura modülü eklendi (v1.7.7 - Kod: 46)."
         ]
       };
-      const vName = v.versionName || "1.7.6";
-      const vCode = Number(v.versionCode || 45);
+      const vName = v.versionName || "1.7.7";
+      const vCode = Number(v.versionCode || 46);
       const localApkHref = `app-release.apk?v=${vCode}`;
 
       const badgeText = document.getElementById("topVersionBadgeText");
@@ -19365,7 +20523,7 @@
     };
 
     window.dismissWebUpdateBanner = function() {
-      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 45);
+      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 46);
       localStorage.setItem("tekinak_dismissed_ver_" + vCode, "1");
       const banner = document.getElementById("webAppUpdateBanner");
       if (banner) banner.classList.add("hidden");
@@ -19374,17 +20532,17 @@
     async function seedInitialAppVersionInFirebase() {
       try {
         const initialData = {
-          versionCode: 45,
-          versionName: "1.7.6",
-          releaseTag: "v1.7.6",
+          versionCode: 46,
+          versionName: "1.7.7",
+          releaseTag: "v1.7.7",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.6",
+          title: "Tekinak CMMS v1.7.7",
           changelog: [
-            "Paketleme Arıza (FR-59) tablosuna ayrı ayrı Arızayı Gideren ve Yetkili Kontrol Eden E-İmza alanları ile PDF imza çıktısı eklendi.",
-            "Paketleme Birimi altına ekipman kontrol listeli ve çift e-imzalı Periyodik Bakımlar sekmesi eklendi.",
-            "Paketleme Birimi altına 30.11.2026 şablonlu, otomatik AxB hesaplamalı ve imzalı Ay Sonu Sarf Malzeme tablosu eklendi (v1.7.6 - Kod: 45)."
+            "Sarf Malzeme tablosuna doğrudan + malzeme ekleme butonları eklendi, Düzenle butonu kaldırılıp satıra tek tıkla düzenleme getirildi ve Paketleme listesi 27 kalemle güncellendi.",
+            "Yardımcı Tesisler altına Su Arıtma Kimyasalları, Filtreler, Kompresör & Forklift Hidrolik Yağlarını içeren Arıtma & Tesis Sarf Sayımı sekmesi eklendi.",
+            "Kazan Dairesi altına yalnızca yetkilendirilmiş kişilerin girebildiği Makarna Trafo, Değirmen Trafo ve Kargaz tüketimlerini otomatik TL faturaya çeviren Enerji & Fatura modülü eklendi (v1.7.7 - Kod: 46)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -19403,10 +20561,10 @@
         alert("⛔ Yetkisiz İşlem: Mobil sürüm güncelleme yönetimi yalnızca usluozaykagan@gmail.com hesabına tanımlıdır.");
         return;
       }
-      const v = window.currentAppVersion || { versionCode: 45, versionName: "1.7.6", title: "Tekinak CMMS v1.7.6", apkUrl: "", changelog: [] };
-      document.getElementById("verFormCode").value = v.versionCode || 45;
-      document.getElementById("verFormName").value = v.versionName || "1.7.6";
-      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.6"})`;
+      const v = window.currentAppVersion || { versionCode: 46, versionName: "1.7.7", title: "Tekinak CMMS v1.7.7", apkUrl: "", changelog: [] };
+      document.getElementById("verFormCode").value = v.versionCode || 46;
+      document.getElementById("verFormName").value = v.versionName || "1.7.7";
+      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.7"})`;
       document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk";
       document.getElementById("verFormChangelog").value = (v.changelog && v.changelog.length) ? v.changelog.join("\n") : "Yeni bakım özellikleri ve performans iyileştirmeleri eklendi.";
       document.getElementById("modalAppVersion").classList.remove("hidden");
@@ -19431,7 +20589,7 @@
         return;
       }
       if (!name) {
-        alert("Lütfen sürüm adı giriniz (örn: 1.7.6).");
+        alert("Lütfen sürüm adı giriniz (örn: 1.7.7).");
         return;
       }
 
@@ -19491,17 +20649,17 @@
       }
       try {
         const payload = {
-          versionCode: 45,
-          versionName: "1.7.6",
-          releaseTag: "v1.7.6",
+          versionCode: 46,
+          versionName: "1.7.7",
+          releaseTag: "v1.7.7",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.6",
+          title: "Tekinak CMMS v1.7.7",
           changelog: [
-            "Paketleme Arıza (FR-59) tablosuna ayrı ayrı Arızayı Gideren ve Yetkili Kontrol Eden E-İmza alanları ile PDF imza çıktısı eklendi.",
-            "Paketleme Birimi altına ekipman kontrol listeli ve çift e-imzalı Periyodik Bakımlar sekmesi eklendi.",
-            "Paketleme Birimi altına 30.11.2026 şablonlu, otomatik AxB hesaplamalı ve imzalı Ay Sonu Sarf Malzeme tablosu eklendi (v1.7.6 - Kod: 45)."
+            "Sarf Malzeme tablosuna doğrudan + malzeme ekleme butonları eklendi, Düzenle butonu kaldırılıp satıra tek tıkla düzenleme getirildi ve Paketleme listesi 27 kalemle güncellendi.",
+            "Yardımcı Tesisler altına Su Arıtma Kimyasalları, Filtreler, Kompresör & Forklift Hidrolik Yağlarını içeren Arıtma & Tesis Sarf Sayımı sekmesi eklendi.",
+            "Kazan Dairesi altına yalnızca yetkilendirilmiş kişilerin girebildiği Makarna Trafo, Değirmen Trafo ve Kargaz tüketimlerini otomatik TL faturaya çeviren Enerji & Fatura modülü eklendi (v1.7.7 - Kod: 46)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -19510,7 +20668,7 @@
         window.currentAppVersion = payload;
         renderAppVersionBadge();
         closeModal("modalAppVersion");
-        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.6 (Kod: 45) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
+        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.7 (Kod: 46) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
       } catch (err) {
         alert("Eşitleme hatası: " + err.message);
       }
