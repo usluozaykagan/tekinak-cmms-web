@@ -36,7 +36,7 @@
   <!-- SheetJS for authentic Microsoft Excel (.xlsx) Generation -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <!-- 10 İSG Kontrol Listesi Şablonu (136 Konu Başlığı, 1.347 Madde) -->
-  <script src="isg_checklist_templates.js?v=43"></script>
+  <script src="isg_checklist_templates.js?v=44"></script>
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -343,9 +343,9 @@
         </div>
 
         <div class="pt-3 text-center border-t border-slate-100 flex flex-col items-center justify-center gap-2">
-          <a href="app-release.apk?v=43" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
+          <a href="app-release.apk?v=44" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
             <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span id="loginApkBtnText">Android APK İndir (v1.7.4)</span>
+            <span id="loginApkBtnText">Android APK İndir (v1.7.5)</span>
           </a>
           <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -396,15 +396,15 @@
         </div>
 
         <!-- Android APK İndir Butonu (Tüm Kullanıcılar Görür) -->
-        <a href="app-release.apk?v=43" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
+        <a href="app-release.apk?v=44" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
           <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topApkBtnText">APK İndir (v1.7.4)</span>
+          <span id="topApkBtnText">APK İndir (v1.7.5)</span>
         </a>
 
         <!-- Mobil Sürüm Yönetimi Butonu (Sadece usluozaykagan@gmail.com için görünür) -->
         <button id="topAppVersionBtn" onclick="openAppVersionModal()" style="display: none;" class="hidden items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-600/70 hover:bg-emerald-600 text-white border border-emerald-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Firebase Mobil Sürüm Kontrolü ve Güncelleme">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topVersionBadgeText">Sürüm: v1.7.4</span>
+          <span id="topVersionBadgeText">Sürüm: v1.7.5</span>
         </button>
 
         <!-- Saha Chatbox Butonu (Badged) -->
@@ -495,11 +495,11 @@
         </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold text-blue-950">
-              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.4</span>
-              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.4 (Kod: 43)</span>
+              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.5</span>
+              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.5 (Kod: 44)</span>
             </div>
             <div id="webUpdateBannerSummary" class="text-[11px] text-slate-600 mt-0.5 break-words">
-              Koyu tema kullanan Android telefonlardaki form görünürlüğü, buton renkleri ve alt çubuk yerleşimi düzeltildi!
+              Firebase günlük okuma tüketimini %80–90 azaltan önbellek ve sekme bazlı tembel veri yükleme güncellemesi yayında!
             </div>
           </div>
         </div>
@@ -507,9 +507,9 @@
           <button type="button" onclick="toggleWebUpdateChangelog()" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-blue-800 border border-blue-200 rounded-lg font-bold text-[11px] transition">
             Yenilikler
           </button>
-          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=43" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
+          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=44" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.4)</span>
+            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.5)</span>
           </a>
         <button type="button" onclick="dismissWebUpdateBanner()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg" title="Bu sürüm için gizle">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -2038,7 +2038,7 @@
         <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
           <div class="flex items-center gap-1.5 font-semibold text-slate-700">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            <span id="profSystemVersionText">Sistem Sürümü: v1.7.4</span>
+            <span id="profSystemVersionText">Sistem Sürümü: v1.7.5</span>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Güncel ✓</span>
         </div>
@@ -2804,12 +2804,12 @@
         <div>
           <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Aktif Firebase Sürümü</div>
           <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2" id="verModalCurrentBadge">
-            <span id="verModalVersionName">v1.7.4</span>
-            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 43</span>
+            <span id="verModalVersionName">v1.7.5</span>
+            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 44</span>
           </div>
         </div>
         <div class="text-right text-[11px] text-emerald-700">
-          <div>Son Yayın: <span id="verModalReleaseDate" class="font-semibold">2026-11-29</span></div>
+          <div>Son Yayın: <span id="verModalReleaseDate" class="font-semibold">2026-11-30</span></div>
           <div class="text-emerald-600 font-medium flex items-center justify-end gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Anlık Dinlemede</div>
         </div>
       </div>
@@ -2818,18 +2818,18 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Kodu (Build Code) *</label>
-            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 44" min="1">
+            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 45" min="1">
             <span class="text-[10px] text-slate-400">Yeni sürüm için kod mevcut koddan büyük olmalıdır</span>
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Adı (Version Name) *</label>
-            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.4">
+            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.5">
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Güncelleme Bildirim Başlığı *</label>
-          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.4)">
+          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.5)">
         </div>
 
         <div>
@@ -2848,9 +2848,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t">
-          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.4 (Kod: 43) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
+          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.5 (Kod: 44) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>Mevcut APK ile Eşitle (v1.7.4 - Kod: 43)</span>
+            <span>Mevcut APK ile Eşitle (v1.7.5 - Kod: 44)</span>
           </button>
           <div class="flex gap-2">
             <button type="button" onclick="closeModal('modalAppVersion')" class="px-4 py-2 border rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Kapat</button>
@@ -6905,7 +6905,7 @@
           window.currentAppVersion = data;
           renderAppVersionBadge();
           const verCodeNum = Number(data.versionCode || 0);
-          if (isMasterNow && verCodeNum < 43) {
+          if (isMasterNow && verCodeNum < 44) {
             seedInitialAppVersionInFirebase();
           }
         } else if (isMasterNow) {
@@ -18016,18 +18016,18 @@
 
     function renderAppVersionBadge() {
       const v = window.currentAppVersion || {
-        versionName: "1.7.4",
-        versionCode: 43,
-        releaseDate: "2026-11-29",
-        title: "Tekinak CMMS v1.7.4",
+        versionName: "1.7.5",
+        versionCode: 44,
+        releaseDate: "2026-11-30",
+        title: "Tekinak CMMS v1.7.5",
         changelog: [
-          "Koyu tema kullanan Android telefonlarda İSG Uygunsuzluk Evrakı ve form alanlarındaki görünmez beyaz yazı, siyah buton metni ve soluk etiket sorunu tamamen giderildi.",
-          "Uygunsuzluk Evrakı tam ekran pencere düzeni ve alt Kaydet / PDF çubuğu sistem gezinme çubuğuna göre optimize edildi.",
-          "Web portalında personel girişindeki yetki kontrolü döngü hatası düzeltildi (v1.7.4 - Kod: 43)."
+          "Firebase Firestore günlük okuma tüketimini %80-90 azaltan sekme bazlı tembel veri yükleme ve sorgu limitleri devreye alındı.",
+          "Android (100 MB disk) ve Web (IndexedDB) kalıcı yerel önbellek aktif edilerek tekrar açılışlardaki gereksiz bulut okumaları kaldırıldı.",
+          "Nadir değişen ayarlar tek seferlik okumaya alındı, çevrimiçi kalp atışı seyrekleştirildi ve performans iyileştirildi (v1.7.5 - Kod: 44)."
         ]
       };
-      const vName = v.versionName || "1.7.4";
-      const vCode = Number(v.versionCode || 43);
+      const vName = v.versionName || "1.7.5";
+      const vCode = Number(v.versionCode || 44);
       const localApkHref = `app-release.apk?v=${vCode}`;
 
       const badgeText = document.getElementById("topVersionBadgeText");
@@ -18086,7 +18086,7 @@
     };
 
     window.dismissWebUpdateBanner = function() {
-      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 43);
+      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 44);
       localStorage.setItem("tekinak_dismissed_ver_" + vCode, "1");
       const banner = document.getElementById("webAppUpdateBanner");
       if (banner) banner.classList.add("hidden");
@@ -18095,17 +18095,17 @@
     async function seedInitialAppVersionInFirebase() {
       try {
         const initialData = {
-          versionCode: 43,
-          versionName: "1.7.4",
-          releaseTag: "v1.7.4",
+          versionCode: 44,
+          versionName: "1.7.5",
+          releaseTag: "v1.7.5",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.4",
+          title: "Tekinak CMMS v1.7.5",
           changelog: [
-            "Koyu tema kullanan Android telefonlarda İSG Uygunsuzluk Evrakı ve form alanlarındaki görünmez beyaz yazı, siyah buton metni ve soluk etiket sorunu tamamen giderildi.",
-            "Uygunsuzluk Evrakı tam ekran pencere düzeni ve alt Kaydet / PDF çubuğu sistem gezinme çubuğuna göre optimize edildi.",
-            "Web portalında personel girişindeki yetki kontrolü döngü hatası düzeltildi (v1.7.4 - Kod: 43)."
+            "Firebase Firestore günlük okuma tüketimini %80-90 azaltan sekme bazlı tembel veri yükleme ve sorgu limitleri devreye alındı.",
+            "Android (100 MB disk) ve Web (IndexedDB) kalıcı yerel önbellek aktif edilerek tekrar açılışlardaki gereksiz bulut okumaları kaldırıldı.",
+            "Nadir değişen ayarlar tek seferlik okumaya alındı, çevrimiçi kalp atışı seyrekleştirildi ve performans iyileştirildi (v1.7.5 - Kod: 44)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -18124,10 +18124,10 @@
         alert("⛔ Yetkisiz İşlem: Mobil sürüm güncelleme yönetimi yalnızca usluozaykagan@gmail.com hesabına tanımlıdır.");
         return;
       }
-      const v = window.currentAppVersion || { versionCode: 43, versionName: "1.7.4", title: "Tekinak CMMS v1.7.4", apkUrl: "", changelog: [] };
-      document.getElementById("verFormCode").value = v.versionCode || 43;
-      document.getElementById("verFormName").value = v.versionName || "1.7.4";
-      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.4"})`;
+      const v = window.currentAppVersion || { versionCode: 44, versionName: "1.7.5", title: "Tekinak CMMS v1.7.5", apkUrl: "", changelog: [] };
+      document.getElementById("verFormCode").value = v.versionCode || 44;
+      document.getElementById("verFormName").value = v.versionName || "1.7.5";
+      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.5"})`;
       document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk";
       document.getElementById("verFormChangelog").value = (v.changelog && v.changelog.length) ? v.changelog.join("\n") : "Yeni bakım özellikleri ve performans iyileştirmeleri eklendi.";
       document.getElementById("modalAppVersion").classList.remove("hidden");
@@ -18152,7 +18152,7 @@
         return;
       }
       if (!name) {
-        alert("Lütfen sürüm adı giriniz (örn: 1.7.4).");
+        alert("Lütfen sürüm adı giriniz (örn: 1.7.5).");
         return;
       }
 
@@ -18212,17 +18212,17 @@
       }
       try {
         const payload = {
-          versionCode: 43,
-          versionName: "1.7.4",
-          releaseTag: "v1.7.4",
+          versionCode: 44,
+          versionName: "1.7.5",
+          releaseTag: "v1.7.5",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.4",
+          title: "Tekinak CMMS v1.7.5",
           changelog: [
-            "Koyu tema kullanan Android telefonlarda İSG Uygunsuzluk Evrakı ve form alanlarındaki görünmez beyaz yazı, siyah buton metni ve soluk etiket sorunu tamamen giderildi.",
-            "Uygunsuzluk Evrakı tam ekran pencere düzeni ve alt Kaydet / PDF çubuğu sistem gezinme çubuğuna göre optimize edildi.",
-            "Web portalında personel girişindeki yetki kontrolü döngü hatası düzeltildi (v1.7.4 - Kod: 43)."
+            "Firebase Firestore günlük okuma tüketimini %80-90 azaltan sekme bazlı tembel veri yükleme ve sorgu limitleri devreye alındı.",
+            "Android (100 MB disk) ve Web (IndexedDB) kalıcı yerel önbellek aktif edilerek tekrar açılışlardaki gereksiz bulut okumaları kaldırıldı.",
+            "Nadir değişen ayarlar tek seferlik okumaya alındı, çevrimiçi kalp atışı seyrekleştirildi ve performans iyileştirildi (v1.7.5 - Kod: 44)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -18231,7 +18231,7 @@
         window.currentAppVersion = payload;
         renderAppVersionBadge();
         closeModal("modalAppVersion");
-        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.4 (Kod: 43) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
+        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.5 (Kod: 44) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
       } catch (err) {
         alert("Eşitleme hatası: " + err.message);
       }

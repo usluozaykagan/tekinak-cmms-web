@@ -1,15 +1,15 @@
 {
-  "versionCode": 43,
-  "versionName": "1.7.4",
-  "releaseTag": "v1.7.4",
-  "releaseDate": "2026-11-29",
+  "versionCode": 44,
+  "versionName": "1.7.5",
+  "releaseTag": "v1.7.5",
+  "releaseDate": "2026-11-30",
   "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.7.4)",
+  "title": "Yeni Sürüm Mevcut (v1.7.5)",
   "changelog": [
-    "Koyu tema kullanan Android telefonlarda İSG Uygunsuzluk Evrakı ve form alanlarındaki görünmez beyaz yazı, siyah buton metni ve soluk etiket sorunu tamamen giderildi.",
-    "Uygunsuzluk Evrakı tam ekran pencere düzeni ve alt Kaydet / PDF çubuğu sistem gezinme çubuğuna göre optimize edildi.",
-    "Web portalında personel girişindeki yetki kontrolü döngü hatası düzeltildi (v1.7.4 - Kod: 43)."
+    "Firebase Firestore günlük okuma tüketimini %80-90 azaltan sekme bazlı tembel veri yükleme ve sorgu limitleri devreye alındı.",
+    "Android (100 MB disk) ve Web (IndexedDB) kalıcı yerel önbellek aktif edilerek tekrar açılışlardaki gereksiz bulut okumaları kaldırıldı.",
+    "Nadir değişen ayarlar tek seferlik okumaya alındı, çevrimiçi kalp atışı seyrekleştirildi ve performans iyileştirildi (v1.7.5 - Kod: 44)."
   ],
   "forceUpdate": false
 }
