@@ -1,15 +1,15 @@
 {
-  "versionCode": 44,
-  "versionName": "1.7.5",
-  "releaseTag": "v1.7.5",
+  "versionCode": 45,
+  "versionName": "1.7.6",
+  "releaseTag": "v1.7.6",
   "releaseDate": "2026-11-30",
   "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.7.5)",
+  "title": "Yeni Sürüm Mevcut (v1.7.6)",
   "changelog": [
-    "Firebase Firestore günlük okuma tüketimini %80-90 azaltan sekme bazlı tembel veri yükleme ve sorgu limitleri devreye alındı.",
-    "Android (100 MB disk) ve Web (IndexedDB) kalıcı yerel önbellek aktif edilerek tekrar açılışlardaki gereksiz bulut okumaları kaldırıldı.",
-    "Nadir değişen ayarlar tek seferlik okumaya alındı, çevrimiçi kalp atışı seyrekleştirildi ve performans iyileştirildi (v1.7.5 - Kod: 44)."
+    "Paketleme Arıza (FR-59) tablosuna ayrı ayrı Arızayı Gideren ve Yetkili Kontrol Eden E-İmza alanları ile PDF imza çıktısı eklendi.",
+    "Paketleme Birimi altına ekipman kontrol listeli ve çift e-imzalı Periyodik Bakımlar sekmesi eklendi.",
+    "Paketleme Birimi altına 30.11.2026 şablonlu, otomatik AxB hesaplamalı ve imzalı Ay Sonu Sarf Malzeme tablosu eklendi (v1.7.6 - Kod: 45)."
   ],
   "forceUpdate": false
 }

@@ -36,7 +36,7 @@
   <!-- SheetJS for authentic Microsoft Excel (.xlsx) Generation -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <!-- 10 İSG Kontrol Listesi Şablonu (136 Konu Başlığı, 1.347 Madde) -->
-  <script src="isg_checklist_templates.js?v=44"></script>
+  <script src="isg_checklist_templates.js?v=45"></script>
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -343,9 +343,9 @@
         </div>
 
         <div class="pt-3 text-center border-t border-slate-100 flex flex-col items-center justify-center gap-2">
-          <a href="app-release.apk?v=44" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
+          <a href="app-release.apk?v=45" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
             <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span id="loginApkBtnText">Android APK İndir (v1.7.5)</span>
+            <span id="loginApkBtnText">Android APK İndir (v1.7.6)</span>
           </a>
           <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -396,15 +396,15 @@
         </div>
 
         <!-- Android APK İndir Butonu (Tüm Kullanıcılar Görür) -->
-        <a href="app-release.apk?v=44" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
+        <a href="app-release.apk?v=45" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
           <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topApkBtnText">APK İndir (v1.7.5)</span>
+          <span id="topApkBtnText">APK İndir (v1.7.6)</span>
         </a>
 
         <!-- Mobil Sürüm Yönetimi Butonu (Sadece usluozaykagan@gmail.com için görünür) -->
         <button id="topAppVersionBtn" onclick="openAppVersionModal()" style="display: none;" class="hidden items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-600/70 hover:bg-emerald-600 text-white border border-emerald-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Firebase Mobil Sürüm Kontrolü ve Güncelleme">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topVersionBadgeText">Sürüm: v1.7.5</span>
+          <span id="topVersionBadgeText">Sürüm: v1.7.6</span>
         </button>
 
         <!-- Saha Chatbox Butonu (Badged) -->
@@ -495,11 +495,11 @@
         </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold text-blue-950">
-              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.5</span>
-              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.5 (Kod: 44)</span>
+              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.6</span>
+              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.6 (Kod: 45)</span>
             </div>
             <div id="webUpdateBannerSummary" class="text-[11px] text-slate-600 mt-0.5 break-words">
-              Firebase günlük okuma tüketimini %80–90 azaltan önbellek ve sekme bazlı tembel veri yükleme güncellemesi yayında!
+              Paketleme FR-59 Çift E-İmza, Periyodik Bakımlar ve Ay Sonu Sarf Malzeme tablosu yayında!
             </div>
           </div>
         </div>
@@ -507,9 +507,9 @@
           <button type="button" onclick="toggleWebUpdateChangelog()" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-blue-800 border border-blue-200 rounded-lg font-bold text-[11px] transition">
             Yenilikler
           </button>
-          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=44" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
+          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=45" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.5)</span>
+            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.6)</span>
           </a>
         <button type="button" onclick="dismissWebUpdateBanner()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg" title="Bu sürüm için gizle">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -976,14 +976,39 @@
               <i data-lucide="plus" class="w-4 h-4"></i> + Yeni FR-59 Tablo Kaydı
             </button>
           </div>
+          <div id="pkgPeriodicActions" class="hidden flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <button type="button" onclick="printPackagingPeriodicList()" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i> Yazdır / PDF
+            </button>
+            <button type="button" id="btnAddPackagingPeriodic" onclick="openPackagingPeriodicModal()" class="px-4 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> + Yeni Periyodik Bakım
+            </button>
+          </div>
+          <div id="pkgConsumablesActions" class="hidden flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <button type="button" onclick="printPackagingConsumablesSheet()" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i> Yazdır / PDF
+            </button>
+            <button type="button" id="btnAddPkgConsRow" onclick="openPkgConsumableRowModal()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> + Satır Ekle
+            </button>
+            <button type="button" id="btnSavePkgConsSheet" onclick="savePackagingConsumablesSheet()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
+              <i data-lucide="save" class="w-4 h-4"></i> Buluta Kaydet
+            </button>
+          </div>
         </div>
-        <!-- Alt Sekme Geçişi: Vardiya & KKN | Paketleme Arıza (FR-59) -->
-        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+        <!-- Alt Sekme Geçişi (4 Alt Sekme) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-slate-100">
           <button type="button" id="pkgBranchBtn_shifts" onclick="switchPackagingBranch('shifts')" class="px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-[#1E3A8A] text-amber-300 shadow-sm">
-            📦 Vardiya &amp; KKN Takibi (<span id="pkgShiftsCountBadge">0</span>)
+            📦 Vardiya &amp; KKN (<span id="pkgShiftsCountBadge">0</span>)
           </button>
           <button type="button" id="pkgBranchBtn_fr59" onclick="switchPackagingBranch('fr59')" class="px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200">
-            🛠️ Paketleme Arıza (FR-59) (<span id="pkgFr59CountBadge">0</span>)
+            🛠️ Arıza FR-59 (<span id="pkgFr59CountBadge">0</span>)
+          </button>
+          <button type="button" id="pkgBranchBtn_periodic" onclick="switchPackagingBranch('periodic')" class="px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200">
+            🔧 Periyodik Bakım (<span id="pkgPeriodicCountBadge">0</span>)
+          </button>
+          <button type="button" id="pkgBranchBtn_consumables" onclick="switchPackagingBranch('consumables')" class="px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200">
+            📋 Sarf Malzeme (<span id="pkgConsCountBadge">19</span>)
           </button>
         </div>
       </div>
@@ -995,7 +1020,7 @@
             <div class="bg-red-700 text-white font-black text-sm px-5 py-3 flex items-center justify-center tracking-wider">BERRAK</div>
             <div class="flex-1 text-center py-2.5 px-4 bg-slate-50">
               <div class="font-black text-base text-slate-900 tracking-wide">ARIZA VE BAKIM TAKİP FORMU</div>
-              <div class="text-[11px] font-semibold text-slate-500">FR-59 07.07.2017/01/28.02.2025 • Paketleme Arıza ve Bakım Kayıt Tablosu</div>
+              <div class="text-[11px] font-semibold text-slate-500">FR-59 07.07.2017/01/28.02.2025 • Çift E-İmzalı Arıza &amp; Bakım Takip Tablosu</div>
             </div>
             <div class="flex items-center justify-center gap-3 px-4 py-2 bg-white border-t sm:border-t-0 sm:border-l border-slate-300 text-xs">
               <div class="text-center"><div id="pkgFr59StatTotal" class="text-lg font-black text-[#1E3A8A]">0</div><div class="text-[10px] font-bold text-slate-500">Toplam</div></div>
@@ -1003,6 +1028,8 @@
               <div class="text-center"><div id="pkgFr59StatToday" class="text-lg font-black text-sky-700">0</div><div class="text-[10px] font-bold text-slate-500">Bugün</div></div>
               <div class="w-px h-7 bg-slate-200"></div>
               <div class="text-center"><div id="pkgFr59StatClean" class="text-lg font-black text-emerald-700">0</div><div class="text-[10px] font-bold text-slate-500">Temizlik ✓</div></div>
+              <div class="w-px h-7 bg-slate-200"></div>
+              <div class="text-center"><div id="pkgFr59StatSigned" class="text-lg font-black text-indigo-700">0</div><div class="text-[10px] font-bold text-slate-500">Kontrol İmza</div></div>
             </div>
           </div>
 
@@ -1021,6 +1048,77 @@
         </div>
 
         <div id="pkgFr59Container" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- PAKETLEME PERİYODİK BAKIMLAR BÖLÜMÜ -->
+      <div id="pkgPeriodicSection" class="hidden space-y-4">
+        <div class="bg-white p-4 rounded-2xl border-2 border-slate-300 custom-shadow space-y-3">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-black text-base text-[#1E3A8A]">🔧 PAKETLEME BİRİMİ PERİYODİK BAKIMLAR</div>
+              <div class="text-[11px] font-semibold text-slate-500">Ekipman grubu kontrol listeleri • İşi Yapan &amp; Yetkili Kontrol Eden ayrı E-İmza onayı</div>
+            </div>
+            <div class="flex items-center gap-3 text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+              <div class="text-center"><div id="pkgPmStatTotal" class="text-lg font-black text-[#1E3A8A]">0</div><div class="text-[10px] font-bold text-slate-500">Toplam</div></div>
+              <div class="w-px h-7 bg-slate-200"></div>
+              <div class="text-center"><div id="pkgPmStatDone" class="text-lg font-black text-emerald-700">0</div><div class="text-[10px] font-bold text-slate-500">Tamamlandı</div></div>
+              <div class="w-px h-7 bg-slate-200"></div>
+              <div class="text-center"><div id="pkgPmStatPendingSig" class="text-lg font-black text-amber-700">0</div><div class="text-[10px] font-bold text-slate-500">Kontrol Bekleyen</div></div>
+            </div>
+          </div>
+          <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 text-xs">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="pkgPmSearchInput" oninput="renderPackagingPeriodic()" placeholder="Makine, ekipman grubu, kontrol maddesi, işi yapan veya kontrol eden ara..." class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-[#1E3A8A]">
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5" id="pkgPmPeriodFilterBar">
+              <button type="button" onclick="setPkgPmPeriodFilter('Tümü')" data-pm-period="Tümü" class="px-2.5 py-1.5 rounded-full font-bold bg-[#1E3A8A] text-amber-300 text-[11px]">Tümü</button>
+              <button type="button" onclick="setPkgPmPeriodFilter('Günlük')" data-pm-period="Günlük" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px]">Günlük</button>
+              <button type="button" onclick="setPkgPmPeriodFilter('Haftalık')" data-pm-period="Haftalık" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px]">Haftalık</button>
+              <button type="button" onclick="setPkgPmPeriodFilter('Aylık')" data-pm-period="Aylık" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px]">Aylık</button>
+              <button type="button" onclick="setPkgPmPeriodFilter('3 Aylık')" data-pm-period="3 Aylık" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px]">3 Aylık</button>
+              <button type="button" onclick="setPkgPmPeriodFilter('6 Aylık')" data-pm-period="6 Aylık" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px]">6 Aylık</button>
+              <button type="button" onclick="setPkgPmPeriodFilter('Yıllık')" data-pm-period="Yıllık" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px]">Yıllık</button>
+            </div>
+          </div>
+        </div>
+        <div id="pkgPeriodicContainer" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- PAKETLEME AY SONU SARF MALZEME TABLOSU BÖLÜMÜ -->
+      <div id="pkgConsumablesSection" class="hidden space-y-4">
+        <div class="bg-white p-4 rounded-2xl border-2 border-slate-300 custom-shadow space-y-3">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+            <div>
+              <div id="pkgConsSheetTitle" class="font-black text-base text-[#1E3A8A]">30.11.2026 AY SONU SARF MALZEME</div>
+              <div id="pkgConsSheetMeta" class="text-[11px] font-semibold text-slate-500">19 Sarf Malzeme Kalemi • Tek dönem tek belge (en düşük bulut okuma maliyeti)</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="pkgConsPeriodChips" class="flex flex-wrap items-center gap-1.5"></div>
+              <button type="button" id="btnNewPkgConsPeriod" onclick="openPkgConsumablePeriodModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold">+ Yeni Dönem</button>
+            </div>
+          </div>
+          <div id="pkgConsUnsavedBanner" class="hidden px-3 py-2 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold flex items-center justify-between">
+            <span>⚠️ Kaydedilmemiş değişiklikler var — üstteki "Buluta Kaydet" butonuna basın.</span>
+            <button type="button" onclick="savePackagingConsumablesSheet()" class="px-3 py-1 bg-emerald-700 text-white rounded-lg text-[11px] font-bold">Şimdi Kaydet</button>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-400">
+            <table class="w-full border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#1E3A8A] text-amber-200 text-left">
+                  <th class="border border-slate-600 px-2.5 py-2 w-10 text-center">#</th>
+                  <th class="border border-slate-600 px-3 py-2">ÜRÜN ADI</th>
+                  <th class="border border-slate-600 px-3 py-2 w-44">KOLİ</th>
+                  <th class="border border-slate-600 px-3 py-2 w-36">ADET</th>
+                  <th class="border border-slate-600 px-2 py-2 w-24 text-center">İŞLEM</th>
+                </tr>
+              </thead>
+              <tbody id="pkgConsumablesTableBody"></tbody>
+            </table>
+          </div>
+          <!-- Sayımı Yapan & Yetkili Kontrol Eden E-İmza Kartları -->
+          <div id="pkgConsumablesSignRow" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1"></div>
+        </div>
       </div>
 
       <!-- VARDİYA & KKN BÖLÜMÜ SARMALAYICI -->
@@ -2038,7 +2136,7 @@
         <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
           <div class="flex items-center gap-1.5 font-semibold text-slate-700">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            <span id="profSystemVersionText">Sistem Sürümü: v1.7.5</span>
+            <span id="profSystemVersionText">Sistem Sürümü: v1.7.6</span>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Güncel ✓</span>
         </div>
@@ -2804,8 +2902,8 @@
         <div>
           <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Aktif Firebase Sürümü</div>
           <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2" id="verModalCurrentBadge">
-            <span id="verModalVersionName">v1.7.5</span>
-            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 44</span>
+            <span id="verModalVersionName">v1.7.6</span>
+            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 45</span>
           </div>
         </div>
         <div class="text-right text-[11px] text-emerald-700">
@@ -2823,13 +2921,13 @@
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Adı (Version Name) *</label>
-            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.5">
+            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.6">
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Güncelleme Bildirim Başlığı *</label>
-          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.5)">
+          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.6)">
         </div>
 
         <div>
@@ -2848,9 +2946,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t">
-          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.5 (Kod: 44) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
+          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.6 (Kod: 45) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>Mevcut APK ile Eşitle (v1.7.5 - Kod: 44)</span>
+            <span>Mevcut APK ile Eşitle (v1.7.6 - Kod: 45)</span>
           </button>
           <div class="flex gap-2">
             <button type="button" onclick="closeModal('modalAppVersion')" class="px-4 py-2 border rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Kapat</button>
@@ -3255,14 +3353,16 @@
           </div>
           <input type="text" id="fr59Cleaning" value="Yapıldı" placeholder="Yapıldı" class="w-full border border-slate-300 rounded-lg p-2.5 font-semibold">
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">BAKIM/ARIZAYI GİDEREN</label>
-            <input type="text" id="fr59ResolvedBy" list="fr59StaffOptions" placeholder="Ad Soyad" class="w-full border border-slate-300 rounded-lg p-2.5 font-semibold">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="p-3 rounded-xl border border-slate-300 bg-slate-50 space-y-2">
+            <label class="block font-extrabold text-[#1E3A8A] text-[11px]">BAKIM / ARIZAYI GİDEREN</label>
+            <input type="text" id="fr59ResolvedBy" list="fr59StaffOptions" placeholder="Ad Soyad" class="w-full border border-slate-300 bg-white rounded-lg p-2 font-semibold">
+            <div id="fr59ResolverSigBox" class="rounded-lg border border-dashed border-slate-400 bg-white min-h-[76px] flex flex-col items-center justify-center p-2 text-center"></div>
           </div>
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">KONTROL EDEN</label>
-            <input type="text" id="fr59CheckedBy" list="fr59StaffOptions" placeholder="Ad Soyad" class="w-full border border-slate-300 rounded-lg p-2.5 font-semibold">
+          <div class="p-3 rounded-xl border border-slate-300 bg-slate-50 space-y-2">
+            <label class="block font-extrabold text-emerald-800 text-[11px]">KONTROL EDEN (YETKİLİ)</label>
+            <input type="text" id="fr59CheckedBy" list="fr59StaffOptions" placeholder="Yetkili kontrol imzalayacak" class="w-full border border-slate-300 bg-white rounded-lg p-2 font-semibold">
+            <div id="fr59CheckerSigBox" class="rounded-lg border border-dashed border-slate-400 bg-white min-h-[76px] flex flex-col items-center justify-center p-2 text-center"></div>
           </div>
         </div>
         <datalist id="fr59StaffOptions"></datalist>
@@ -3270,6 +3370,151 @@
       <div class="flex justify-end gap-2 pt-2 border-t">
         <button type="button" onclick="closeModal('modalPackagingFaultForm')" class="px-4 py-2 border rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50">İptal</button>
         <button type="button" onclick="savePackagingFaultForm()" class="px-5 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow">FR-59 Kaydet &amp; Buluta Gönder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PAKETLEME PERİYODİK BAKIM KAYDI -->
+  <div id="modalPackagingPeriodic" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3">
+        <div>
+          <h3 id="pkgPmModalTitle" class="font-extrabold text-base text-slate-900">🔧 Paketleme Periyodik Bakım Kaydı</h3>
+          <p class="text-[11px] text-slate-500">Ekipman grubuna özel kontrol listesi • İşi Yapan &amp; Yetkili Kontrol Eden ayrı E-İmza</p>
+        </div>
+        <button type="button" onclick="closeModal('modalPackagingPeriodic')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <input type="hidden" id="pkgPmEditId">
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">EKİPMAN GRUBU *</label>
+            <select id="pkgPmGroup" onchange="onPkgPmGroupChange()" class="w-full border border-slate-300 rounded-lg p-2.5 font-semibold bg-white"></select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">MAKİNE / HAT ADI *</label>
+            <input type="text" id="pkgPmMachine" list="pkgPmMachineOptions" placeholder="Örn: Anselmo 104, Videojet 1..." class="w-full border border-slate-300 rounded-lg p-2.5 font-semibold">
+            <datalist id="pkgPmMachineOptions"></datalist>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">PERİYOT *</label>
+            <select id="pkgPmPeriod" onchange="onPkgPmDateOrPeriodChange()" class="w-full border border-slate-300 rounded-lg p-2.5 font-semibold bg-white">
+              <option value="Günlük">Günlük</option>
+              <option value="Haftalık" selected>Haftalık</option>
+              <option value="Aylık">Aylık</option>
+              <option value="3 Aylık">3 Aylık</option>
+              <option value="6 Aylık">6 Aylık</option>
+              <option value="Yıllık">Yıllık</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">BAKIM TARİHİ *</label>
+            <input type="date" id="pkgPmDateIso" onchange="onPkgPmDateOrPeriodChange()" class="w-full border border-slate-300 rounded-lg p-2.5 font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">SONRAKİ BAKIM TARİHİ</label>
+            <input type="date" id="pkgPmNextDueIso" class="w-full border border-slate-300 rounded-lg p-2.5 font-semibold">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">DURUM</label>
+          <select id="pkgPmStatus" class="w-full border border-slate-300 rounded-lg p-2.5 font-semibold bg-white">
+            <option value="Tamamlandı">Tamamlandı</option>
+            <option value="Devam Ediyor">Devam Ediyor</option>
+            <option value="Parça Bekliyor">Parça Bekliyor</option>
+          </select>
+        </div>
+        <div class="p-3 rounded-xl border border-slate-300 bg-slate-50 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="font-extrabold text-[#1E3A8A]">KONTROL LİSTESİ</label>
+            <button type="button" onclick="toggleAllPkgPmChecklist()" class="text-[11px] font-bold text-blue-700 hover:underline">Tümünü İşaretle / Kaldır</button>
+          </div>
+          <div id="pkgPmChecklistBox" class="space-y-1.5"></div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">YAPILAN İŞLEM / NOTLAR / DEĞİŞEN PARÇALAR</label>
+          <textarea id="pkgPmNotes" rows="2" placeholder="Bakım bulguları, yağlama, değiştirilen parçalar..." class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl border border-slate-300 bg-slate-50 space-y-2">
+            <label class="block font-extrabold text-[#1E3A8A] text-[11px]">İŞİ YAPAN</label>
+            <input type="text" id="pkgPmPerformedBy" list="fr59StaffOptions" placeholder="Ad Soyad" class="w-full border border-slate-300 bg-white rounded-lg p-2 font-semibold">
+            <div id="pkgPmPerformerSigBox" class="rounded-lg border border-dashed border-slate-400 bg-white min-h-[76px] flex flex-col items-center justify-center p-2 text-center"></div>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-300 bg-slate-50 space-y-2">
+            <label class="block font-extrabold text-emerald-800 text-[11px]">KONTROL EDEN (YETKİLİ)</label>
+            <input type="text" id="pkgPmCheckedBy" list="fr59StaffOptions" placeholder="Yetkili kontrol imzalayacak" class="w-full border border-slate-300 bg-white rounded-lg p-2 font-semibold">
+            <div id="pkgPmCheckerSigBox" class="rounded-lg border border-dashed border-slate-400 bg-white min-h-[76px] flex flex-col items-center justify-center p-2 text-center"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t">
+        <button type="button" onclick="closeModal('modalPackagingPeriodic')" class="px-4 py-2 border rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50">İptal</button>
+        <button type="button" onclick="savePackagingPeriodicRecord()" class="px-5 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow">Periyodik Bakımı Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SARF MALZEME SATIR EKLE / DÜZENLE -->
+  <div id="modalPkgConsumableRow" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b pb-2.5">
+        <h3 id="pkgConsRowModalTitle" class="font-extrabold text-sm text-[#1E3A8A]">Sarf Malzeme Satırı</h3>
+        <button type="button" onclick="closeModal('modalPkgConsumableRow')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <input type="hidden" id="pkgConsRowEditId">
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">ÜRÜN ADI *</label>
+          <input type="text" id="pkgConsRowProduct" placeholder="Örn: KOLİ BANT 1000'lik" class="w-full border border-slate-300 rounded-lg p-2 font-semibold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">KOLİ (Örn: 78x12, 47x25kg, 140)</label>
+          <input type="text" id="pkgConsRowBox" oninput="onPkgConsBoxInput()" placeholder="78x12" class="w-full border border-slate-300 rounded-lg p-2 font-semibold">
+          <button type="button" id="btnPkgConsAutoCalc" onclick="applyPkgConsAutoCalc()" class="hidden mt-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 text-[11px] font-bold"></button>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">ADET / TOPLAM (Örn: 936, 1175kg)</label>
+          <input type="text" id="pkgConsRowPiece" placeholder="936" class="w-full border border-slate-300 rounded-lg p-2 font-semibold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">NOT / KOD (Opsiyonel)</label>
+          <input type="text" id="pkgConsRowNotes" placeholder="MB 175 / A 188 / M 512K" class="w-full border border-slate-300 rounded-lg p-2">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t">
+        <button type="button" onclick="closeModal('modalPkgConsumableRow')" class="px-3.5 py-2 border rounded-xl text-xs font-semibold text-slate-600">İptal</button>
+        <button type="button" onclick="savePkgConsumableRow()" class="px-4 py-2 bg-[#1E3A8A] text-white rounded-xl text-xs font-bold">Uygula</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: YENİ AY SONU SARF MALZEME DÖNEMİ -->
+  <div id="modalPkgConsumablePeriod" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b pb-2.5">
+        <h3 class="font-extrabold text-sm text-[#1E3A8A]">Yeni Ay Sonu Sayım Dönemi</h3>
+        <button type="button" onclick="closeModal('modalPkgConsumablePeriod')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Dönem Kodu (YYYY-AA) *</label>
+          <input type="text" id="pkgConsNewPeriodKey" value="2026-12" placeholder="2026-12" class="w-full border border-slate-300 rounded-lg p-2 font-semibold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Sayım Tarihi (GG.AA.YYYY) *</label>
+          <input type="text" id="pkgConsNewPeriodDate" value="31.12.2026" placeholder="31.12.2026" class="w-full border border-slate-300 rounded-lg p-2 font-semibold">
+        </div>
+        <label class="flex items-center gap-2 font-semibold text-slate-700 pt-1">
+          <input type="checkbox" id="pkgConsNewPeriodReset" checked class="w-4 h-4">
+          <span>Mevcut 19 ürün listesini kopyala ve Koli/Adet değerlerini sıfırla</span>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t">
+        <button type="button" onclick="closeModal('modalPkgConsumablePeriod')" class="px-3.5 py-2 border rounded-xl text-xs font-semibold text-slate-600">İptal</button>
+        <button type="button" onclick="createPkgConsumablePeriod()" class="px-4 py-2 bg-[#1E3A8A] text-white rounded-xl text-xs font-bold">Dönem Oluştur</button>
       </div>
     </div>
   </div>
@@ -4438,6 +4683,9 @@
       { id: "pkg_kpis", parentTab: "packaging_unit", title: "Üretim & Verimlilik KPI Özeti", hint: "Gör: Üretim/fire/KKN özeti • Düzenle: KPI özet detayı & etkileşim" },
       { id: "pkg_logs", parentTab: "packaging_unit", title: "Vardiya & Hat Üretim Kayıtları", hint: "Gör: Kayıt listesi ve filtreler • Düzenle: Ekleme, düzenleme ve silme" },
       { id: "pkg_ccp", parentTab: "packaging_unit", title: "KKN Kalite Kontrolleri", hint: "Gör: Metal/gramaj/çene/SKT rozetleri • Düzenle: KKN onay kutuları" },
+      { id: "pkg_periodic", parentTab: "packaging_unit", title: "Paketleme Periyodik Bakımlar", hint: "Gör: Periyodik bakım kayıtları • Düzenle: Bakım doldurma ve iş yapan imzası" },
+      { id: "pkg_consumables", parentTab: "packaging_unit", title: "Ay Sonu Sarf Malzeme Tablosu", hint: "Gör: Sarf malzeme stok sayımı • Düzenle: Kalem/miktar düzenleme ve kaydetme" },
+      { id: "pkg_control_sign", parentTab: "packaging_unit", title: "Kontrol Eden E-İmza Yetkisi", hint: "Gör: Kontrol imzalarını görür • Düzenle: FR-59 / Periyodik / Sarf Malzeme 'Kontrol Eden' imzası atabilir" },
 
       { id: "util_compressor", parentTab: "utility_controls", title: "Kompresör Kontrolü (FR-38)", hint: "Gör: FR-38 kompresör tablosu • Düzenle: Veri girişi ve buluta kayıt" },
       { id: "util_chiller", parentTab: "utility_controls", title: "Chiller Soğutma Sistemi (FR-129)", hint: "Gör: FR-129 chiller tablosu • Düzenle: Veri girişi ve buluta kayıt" },
@@ -4592,9 +4840,28 @@
       return window.SUB_PAGE_SCHEMA.filter(s => {
         if (!allowedSubSet.has(s.id)) return false;
         if (s.id === "util_references") return u.canEditUtilityReferences === true;
+        if (s.id === "pkg_control_sign") return window.canSignPackagingControl(u);
         if (s.id === "elec_schedules") return window.canUserEditTab("electrical_maintenance", u) || u.canManageSchedules === true;
         return window.canUserEditTab(s.parentTab, u);
       }).map(s => s.id);
+    };
+
+    // Paketleme FR-59 / Periyodik Bakım / Sarf Malzeme "Kontrol Eden" E-İmza Sıkı Yetki Kontrolü:
+    // Yalnızca Master Yönetici, ADMIN rolü veya açıkça "pkg_control_sign" düzenleme yetkisi verilmiş personel imzalayabilir.
+    window.canSignPackagingControl = function(u = window.currentUser) {
+      if (!u) return false;
+      if (window.isMasterUser(u)) return true;
+      if (String(u.role || "").trim().toUpperCase() === "ADMIN") return true;
+      if (u.hasSubPagePermissions === true) {
+        return Array.isArray(u.editableSubPages) && u.editableSubPages.includes("pkg_control_sign");
+      }
+      if (u.hasExplicitPermissions !== true) {
+        const roleDef = window.findRoleDefinition(u.role);
+        if (roleDef && Array.isArray(roleDef.editableSubPages) && roleDef.editableSubPages.includes("pkg_control_sign")) {
+          return true;
+        }
+      }
+      return Array.isArray(u.editableSubPages) && u.editableSubPages.includes("pkg_control_sign");
     };
 
     window.isIsgFormAssignedToUser = function(form, u = window.currentUser) {
@@ -5307,7 +5574,7 @@
         ? window.SUB_PAGE_SCHEMA.filter(s => (roleDef.allowedTabs || []).includes(s.parentTab)).map(s => s.id)
         : (roleDef?.allowedSubPages || []);
       const editSubsFallback = (roleDef && (!roleDef.editableSubPages || roleDef.editableSubPages.length === 0) && (roleDef.editableTabs || []).length > 0)
-        ? window.SUB_PAGE_SCHEMA.filter(s => (roleDef.editableTabs || []).includes(s.parentTab) && (s.id !== "util_references" || isUtil)).map(s => s.id)
+        ? window.SUB_PAGE_SCHEMA.filter(s => (roleDef.editableTabs || []).includes(s.parentTab) && (s.id !== "util_references" || isUtil) && (s.id !== "pkg_control_sign" || roleVal === "ADMIN")).map(s => s.id)
         : (roleDef?.editableSubPages || []);
 
       if (roleVal === "ADMIN") {
@@ -6905,7 +7172,7 @@
           window.currentAppVersion = data;
           renderAppVersionBadge();
           const verCodeNum = Number(data.versionCode || 0);
-          if (isMasterNow && verCodeNum < 44) {
+          if (isMasterNow && verCodeNum < 45) {
             seedInitialAppVersionInFirebase();
           }
         } else if (isMasterNow) {
@@ -7207,6 +7474,51 @@
         }, (err) => console.warn("packaging_fault_forms listener error:", err)));
       } catch (e) {
         console.warn("Failed to listen to packaging_fault_forms:", e);
+      }
+    }
+
+    function ensureWebPackagingPeriodicListener() {
+      if (window._webStartedGroups.has("packaging_periodic")) return;
+      window._webStartedGroups.add("packaging_periodic");
+      try {
+        registerWebUnsub(onSnapshot(query(collection(db, "packaging_periodic_maintenance"), orderBy("updatedAtMillis", "desc"), limit(100)), (snapshot) => {
+          const list = [];
+          snapshot.forEach(docSnap => list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id }));
+          list.sort((a, b) => {
+            const dCmp = (b.dateIso || "").localeCompare(a.dateIso || "");
+            if (dCmp !== 0) return dCmp;
+            return (b.updatedAtMillis || 0) - (a.updatedAtMillis || 0);
+          });
+          window.allPackagingPeriodic = list;
+          if (typeof window.renderPackagingPeriodic === "function") window.renderPackagingPeriodic();
+        }, (err) => console.warn("packaging_periodic_maintenance listener error:", err)));
+      } catch (e) {
+        console.warn("Failed to listen to packaging_periodic_maintenance:", e);
+      }
+    }
+
+    async function ensureWebPackagingConsumablesLoadedOnce(force = false) {
+      if (!force && window._webStartedGroups.has("packaging_consumables")) return;
+      window._webStartedGroups.add("packaging_consumables");
+      try {
+        const snap = await getDocs(query(collection(db, "packaging_consumables"), limit(24)));
+        const list = [];
+        snap.forEach(docSnap => {
+          const d = docSnap.data() || {};
+          list.push({ ...d, docId: docSnap.id, id: docSnap.id, periodKey: d.periodKey || docSnap.id });
+        });
+        if (!list.some(s => s.periodKey === "2026-11")) {
+          list.push(window.getDefaultNov2026ConsumablesSheet());
+        }
+        list.sort((a, b) => String(b.periodKey || "").localeCompare(String(a.periodKey || "")));
+        window.allPackagingConsumablesSheets = list;
+        if (typeof window.renderPackagingConsumables === "function") window.renderPackagingConsumables();
+      } catch (e) {
+        console.warn("packaging_consumables load notice:", e);
+        if (!Array.isArray(window.allPackagingConsumablesSheets) || window.allPackagingConsumablesSheets.length === 0) {
+          window.allPackagingConsumablesSheets = [window.getDefaultNov2026ConsumablesSheet()];
+        }
+        if (typeof window.renderPackagingConsumables === "function") window.renderPackagingConsumables();
       }
     }
 
@@ -10311,7 +10623,7 @@
           : window.SUB_PAGE_SCHEMA.filter(s => aTabs.includes(s.parentTab)).map(s => s.id);
         const eSubs = (Array.isArray(roleObj.editableSubPages) && roleObj.editableSubPages.length)
           ? roleObj.editableSubPages
-          : window.SUB_PAGE_SCHEMA.filter(s => eTabs.includes(s.parentTab) && (s.id !== "util_references" || roleObj.canEditUtilityReferences === true)).map(s => s.id);
+          : window.SUB_PAGE_SCHEMA.filter(s => eTabs.includes(s.parentTab) && (s.id !== "util_references" || roleObj.canEditUtilityReferences === true) && (s.id !== "pkg_control_sign" || roleObj.id === "ADMIN")).map(s => s.id);
         window.setPermMatrixStateFromLists("roleEdit", aTabs, eTabs, aSubs, eSubs);
       } else {
         window.applyTabMatrixPreset("roleEdit", "DASHBOARD_ONLY");
@@ -14378,31 +14690,172 @@
     window.pkgFr59PeriodFilter = window.pkgFr59PeriodFilter || "ALL";
     window.lastFilteredPkgFr59 = [];
 
+    window.pkgFr59ModalSigDraft = { resolvedSignature: "", resolvedByUid: "", resolvedSignedAtMillis: 0, checkedSignature: "", checkedByUid: "", checkedSignedAtMillis: 0 };
+    window.pkgPmModalSigDraft = { performedSignature: "", performedByUid: "", performedSignedAtMillis: 0, checkedSignature: "", checkedByUid: "", checkedSignedAtMillis: 0 };
+    window.pkgPmPeriodFilter = "Tümü";
+    window.allPackagingPeriodic = window.allPackagingPeriodic || [];
+    window.allPackagingConsumablesSheets = window.allPackagingConsumablesSheets || [];
+    window.pkgConsActivePeriod = "2026-11";
+    window.pkgConsWorkingSheet = null;
+    window.pkgConsHasUnsaved = false;
+
+    window.PKG_PERIODIC_TEMPLATES = {
+      "Dikey Dolum / Paketleme (Anselmo / Buhler / Fava)": {
+        machines: ["Anselmo 104", "101 Buhler", "102 Anselmo", "103 Fava", "104 Buhler", "Dikey Dolum Hattı 1", "Dikey Dolum Hattı 2", "Dikey Dolum Hattı 3"],
+        checklist: [
+          "Yatay ve dikey yapıştırma çenesi teflon bant & rezistans kontrolü",
+          "Vakum/pnömatik hava basıncı ve şartlandırıcı su tahliyesi",
+          "Bıçak keskinliği ve paket kesim ayarı kontrolü",
+          "Fotosel göz, film takip sensörü ve çekme kayışları temizliği",
+          "Tartım kefeleri (multihead) ve vibrasyon kanalı temizliği",
+          "Acil stop, kapı emniyet switchleri ve genel yağlama kontrolü"
+        ]
+      },
+      "Koli Bantlama & Hotmelt Tutkal Sistemi": {
+        machines: ["Kartonlama & Koli Hattı 4", "Koli Bantlama 1", "Koli Bantlama 2", "Hotmelt Tutkal Ünitesi"],
+        checklist: [
+          "Tutkal tankı sıcaklık, filtre ve nozul tıkanıklık kontrolü",
+          "Koli bant kafası yay gerginliği ve kesici bıçak kontrolü",
+          "Yan tahrik kayışları gerginlik ve aşınma kontrolü",
+          "Koli açma vantuzları ve pnömatik piston kontrolü",
+          "Sıcak hortum izolasyonu ve damlama kontrolü"
+        ]
+      },
+      "Kodlama & Etiketleme (Videojet / Markem-Imaje)": {
+        machines: ["Videojet 1", "Videojet 2", "Markem-Imaje 9410", "Markem-Imaje TTO", "Etiketleme Makinesi"],
+        checklist: [
+          "Yazıcı kafası temizliği ve baskı netliği (SKT / Lot) testi",
+          "Ribon / mürekkep / make-up seviye ve sızıntı kontrolü",
+          "Enkoder tekerleği ve ürün algılama fotosel kontrolü",
+          "Hava filtresi ve vakum/basınç değerleri kontrolü",
+          "Etiket sıyırma bıçağı ve rulo gerginlik ayarı"
+        ]
+      },
+      "Streç Sarma Robotu & Paletleme": {
+        machines: ["Streç Sarma Robotu", "Paletleme Ünitesi"],
+        checklist: [
+          "Ön gerdirme (pre-stretch) merdaneleri temizlik ve kauçuk kontrolü",
+          "Akü / şarj durumu ve sürüş tekerleği kontrolü",
+          "Palet yükseklik sensörü ve tampon emniyet barı testi",
+          "Kule zincir gerginliği ve hareketli aksam yağlaması"
+        ]
+      },
+      "Çuval Dikiş Makinesi & 5 Kg Hattı": {
+        machines: ["5 Kg Çuval Hattı 5", "Çuval Dikiş Makinesi 1", "Çuval Dikiş Makinesi 2"],
+        checklist: [
+          "İğne, lüper zamanlaması ve ip tansiyon ayarı kontrolü",
+          "Otomatik yağlama pompası ve yağ seviyesi kontrolü",
+          "İp kesme bıçağı ve zincir dikiş kalite kontrolü",
+          "Konveyör bant ayarı ve ayak pedalı/fotosel testi"
+        ]
+      },
+      "Metal Dedektör, Checkweigher & Konveyörler": {
+        machines: ["Metal Dedektör Hat 1", "Metal Dedektör Hat 2", "Checkweigher Terazi", "Ana Sevk Konveyörleri"],
+        checklist: [
+          "Fe / Non-Fe / Paslanmaz test çubukları ile ret mekanizması doğrulaması",
+          "Checkweigher kalibrasyon ağırlığı ile gramaj doğrulaması",
+          "Konveyör bant hizalama, rulo rulmanları ve redüktör ses kontrolü",
+          "Ret pistonu hava basıncı ve ret kutusu sensör kontrolü"
+        ]
+      }
+    };
+
+    window.getDefaultNov2026ConsumablesSheet = function() {
+      return {
+        id: "2026-11",
+        periodKey: "2026-11",
+        countDateDisplay: "30.11.2026",
+        title: "AY SONU SARF MALZEME",
+        rows: [
+          { id: "c_01", productName: "TEFLON BANT", boxInfo: "3-4 metre", pieceInfo: "-", notes: "" },
+          { id: "c_02", productName: "KOLİ BANT 110Gr ÖZEL", boxInfo: "-", pieceInfo: "-", notes: "" },
+          { id: "c_03", productName: "KOLİ BANT 1000'lik", boxInfo: "78x12", pieceInfo: "936", notes: "" },
+          { id: "c_04", productName: "KOLİ BANT 100'lük", boxInfo: "4x100", pieceInfo: "400", notes: "" },
+          { id: "c_05", productName: "ÇİFT TARAFLI BANT \"İNCE\"", boxInfo: "-", pieceInfo: "15", notes: "" },
+          { id: "c_06", productName: "STREÇ ROBOT 23 mic.", boxInfo: "140", pieceInfo: "140", notes: "" },
+          { id: "c_07", productName: "STREÇ MANUEL 17 mic.", boxInfo: "74", pieceInfo: "74", notes: "" },
+          { id: "c_08", productName: "TUTKAL", boxInfo: "47x25kg", pieceInfo: "1175kg", notes: "" },
+          { id: "c_09", productName: "ÇUVAL İPİ DİKİŞ MAKİNA", boxInfo: "4x120", pieceInfo: "480", notes: "" },
+          { id: "c_10", productName: "MARKEM KATI MÜREKKEP", boxInfo: "-", pieceInfo: "7", notes: "" },
+          { id: "c_11", productName: "VİDEO JET KARTUŞ", boxInfo: "UNIVERSA 15", pieceInfo: "Premium -", notes: "" },
+          { id: "c_12", productName: "VİDEO JET RİBON", boxInfo: "40x10", pieceInfo: "400", notes: "" },
+          { id: "c_13", productName: "MARKEM RİBON 55x600", boxInfo: "15x30", pieceInfo: "450", notes: "" },
+          { id: "c_14", productName: "SARI ETİKET", boxInfo: "8", pieceInfo: "-", notes: "" },
+          { id: "c_15", productName: "BEYAZ ETİKET", boxInfo: "8", pieceInfo: "-", notes: "" },
+          { id: "c_16", productName: "YEŞİL ETİKET", boxInfo: "8", pieceInfo: "-", notes: "" },
+          { id: "c_17", productName: "MAVİ ETİKET", boxInfo: "8", pieceInfo: "-", notes: "" },
+          { id: "c_18", productName: "YENİ MARKEM KODLAMA (9410) — MB 175 / A 188 / M 512K", boxInfo: "ESKİ 4", pieceInfo: "9 Adet", notes: "MB 175 / A 188 / M 512K" },
+          { id: "c_19", productName: "VİDEOJET KESME (Farklı)", boxInfo: "4x30", pieceInfo: "120", notes: "" }
+        ],
+        countedBy: "",
+        countedByUid: "",
+        countedSignature: "",
+        countedSignedAtMillis: 0,
+        checkedBy: "",
+        checkedByUid: "",
+        checkedSignature: "",
+        checkedSignedAtMillis: 0,
+        notes: "",
+        updatedByName: "",
+        updatedAtMillis: 0
+      };
+    };
+
+    window.tryAutoCalcConsumablePiece = function(boxInfo) {
+      const m = String(boxInfo || "").trim().match(/^(\d+)\s*[xX×*]\s*(\d+)\s*([a-zA-ZçğıöşüÇĞİÖŞÜ]*)$/);
+      if (!m) return null;
+      const a = parseInt(m[1], 10);
+      const b = parseInt(m[2], 10);
+      if (isNaN(a) || isNaN(b)) return null;
+      return `${a * b}${m[3] || ""}`;
+    };
+
+    window.computeNextPkgPmDueDate = function(dateIso, periodType) {
+      const parts = String(dateIso || "").split("-").map(Number);
+      const d = (parts.length === 3 && parts[0] > 2000) ? new Date(parts[0], parts[1] - 1, parts[2]) : new Date();
+      if (periodType === "Günlük") d.setDate(d.getDate() + 1);
+      else if (periodType === "Haftalık") d.setDate(d.getDate() + 7);
+      else if (periodType === "Aylık") d.setMonth(d.getMonth() + 1);
+      else if (periodType === "3 Aylık") d.setMonth(d.getMonth() + 3);
+      else if (periodType === "6 Aylık") d.setMonth(d.getMonth() + 6);
+      else if (periodType === "Yıllık") d.setFullYear(d.getFullYear() + 1);
+      else d.setDate(d.getDate() + 7);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+
     window.switchPackagingBranch = function(branch) {
-      window.pkgActiveBranch = (branch === "fr59") ? "fr59" : "shifts";
-      const isFr59 = window.pkgActiveBranch === "fr59";
-      const shiftsSec = document.getElementById("pkgShiftsSection");
-      const fr59Sec = document.getElementById("pkgFr59Section");
-      const shiftsAct = document.getElementById("pkgShiftsActions");
-      const fr59Act = document.getElementById("pkgFr59Actions");
-      const btnShifts = document.getElementById("pkgBranchBtn_shifts");
-      const btnFr59 = document.getElementById("pkgBranchBtn_fr59");
-      if (shiftsSec) shiftsSec.classList.toggle("hidden", isFr59);
-      if (fr59Sec) fr59Sec.classList.toggle("hidden", !isFr59);
-      if (shiftsAct) shiftsAct.classList.toggle("hidden", isFr59);
-      if (fr59Act) fr59Act.classList.toggle("hidden", !isFr59);
-      if (btnShifts) {
-        btnShifts.className = isFr59
-          ? "px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
-          : "px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-[#1E3A8A] text-amber-300 shadow-sm";
+      const allowed = ["shifts", "fr59", "periodic", "consumables"];
+      window.pkgActiveBranch = allowed.includes(branch) ? branch : "shifts";
+      const map = {
+        shifts: { sec: "pkgShiftsSection", act: "pkgShiftsActions", btn: "pkgBranchBtn_shifts" },
+        fr59: { sec: "pkgFr59Section", act: "pkgFr59Actions", btn: "pkgBranchBtn_fr59" },
+        periodic: { sec: "pkgPeriodicSection", act: "pkgPeriodicActions", btn: "pkgBranchBtn_periodic" },
+        consumables: { sec: "pkgConsumablesSection", act: "pkgConsumablesActions", btn: "pkgBranchBtn_consumables" }
+      };
+      allowed.forEach(b => {
+        const isActive = window.pkgActiveBranch === b;
+        const sec = document.getElementById(map[b].sec);
+        const act = document.getElementById(map[b].act);
+        const btn = document.getElementById(map[b].btn);
+        if (sec) sec.classList.toggle("hidden", !isActive);
+        if (act) act.classList.toggle("hidden", !isActive);
+        if (btn) {
+          btn.className = isActive
+            ? "px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-[#1E3A8A] text-amber-300 shadow-sm"
+            : "px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200";
+        }
+      });
+      if (window.pkgActiveBranch === "fr59") {
+        window.renderPackagingFaultForms();
+      } else if (window.pkgActiveBranch === "periodic") {
+        ensureWebPackagingPeriodicListener();
+        window.renderPackagingPeriodic();
+      } else if (window.pkgActiveBranch === "consumables") {
+        ensureWebPackagingConsumablesLoadedOnce(false);
+        window.renderPackagingConsumables();
+      } else if (typeof window.renderPackagingUnit === "function") {
+        window.renderPackagingUnit();
       }
-      if (btnFr59) {
-        btnFr59.className = isFr59
-          ? "px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-[#1E3A8A] text-amber-300 shadow-sm"
-          : "px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200";
-      }
-      if (isFr59) window.renderPackagingFaultForms();
-      else if (typeof window.renderPackagingUnit === "function") window.renderPackagingUnit();
       lucide.createIcons();
     };
 
@@ -14440,6 +14893,7 @@
       if (fr59CountEl) fr59CountEl.innerText = String(allForms.length);
 
       const canEdit = window.canUserEditSubPage("pkg_logs", window.currentUser);
+      const canSignControl = window.canSignPackagingControl(window.currentUser);
       const addBtn = document.getElementById("btnAddPackagingFr59");
       if (addBtn) addBtn.classList.toggle("hidden", !canEdit);
 
@@ -14466,9 +14920,11 @@
       const statTotal = document.getElementById("pkgFr59StatTotal");
       const statToday = document.getElementById("pkgFr59StatToday");
       const statClean = document.getElementById("pkgFr59StatClean");
+      const statSigned = document.getElementById("pkgFr59StatSigned");
       if (statTotal) statTotal.innerText = String(filtered.length);
       if (statToday) statToday.innerText = String(allForms.filter(r => r.dateIso === todayIso).length);
       if (statClean) statClean.innerText = String(filtered.filter(r => isFr59CleaningApproved(r.cleaningControl)).length);
+      if (statSigned) statSigned.innerText = `${filtered.filter(r => !!r.checkedSignature).length}/${filtered.length}`;
 
       const container = document.getElementById("pkgFr59Container");
       if (!container) return;
@@ -14481,6 +14937,8 @@
         const safeId = escapeHtml(r.id || r.docId || "");
         const dispDate = escapeHtml(r.displayDate || formatDisplayDateTr(r.dateIso || ""));
         const cleanOk = isFr59CleaningApproved(r.cleaningControl);
+        const hasResSig = !!r.resolvedSignature;
+        const hasChkSig = !!r.checkedSignature;
         return `
           <div class="bg-white rounded-2xl border border-slate-300 custom-shadow p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -14489,6 +14947,10 @@
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${cleanOk ? "bg-emerald-50 text-emerald-800 border-emerald-200" : "bg-amber-50 text-amber-800 border-amber-200"}">
                   ${cleanOk ? "✓ Temizlik: " : "⚠️ "}${escapeHtml(r.cleaningControl || "Kontrol Bekliyor")}
                 </span>
+                ${hasChkSig
+                  ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">✍️ Kontrol Onaylı</span>`
+                  : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">⏳ Kontrol İmzası Bekliyor</span>`
+                }
               </div>
               <div class="flex items-center gap-1.5">
                 ${canEdit ? `<button type="button" onclick="openPackagingFaultFormModal('${safeId}')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-[11px] font-bold">Düzenle</button>` : `<span class="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-semibold">🔒 Salt Okunur</span>`}
@@ -14523,10 +14985,24 @@
                     <td colspan="3" class="border border-slate-600 bg-white font-extrabold px-2.5 py-2 ${cleanOk ? "text-emerald-800" : "text-amber-800"}">${escapeHtml(r.cleaningControl || "-")}</td>
                   </tr>
                   <tr>
-                    <td class="border border-slate-600 bg-slate-100 font-extrabold text-slate-800 px-2 py-1.5 text-[10px]">BAKIM/ARIZAYI GİDEREN</td>
-                    <td class="border border-slate-600 bg-white font-semibold text-slate-900 px-2.5 py-1.5">${escapeHtml(r.resolvedBy || "-")}</td>
-                    <td class="border border-slate-600 bg-slate-100 font-extrabold text-slate-800 px-2 py-1.5 text-[10px]">KONTROL EDEN</td>
-                    <td class="border border-slate-600 bg-white font-semibold text-slate-900 px-2.5 py-1.5">${escapeHtml(r.checkedBy || "-")}</td>
+                    <td class="border border-slate-600 bg-slate-100 font-extrabold text-slate-800 px-2 py-2 text-[10px]">BAKIM/ARIZAYI GİDEREN &amp; İMZA</td>
+                    <td class="border border-slate-600 bg-white px-2 py-2 align-top">
+                      <div class="font-bold text-slate-900 text-[11px] mb-1">${escapeHtml(r.resolvedBy || "-")}</div>
+                      ${hasResSig
+                        ? `<img src="${r.resolvedSignature}" alt="Arızayı Gideren İmza" class="h-11 max-w-full object-contain border border-slate-200 rounded bg-slate-50 p-0.5 mb-1">`
+                        : `<div class="text-[10px] text-slate-400 italic mb-1">Henüz imzalanmadı</div>`}
+                      ${canEdit ? `<button type="button" onclick="quickSignFr59('${safeId}', false)" class="px-2 py-1 rounded bg-[#1E3A8A] hover:bg-blue-800 text-white text-[10px] font-bold">✍️ ${hasResSig ? "Yeniden İmzala" : "İmzala"}</button>` : ""}
+                    </td>
+                    <td class="border border-slate-600 bg-slate-100 font-extrabold text-slate-800 px-2 py-2 text-[10px]">KONTROL EDEN (YETKİLİ) &amp; İMZA</td>
+                    <td class="border border-slate-600 bg-white px-2 py-2 align-top">
+                      <div class="font-bold text-slate-900 text-[11px] mb-1">${escapeHtml(r.checkedBy || "-")}</div>
+                      ${hasChkSig
+                        ? `<img src="${r.checkedSignature}" alt="Kontrol Eden İmza" class="h-11 max-w-full object-contain border border-emerald-200 rounded bg-emerald-50/40 p-0.5 mb-1">`
+                        : `<div class="text-[10px] text-slate-400 italic mb-1">Kontrol imzası bekleniyor</div>`}
+                      ${canSignControl
+                        ? `<button type="button" onclick="quickSignFr59('${safeId}', true)" class="px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold">✍️ ${hasChkSig ? "Yeniden Onayla" : "Kontrol İmzala"}</button>`
+                        : `<div class="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 inline-block font-semibold">🔒 Yetkili Kişi İmzalar</div>`}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -14539,6 +15015,103 @@
         `;
       }).join("");
       lucide.createIcons();
+    };
+
+    window.quickSignFr59 = function(formId, isChecker) {
+      if (isChecker && !window.canSignPackagingControl(window.currentUser)) {
+        alert("⛔ Yetkisiz İşlem: 'Kontrol Eden' imzası yalnızca yetkilendirilmiş personel tarafından kendi hesabıyla atılabilir.");
+        return;
+      }
+      if (!isChecker && !window.canUserEditSubPage("pkg_logs", window.currentUser)) {
+        alert("⛔ Salt okunur yetki: İmza atma yetkiniz bulunmuyor.");
+        return;
+      }
+      const u = window.currentUser || {};
+      const signerName = u.displayName || u.username || "Personel";
+      const signerUid = u.userId || u.id || u.email || "";
+      window.openPackagingSignaturePad(
+        isChecker ? `Kontrol Eden E-İmza (${signerName})` : `Arızayı Gideren E-İmza (${signerName})`,
+        async (pngUri) => {
+          const now = Date.now();
+          const patch = isChecker
+            ? { checkedBy: signerName, checkedByUid: signerUid, checkedSignature: pngUri, checkedSignedAtMillis: now, updatedAtMillis: now, updatedAt: serverTimestamp() }
+            : { resolvedBy: signerName, resolvedByUid: signerUid, resolvedSignature: pngUri, resolvedSignedAtMillis: now, updatedAtMillis: now, updatedAt: serverTimestamp() };
+          try {
+            await setDoc(doc(db, "packaging_fault_forms", formId), patch, { merge: true });
+          } catch (err) {
+            alert("İmza kaydedilemedi: " + err.message);
+          }
+        }
+      );
+    };
+
+    window.renderFr59ModalSigBoxes = function() {
+      const canSignControl = window.canSignPackagingControl(window.currentUser);
+      const d = window.pkgFr59ModalSigDraft || {};
+      const resBox = document.getElementById("fr59ResolverSigBox");
+      const chkBox = document.getElementById("fr59CheckerSigBox");
+      const chkInp = document.getElementById("fr59CheckedBy");
+      if (chkInp) {
+        chkInp.disabled = !canSignControl;
+        chkInp.classList.toggle("bg-slate-100", !canSignControl);
+      }
+      if (resBox) {
+        resBox.innerHTML = d.resolvedSignature
+          ? `<img src="${d.resolvedSignature}" class="h-14 max-w-full object-contain mb-1.5"><div class="flex gap-1.5"><button type="button" onclick="signFr59InModal(false)" class="px-2 py-1 rounded bg-[#1E3A8A] text-white text-[10px] font-bold">Yeniden İmzala</button><button type="button" onclick="clearFr59ModalSig(false)" class="px-2 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Temizle</button></div>`
+          : `<div class="text-[10px] text-slate-400 mb-1.5">Arızayı gideren personel imzası</div><button type="button" onclick="signFr59InModal(false)" class="px-3 py-1.5 rounded-lg bg-[#1E3A8A] text-white text-[11px] font-bold">✍️ E-İmza At</button>`;
+      }
+      if (chkBox) {
+        if (!canSignControl) {
+          chkBox.innerHTML = d.checkedSignature
+            ? `<img src="${d.checkedSignature}" class="h-14 max-w-full object-contain mb-1"><span class="text-[10px] text-emerald-700 font-bold">✓ Yetkili Kontrol İmzası Mevcut</span>`
+            : `<span class="text-[10px] text-amber-800 font-bold">🔒 Kontrol Eden imzası yalnızca yetkilendirilmiş kişi tarafından kendi hesabıyla atılabilir.</span>`;
+        } else {
+          chkBox.innerHTML = d.checkedSignature
+            ? `<img src="${d.checkedSignature}" class="h-14 max-w-full object-contain mb-1.5"><div class="flex gap-1.5"><button type="button" onclick="signFr59InModal(true)" class="px-2 py-1 rounded bg-emerald-700 text-white text-[10px] font-bold">Yeniden İmzala</button><button type="button" onclick="clearFr59ModalSig(true)" class="px-2 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Temizle</button></div>`
+            : `<div class="text-[10px] text-slate-400 mb-1.5">Yetkili kontrol onayı</div><button type="button" onclick="signFr59InModal(true)" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">✍️ Kontrol E-İmza At</button>`;
+        }
+      }
+    };
+
+    window.signFr59InModal = function(isChecker) {
+      if (isChecker && !window.canSignPackagingControl(window.currentUser)) {
+        alert("⛔ Kontrol Eden imzası için yetkiniz bulunmuyor.");
+        return;
+      }
+      const u = window.currentUser || {};
+      const signerName = u.displayName || u.username || "Personel";
+      const signerUid = u.userId || u.id || u.email || "";
+      window.openPackagingSignaturePad(
+        isChecker ? `Kontrol Eden E-İmza (${signerName})` : `Arızayı Gideren E-İmza (${signerName})`,
+        (pngUri) => {
+          if (isChecker) {
+            window.pkgFr59ModalSigDraft.checkedSignature = pngUri;
+            window.pkgFr59ModalSigDraft.checkedByUid = signerUid;
+            window.pkgFr59ModalSigDraft.checkedSignedAtMillis = Date.now();
+            const inp = document.getElementById("fr59CheckedBy");
+            if (inp) inp.value = signerName;
+          } else {
+            window.pkgFr59ModalSigDraft.resolvedSignature = pngUri;
+            window.pkgFr59ModalSigDraft.resolvedByUid = signerUid;
+            window.pkgFr59ModalSigDraft.resolvedSignedAtMillis = Date.now();
+            const inp = document.getElementById("fr59ResolvedBy");
+            if (inp && !inp.value.trim()) inp.value = signerName;
+          }
+          window.renderFr59ModalSigBoxes();
+        }
+      );
+    };
+
+    window.clearFr59ModalSig = function(isChecker) {
+      if (isChecker) {
+        if (!window.canSignPackagingControl(window.currentUser)) return;
+        window.pkgFr59ModalSigDraft.checkedSignature = "";
+        window.pkgFr59ModalSigDraft.checkedSignedAtMillis = 0;
+      } else {
+        window.pkgFr59ModalSigDraft.resolvedSignature = "";
+        window.pkgFr59ModalSigDraft.resolvedSignedAtMillis = 0;
+      }
+      window.renderFr59ModalSigBoxes();
     };
 
     window.openPackagingFaultFormModal = function(formId = null) {
@@ -14566,6 +15139,15 @@
       document.getElementById("fr59Cleaning").value = existing?.cleaningControl || "Yapıldı";
       document.getElementById("fr59ResolvedBy").value = existing?.resolvedBy || (window.currentUser?.displayName || "");
       document.getElementById("fr59CheckedBy").value = existing?.checkedBy || "";
+      window.pkgFr59ModalSigDraft = {
+        resolvedSignature: existing?.resolvedSignature || "",
+        resolvedByUid: existing?.resolvedByUid || "",
+        resolvedSignedAtMillis: existing?.resolvedSignedAtMillis || 0,
+        checkedSignature: existing?.checkedSignature || "",
+        checkedByUid: existing?.checkedByUid || "",
+        checkedSignedAtMillis: existing?.checkedSignedAtMillis || 0
+      };
+      window.renderFr59ModalSigBoxes();
       const titleEl = document.getElementById("pkgFr59ModalTitle");
       if (titleEl) {
         titleEl.innerHTML = `<i data-lucide="clipboard-list" class="w-5 h-5 text-[#1E3A8A]"></i> <span>${existing ? "FR-59 Kaydını Düzenle" : "Yeni FR-59 Arıza ve Bakım Takip Formu"}</span>`;
@@ -14588,13 +15170,15 @@
       const result = document.getElementById("fr59Result").value.trim();
       const cleaningControl = document.getElementById("fr59Cleaning").value.trim() || "Yapıldı";
       const resolvedBy = document.getElementById("fr59ResolvedBy").value.trim();
-      const checkedBy = document.getElementById("fr59CheckedBy").value.trim();
+      const canSignControl = window.canSignPackagingControl(window.currentUser);
+      const existing = existingId ? (window.allPackagingFaultForms || []).find(x => x.id === existingId || x.docId === existingId) : null;
+      const checkedBy = canSignControl ? document.getElementById("fr59CheckedBy").value.trim() : (existing?.checkedBy || "");
+      const sig = window.pkgFr59ModalSigDraft || {};
 
       if (!location) { alert("Lütfen ARIZA / BAKIM YERİ alanını doldurun."); return; }
       if (!reason) { alert("Lütfen ARIZA NEDENİ alanını doldurun."); return; }
 
       const docId = existingId || `pkg_fr59_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-      const existing = existingId ? (window.allPackagingFaultForms || []).find(x => x.id === existingId || x.docId === existingId) : null;
       const now = Date.now();
       const u = window.currentUser || {};
       const payload = {
@@ -14609,7 +15193,13 @@
         result,
         cleaningControl,
         resolvedBy,
+        resolvedByUid: sig.resolvedByUid || existing?.resolvedByUid || "",
+        resolvedSignature: sig.resolvedSignature || "",
+        resolvedSignedAtMillis: sig.resolvedSignedAtMillis || 0,
         checkedBy,
+        checkedByUid: canSignControl ? (sig.checkedByUid || "") : (existing?.checkedByUid || ""),
+        checkedSignature: canSignControl ? (sig.checkedSignature || "") : (existing?.checkedSignature || ""),
+        checkedSignedAtMillis: canSignControl ? (sig.checkedSignedAtMillis || 0) : (existing?.checkedSignedAtMillis || 0),
         updatedByUid: u.userId || u.id || "",
         updatedByName: u.displayName || u.username || "Personel",
         createdAtMillis: existing?.createdAtMillis || now,
@@ -14677,7 +15267,6 @@
     window.setPkgFr59PrintPreset = function(preset) {
       const inp = document.getElementById("pkgFr59PrintStartDate");
       const allChk = document.getElementById("pkgFr59PrintAllDates");
-      const todayIso = getLocalTodayIso();
       if (preset === "ALL") {
         if (allChk) allChk.checked = true;
         if (inp) inp.disabled = true;
@@ -14760,10 +15349,16 @@
               <td colspan="3" class="val" style="font-weight:700;">${escapeHtml(r.cleaningControl || "")}</td>
             </tr>
             <tr>
-              <td class="lbl">BAKIM/ARIZAYI GİDEREN</td>
-              <td class="val">${escapeHtml(r.resolvedBy || "")}</td>
-              <td class="lbl">KONTROL EDEN</td>
-              <td class="val">${escapeHtml(r.checkedBy || "")}</td>
+              <td class="lbl">BAKIM/ARIZAYI GİDEREN &amp; İMZA</td>
+              <td class="val">
+                <div style="font-weight:700;">${escapeHtml(r.resolvedBy || "-")}</div>
+                ${r.resolvedSignature ? `<img src="${r.resolvedSignature}" style="height:34px;max-width:130px;object-fit:contain;margin-top:3px;">` : ""}
+              </td>
+              <td class="lbl">KONTROL EDEN (YETKİLİ) &amp; İMZA</td>
+              <td class="val">
+                <div style="font-weight:700;">${escapeHtml(r.checkedBy || "-")}</div>
+                ${r.checkedSignature ? `<img src="${r.checkedSignature}" style="height:34px;max-width:130px;object-fit:contain;margin-top:3px;">` : ""}
+              </td>
             </tr>
           </table>
         </div>
@@ -14817,6 +15412,690 @@
           </tfoot>
         </table>
       </body></html>`);
+      w.document.close();
+    };
+
+    // ================= PAKETLEME PERİYODİK BAKIMLAR =================
+    function normalizePkgPmChecklist(r) {
+      if (r && r.checklistResults && typeof r.checklistResults === "object" && !Array.isArray(r.checklistResults)) {
+        const items = Object.keys(r.checklistResults);
+        const done = new Set(items.filter(k => {
+          const v = String(r.checklistResults[k] || "").toLowerCase();
+          return v === "uygun" || v === "bakım yapıldı" || v === "bakim yapildi" || v === "gerek yok" || v === "ok" || v === "true";
+        }));
+        return { items, done, map: r.checklistResults };
+      }
+      const items = Array.isArray(r?.checklistItems) ? r.checklistItems : [];
+      const done = new Set(Array.isArray(r?.completedChecklist) ? r.completedChecklist : []);
+      const map = {};
+      items.forEach(it => { map[it] = done.has(it) ? "Uygun" : "Uygun Değil"; });
+      return { items, done, map };
+    }
+
+    window.setPkgPmPeriodFilter = function(p) {
+      window.pkgPmPeriodFilter = p || "Tümü";
+      document.querySelectorAll("#pkgPmPeriodFilterBar button").forEach(btn => {
+        const active = btn.getAttribute("data-pm-period") === window.pkgPmPeriodFilter;
+        btn.className = active
+          ? "px-2.5 py-1.5 rounded-full font-bold bg-[#1E3A8A] text-amber-300 text-[11px]"
+          : "px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px]";
+      });
+      window.renderPackagingPeriodic();
+    };
+
+    window.renderPackagingPeriodic = function() {
+      const all = window.allPackagingPeriodic || [];
+      const badge = document.getElementById("pkgPeriodicCountBadge");
+      if (badge) badge.innerText = String(all.length);
+
+      const canEdit = window.canUserEditSubPage("pkg_periodic", window.currentUser);
+      const canSignControl = window.canSignPackagingControl(window.currentUser);
+      const addBtn = document.getElementById("btnAddPackagingPeriodic");
+      if (addBtn) addBtn.classList.toggle("hidden", !canEdit);
+
+      const q = (document.getElementById("pkgPmSearchInput")?.value || "").trim().toLowerCase();
+      const pf = window.pkgPmPeriodFilter || "Tümü";
+      const filtered = all.filter(r => {
+        const matchP = pf === "Tümü" || String(r.periodType || "").toLowerCase() === pf.toLowerCase();
+        if (!matchP) return false;
+        if (!q) return true;
+        const norm = normalizePkgPmChecklist(r);
+        const hay = `${r.machineName || ""} ${r.equipmentGroup || ""} ${r.periodType || ""} ${r.performedBy || ""} ${r.checkedBy || ""} ${r.summaryWorkDone || r.notes || ""} ${r.usedPartsOrConsumables || ""} ${norm.items.join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      });
+      window.lastFilteredPkgPm = filtered;
+
+      const sTot = document.getElementById("pkgPmStatTotal");
+      const sDone = document.getElementById("pkgPmStatDone");
+      const sPend = document.getElementById("pkgPmStatPendingSig");
+      if (sTot) sTot.innerText = String(filtered.length);
+      if (sDone) sDone.innerText = String(filtered.filter(r => r.status === "Tamamlandı").length);
+      if (sPend) sPend.innerText = String(filtered.filter(r => !r.checkedSignature).length);
+
+      const container = document.getElementById("pkgPeriodicContainer");
+      if (!container) return;
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full py-12 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs">Henüz paketleme periyodik bakım kaydı bulunmuyor. Üstteki "+ Yeni Periyodik Bakım" butonuyla makine grubu kontrol listesi oluşturabilirsiniz.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        const safeId = escapeHtml(r.id || r.docId || "");
+        const { items, done, map } = normalizePkgPmChecklist(r);
+        const pct = items.length ? Math.round((done.size / items.length) * 100) : 0;
+        const notesText = r.summaryWorkDone || r.notes || "";
+        const statusCls = r.status === "Tamamlandı" ? "bg-emerald-50 text-emerald-800 border-emerald-200" : "bg-amber-50 text-amber-800 border-amber-200";
+        return `
+          <div class="bg-white rounded-2xl border border-slate-300 custom-shadow p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-[#1E3A8A] text-amber-300 text-[10px] font-black">${escapeHtml(r.periodType || "Haftalık")}</span>
+                  <span class="px-2 py-0.5 rounded border text-[10px] font-bold ${statusCls}">${escapeHtml(r.status || "Tamamlandı")}</span>
+                  <span class="text-[11px] font-bold text-slate-600">📅 ${escapeHtml(r.displayDate || formatDisplayDateTr(r.dateIso || ""))}</span>
+                  ${r.nextDueDateIso ? `<span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">Sonraki: ${escapeHtml(formatDisplayDateTr(r.nextDueDateIso))}</span>` : ""}
+                </div>
+                <div class="font-extrabold text-sm text-slate-900 mt-1">${escapeHtml(r.machineName || "-")}</div>
+                <div class="text-[11px] text-slate-500 font-semibold">${escapeHtml(r.equipmentGroup || "")}</div>
+              </div>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                ${canEdit ? `<button type="button" onclick="openPackagingPeriodicModal('${safeId}')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-[11px] font-bold">Düzenle</button>` : ""}
+                ${canEdit ? `<button type="button" onclick="deletePackagingPeriodicRecord('${safeId}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-bold">Sil</button>` : ""}
+              </div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 space-y-1">
+              <div class="flex justify-between text-[11px] font-bold text-slate-700">
+                <span>Kontrol Maddeleri (${done.size}/${items.length})</span>
+                <span class="text-[#1E3A8A]">%${pct}</span>
+              </div>
+              <div class="space-y-0.5 text-[11px]">
+                ${items.map(it => {
+                  const st = map[it] || (done.has(it) ? "Uygun" : "Uygun Değil");
+                  return `<div class="${done.has(it) ? "text-emerald-800 font-semibold" : "text-slate-500"}">${done.has(it) ? "✅" : "⬜"} ${escapeHtml(it)} <span class="text-[10px] opacity-75">(${escapeHtml(st)})</span></div>`;
+                }).join("")}
+              </div>
+            </div>
+            ${notesText ? `<div class="text-xs text-slate-700 bg-amber-50/60 border border-amber-200 rounded-lg p-2"><strong>Yapılan İşlem / Not:</strong> ${escapeHtml(notesText)}</div>` : ""}
+            ${r.usedPartsOrConsumables ? `<div class="text-xs text-slate-700 bg-blue-50/60 border border-blue-200 rounded-lg p-2"><strong>Kullanılan Parça / Sarf:</strong> ${escapeHtml(r.usedPartsOrConsumables)}</div>` : ""}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="border border-slate-300 rounded-xl p-2.5 bg-slate-50/70 space-y-1.5">
+                <div class="text-[10px] font-extrabold text-[#1E3A8A]">İŞİ YAPAN &amp; E-İMZA</div>
+                <div class="font-bold text-slate-900">${escapeHtml(r.performedBy || "-")}</div>
+                ${r.performedSignature ? `<img src="${r.performedSignature}" class="h-11 max-w-full object-contain border border-slate-200 rounded bg-white p-0.5">` : `<div class="text-[10px] text-slate-400 italic">Henüz imzalanmadı</div>`}
+                ${canEdit ? `<button type="button" onclick="quickSignPkgPeriodic('${safeId}', false)" class="px-2.5 py-1 rounded bg-[#1E3A8A] text-white text-[10px] font-bold">✍️ ${r.performedSignature ? "Yeniden İmzala" : "İşi Yapan İmzala"}</button>` : ""}
+              </div>
+              <div class="border border-slate-300 rounded-xl p-2.5 bg-slate-50/70 space-y-1.5">
+                <div class="text-[10px] font-extrabold text-emerald-800">KONTROL EDEN (YETKİLİ) &amp; E-İMZA</div>
+                <div class="font-bold text-slate-900">${escapeHtml(r.checkedBy || "-")}</div>
+                ${r.checkedSignature ? `<img src="${r.checkedSignature}" class="h-11 max-w-full object-contain border border-emerald-200 rounded bg-white p-0.5">` : `<div class="text-[10px] text-slate-400 italic">Kontrol imzası bekleniyor</div>`}
+                ${canSignControl
+                  ? `<button type="button" onclick="quickSignPkgPeriodic('${safeId}', true)" class="px-2.5 py-1 rounded bg-emerald-700 text-white text-[10px] font-bold">✍️ ${r.checkedSignature ? "Yeniden Onayla" : "Kontrol İmzala"}</button>`
+                  : `<span class="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 inline-block font-semibold">🔒 Yetkili Kişi İmzalar</span>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+    };
+
+    window.quickSignPkgPeriodic = function(recId, isChecker) {
+      if (isChecker && !window.canSignPackagingControl(window.currentUser)) {
+        alert("⛔ Yetkisiz İşlem: 'Kontrol Eden' imzası yalnızca yetkilendirilmiş personel tarafından atılabilir.");
+        return;
+      }
+      if (!isChecker && !window.canUserEditSubPage("pkg_periodic", window.currentUser)) {
+        alert("⛔ Salt okunur yetki: İmza atma yetkiniz bulunmuyor.");
+        return;
+      }
+      const u = window.currentUser || {};
+      const signerName = u.displayName || u.username || "Personel";
+      const signerUid = u.userId || u.id || u.email || "";
+      window.openPackagingSignaturePad(
+        isChecker ? `Kontrol Eden E-İmza (${signerName})` : `İşi Yapan E-İmza (${signerName})`,
+        async (pngUri) => {
+          const now = Date.now();
+          const patch = isChecker
+            ? { checkedBy: signerName, checkedByUid: signerUid, checkedSignature: pngUri, checkedSignedAtMillis: now, updatedAtMillis: now, updatedAt: serverTimestamp() }
+            : { performedBy: signerName, performedByUid: signerUid, performedSignature: pngUri, performedSignedAtMillis: now, updatedAtMillis: now, updatedAt: serverTimestamp() };
+          try {
+            await setDoc(doc(db, "packaging_periodic_maintenance", recId), patch, { merge: true });
+          } catch (err) {
+            alert("İmza kaydedilemedi: " + err.message);
+          }
+        }
+      );
+    };
+
+    window.renderPkgPmChecklistInModal = function(items, checkedSet) {
+      const box = document.getElementById("pkgPmChecklistBox");
+      if (!box) return;
+      box.innerHTML = (items || []).map((item, idx) => `
+        <label class="flex items-start gap-2 p-1.5 rounded-lg bg-white border border-slate-200 cursor-pointer">
+          <input type="checkbox" class="pkg-pm-chk mt-0.5 w-4 h-4" value="${escapeHtml(item)}" ${checkedSet.has(item) ? "checked" : ""}>
+          <span class="text-slate-800 font-medium">${idx + 1}. ${escapeHtml(item)}</span>
+        </label>
+      `).join("");
+    };
+
+    window.toggleAllPkgPmChecklist = function() {
+      const boxes = [...document.querySelectorAll("#pkgPmChecklistBox .pkg-pm-chk")];
+      const allChecked = boxes.length > 0 && boxes.every(b => b.checked);
+      boxes.forEach(b => { b.checked = !allChecked; });
+    };
+
+    window.onPkgPmGroupChange = function() {
+      const grp = document.getElementById("pkgPmGroup")?.value || "";
+      const tpl = window.PKG_PERIODIC_TEMPLATES[grp];
+      const dl = document.getElementById("pkgPmMachineOptions");
+      if (dl && tpl) dl.innerHTML = tpl.machines.map(m => `<option value="${escapeHtml(m)}"></option>`).join("");
+      const mInp = document.getElementById("pkgPmMachine");
+      if (mInp && tpl && !mInp.value.trim()) mInp.value = tpl.machines[0] || "";
+      if (tpl) window.renderPkgPmChecklistInModal(tpl.checklist, new Set());
+    };
+
+    window.onPkgPmDateOrPeriodChange = function() {
+      const dIso = document.getElementById("pkgPmDateIso")?.value || getLocalTodayIso();
+      const pType = document.getElementById("pkgPmPeriod")?.value || "Haftalık";
+      const nextEl = document.getElementById("pkgPmNextDueIso");
+      if (nextEl) nextEl.value = window.computeNextPkgPmDueDate(dIso, pType);
+    };
+
+    window.renderPkgPmModalSigBoxes = function() {
+      const canSignControl = window.canSignPackagingControl(window.currentUser);
+      const d = window.pkgPmModalSigDraft || {};
+      const pBox = document.getElementById("pkgPmPerformerSigBox");
+      const cBox = document.getElementById("pkgPmCheckerSigBox");
+      const cInp = document.getElementById("pkgPmCheckedBy");
+      if (cInp) {
+        cInp.disabled = !canSignControl;
+        cInp.classList.toggle("bg-slate-100", !canSignControl);
+      }
+      if (pBox) {
+        pBox.innerHTML = d.performedSignature
+          ? `<img src="${d.performedSignature}" class="h-14 max-w-full object-contain mb-1.5"><div class="flex gap-1.5"><button type="button" onclick="signPkgPmInModal(false)" class="px-2 py-1 rounded bg-[#1E3A8A] text-white text-[10px] font-bold">Yeniden İmzala</button><button type="button" onclick="clearPkgPmModalSig(false)" class="px-2 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Temizle</button></div>`
+          : `<button type="button" onclick="signPkgPmInModal(false)" class="px-3 py-1.5 rounded-lg bg-[#1E3A8A] text-white text-[11px] font-bold">✍️ İşi Yapan E-İmza</button>`;
+      }
+      if (cBox) {
+        if (!canSignControl) {
+          cBox.innerHTML = d.checkedSignature
+            ? `<img src="${d.checkedSignature}" class="h-14 max-w-full object-contain mb-1"><span class="text-[10px] text-emerald-700 font-bold">✓ Yetkili Kontrol İmzası Mevcut</span>`
+            : `<span class="text-[10px] text-amber-800 font-bold">🔒 Kontrol Eden imzası yalnızca yetkilendirilmiş kişi tarafından atılabilir.</span>`;
+        } else {
+          cBox.innerHTML = d.checkedSignature
+            ? `<img src="${d.checkedSignature}" class="h-14 max-w-full object-contain mb-1.5"><div class="flex gap-1.5"><button type="button" onclick="signPkgPmInModal(true)" class="px-2 py-1 rounded bg-emerald-700 text-white text-[10px] font-bold">Yeniden İmzala</button><button type="button" onclick="clearPkgPmModalSig(true)" class="px-2 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Temizle</button></div>`
+            : `<button type="button" onclick="signPkgPmInModal(true)" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">✍️ Kontrol E-İmza</button>`;
+        }
+      }
+    };
+
+    window.signPkgPmInModal = function(isChecker) {
+      if (isChecker && !window.canSignPackagingControl(window.currentUser)) {
+        alert("⛔ Kontrol Eden imzası için yetkiniz bulunmuyor.");
+        return;
+      }
+      const u = window.currentUser || {};
+      const signerName = u.displayName || u.username || "Personel";
+      const signerUid = u.userId || u.id || u.email || "";
+      window.openPackagingSignaturePad(
+        isChecker ? `Kontrol Eden E-İmza (${signerName})` : `İşi Yapan E-İmza (${signerName})`,
+        (pngUri) => {
+          if (isChecker) {
+            window.pkgPmModalSigDraft.checkedSignature = pngUri;
+            window.pkgPmModalSigDraft.checkedByUid = signerUid;
+            window.pkgPmModalSigDraft.checkedSignedAtMillis = Date.now();
+            const inp = document.getElementById("pkgPmCheckedBy");
+            if (inp) inp.value = signerName;
+          } else {
+            window.pkgPmModalSigDraft.performedSignature = pngUri;
+            window.pkgPmModalSigDraft.performedByUid = signerUid;
+            window.pkgPmModalSigDraft.performedSignedAtMillis = Date.now();
+            const inp = document.getElementById("pkgPmPerformedBy");
+            if (inp && !inp.value.trim()) inp.value = signerName;
+          }
+          window.renderPkgPmModalSigBoxes();
+        }
+      );
+    };
+
+    window.clearPkgPmModalSig = function(isChecker) {
+      if (isChecker) {
+        if (!window.canSignPackagingControl(window.currentUser)) return;
+        window.pkgPmModalSigDraft.checkedSignature = "";
+        window.pkgPmModalSigDraft.checkedSignedAtMillis = 0;
+      } else {
+        window.pkgPmModalSigDraft.performedSignature = "";
+        window.pkgPmModalSigDraft.performedSignedAtMillis = 0;
+      }
+      window.renderPkgPmModalSigBoxes();
+    };
+
+    window.openPackagingPeriodicModal = function(recId = null) {
+      if (!window.canUserEditSubPage("pkg_periodic", window.currentUser)) {
+        alert("⛔ Salt okunur yetki: Periyodik bakım ekleme/düzenleme yetkiniz kapalıdır.");
+        return;
+      }
+      const existing = recId ? (window.allPackagingPeriodic || []).find(x => x.id === recId || x.docId === recId) : null;
+      const grpSel = document.getElementById("pkgPmGroup");
+      const groupKeys = Object.keys(window.PKG_PERIODIC_TEMPLATES);
+      if (grpSel) grpSel.innerHTML = groupKeys.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+      const initGrp = existing?.equipmentGroup && window.PKG_PERIODIC_TEMPLATES[existing.equipmentGroup] ? existing.equipmentGroup : groupKeys[0];
+      if (grpSel) grpSel.value = initGrp;
+      const tpl = window.PKG_PERIODIC_TEMPLATES[initGrp];
+      const dl = document.getElementById("pkgPmMachineOptions");
+      if (dl && tpl) dl.innerHTML = tpl.machines.map(m => `<option value="${escapeHtml(m)}"></option>`).join("");
+
+      const dIso = existing?.dateIso || getLocalTodayIso();
+      const pType = existing?.periodType || "Haftalık";
+      document.getElementById("pkgPmEditId").value = existing ? (existing.id || existing.docId) : "";
+      document.getElementById("pkgPmMachine").value = existing?.machineName || (tpl?.machines[0] || "");
+      document.getElementById("pkgPmPeriod").value = pType;
+      document.getElementById("pkgPmDateIso").value = dIso;
+      document.getElementById("pkgPmNextDueIso").value = existing?.nextDueDateIso || window.computeNextPkgPmDueDate(dIso, pType);
+      document.getElementById("pkgPmStatus").value = existing?.status || "Tamamlandı";
+      document.getElementById("pkgPmNotes").value = existing?.summaryWorkDone || existing?.notes || "";
+      document.getElementById("pkgPmPerformedBy").value = existing?.performedBy || (window.currentUser?.displayName || "");
+      document.getElementById("pkgPmCheckedBy").value = existing?.checkedBy || "";
+
+      const norm = existing ? normalizePkgPmChecklist(existing) : { items: [], done: new Set() };
+      const items = norm.items.length ? norm.items : (tpl?.checklist || []);
+      const doneSet = norm.done;
+      window.renderPkgPmChecklistInModal(items, doneSet);
+
+      window.pkgPmModalSigDraft = {
+        performedSignature: existing?.performedSignature || "",
+        performedByUid: existing?.performedByUid || "",
+        performedSignedAtMillis: existing?.performedSignedAtMillis || 0,
+        checkedSignature: existing?.checkedSignature || "",
+        checkedByUid: existing?.checkedByUid || "",
+        checkedSignedAtMillis: existing?.checkedSignedAtMillis || 0
+      };
+      window.renderPkgPmModalSigBoxes();
+
+      const tEl = document.getElementById("pkgPmModalTitle");
+      if (tEl) tEl.textContent = existing ? "🔧 Periyodik Bakım Kaydını Düzenle" : "🔧 Yeni Paketleme Periyodik Bakım Kaydı";
+      document.getElementById("modalPackagingPeriodic")?.classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.savePackagingPeriodicRecord = async function() {
+      if (!window.canUserEditSubPage("pkg_periodic", window.currentUser)) return;
+      const existingId = document.getElementById("pkgPmEditId").value.trim();
+      const existing = existingId ? (window.allPackagingPeriodic || []).find(x => x.id === existingId || x.docId === existingId) : null;
+      const equipmentGroup = document.getElementById("pkgPmGroup").value;
+      const machineName = document.getElementById("pkgPmMachine").value.trim();
+      const periodType = document.getElementById("pkgPmPeriod").value;
+      const dateIso = document.getElementById("pkgPmDateIso").value || getLocalTodayIso();
+      const nextDueDateIso = document.getElementById("pkgPmNextDueIso").value || window.computeNextPkgPmDueDate(dateIso, periodType);
+      const status = document.getElementById("pkgPmStatus").value || "Tamamlandı";
+      const notes = document.getElementById("pkgPmNotes").value.trim();
+      const performedBy = document.getElementById("pkgPmPerformedBy").value.trim();
+      const canSignControl = window.canSignPackagingControl(window.currentUser);
+      const checkedBy = canSignControl ? document.getElementById("pkgPmCheckedBy").value.trim() : (existing?.checkedBy || "");
+      if (!machineName) { alert("Lütfen Makine / Hat adını girin."); return; }
+
+      const boxes = [...document.querySelectorAll("#pkgPmChecklistBox .pkg-pm-chk")];
+      const checklistItems = boxes.map(b => b.value);
+      const completedChecklist = boxes.filter(b => b.checked).map(b => b.value);
+      const checklistResults = {};
+      boxes.forEach(b => { checklistResults[b.value] = b.checked ? "Uygun" : "Uygun Değil"; });
+      const sig = window.pkgPmModalSigDraft || {};
+      const u = window.currentUser || {};
+      const now = Date.now();
+      const docId = existingId || `pkg_pm_${now}_${Math.random().toString(36).slice(2, 7)}`;
+
+      const payload = {
+        id: docId,
+        formCode: existing?.formCode || "FR-PKT-PB / REV:00",
+        equipmentGroup,
+        machineName,
+        periodType,
+        dateIso,
+        displayDate: formatDisplayDateTr(dateIso),
+        nextDueDateIso,
+        checklistResults,
+        checklistItems,
+        completedChecklist,
+        status,
+        summaryWorkDone: notes,
+        notes,
+        usedPartsOrConsumables: existing?.usedPartsOrConsumables || "",
+        performedBy,
+        performedByUid: sig.performedByUid || existing?.performedByUid || "",
+        performedSignature: sig.performedSignature || "",
+        performedSignedAtMillis: sig.performedSignedAtMillis || 0,
+        checkedBy,
+        checkedByUid: canSignControl ? (sig.checkedByUid || "") : (existing?.checkedByUid || ""),
+        checkedSignature: canSignControl ? (sig.checkedSignature || "") : (existing?.checkedSignature || ""),
+        checkedSignedAtMillis: canSignControl ? (sig.checkedSignedAtMillis || 0) : (existing?.checkedSignedAtMillis || 0),
+        updatedByUid: u.userId || u.id || "",
+        updatedByName: u.displayName || u.username || "Personel",
+        createdAtMillis: existing?.createdAtMillis || now,
+        updatedAtMillis: now,
+        updatedAt: serverTimestamp()
+      };
+      if (!existingId) payload.createdAt = serverTimestamp();
+
+      try {
+        await setDoc(doc(db, "packaging_periodic_maintenance", docId), payload, { merge: true });
+        closeModal("modalPackagingPeriodic");
+      } catch (err) {
+        alert("Periyodik bakım kaydedilemedi: " + err.message);
+      }
+    };
+
+    window.deletePackagingPeriodicRecord = async function(recId) {
+      if (!window.canUserEditSubPage("pkg_periodic", window.currentUser)) return;
+      if (!confirm("Bu periyodik bakım kaydını silmek istediğinize emin misiniz?")) return;
+      try {
+        await deleteDoc(doc(db, "packaging_periodic_maintenance", recId));
+      } catch (err) {
+        alert("Silme hatası: " + err.message);
+      }
+    };
+
+    window.printPackagingPeriodicList = function() {
+      const list = window.lastFilteredPkgPm || window.allPackagingPeriodic || [];
+      if (list.length === 0) { alert("Yazdırılacak periyodik bakım kaydı bulunmuyor."); return; }
+      const w = window.open("", "_blank");
+      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
+      const blocks = list.map(r => {
+        const { items, done, map } = normalizePkgPmChecklist(r);
+        const chkHtml = items.map(it => `<div>${done.has(it) ? "☑" : "☐"} ${escapeHtml(it)} (${escapeHtml(map[it] || (done.has(it) ? "Uygun" : "Uygun Değil"))})</div>`).join("");
+        const notesText = r.summaryWorkDone || r.notes || "-";
+        return `
+          <div class="blk">
+            <table class="tbl">
+              <tr><td class="lbl" style="width:22%;">MAKİNE &amp; GRUP</td><td colspan="3"><b>${escapeHtml(r.machineName || "-")}</b> — ${escapeHtml(r.equipmentGroup || "")}</td></tr>
+              <tr><td class="lbl">PERİYOT / TARİH</td><td>${escapeHtml(r.periodType || "-")} • ${escapeHtml(r.displayDate || formatDisplayDateTr(r.dateIso || ""))}</td><td class="lbl" style="width:20%;">SONRAKİ BAKIM</td><td>${escapeHtml(formatDisplayDateTr(r.nextDueDateIso || ""))} (${escapeHtml(r.status || "-")})</td></tr>
+              <tr><td class="lbl">KONTROL LİSTESİ</td><td colspan="3">${chkHtml || "-"}</td></tr>
+              <tr><td class="lbl">YAPILAN İŞLEM / NOTLAR</td><td colspan="3">${escapeHtml(notesText)}${r.usedPartsOrConsumables ? `<br><b>Kullanılan Parça/Sarf:</b> ${escapeHtml(r.usedPartsOrConsumables)}` : ""}</td></tr>
+              <tr>
+                <td class="lbl">İŞİ YAPAN &amp; İMZA</td>
+                <td><b>${escapeHtml(r.performedBy || "-")}</b>${r.performedSignature ? `<br><img src="${r.performedSignature}" style="height:34px;max-width:130px;object-fit:contain;">` : ""}</td>
+                <td class="lbl">KONTROL EDEN (YETKİLİ)</td>
+                <td><b>${escapeHtml(r.checkedBy || "-")}</b>${r.checkedSignature ? `<br><img src="${r.checkedSignature}" style="height:34px;max-width:130px;object-fit:contain;">` : ""}</td>
+              </tr>
+            </table>
+          </div>`;
+      }).join("");
+      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Paketleme Periyodik Bakım Raporu</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:8px;margin:0 0 10px 0;}.blk{break-inside:avoid;margin-bottom:10px;}.tbl{width:100%;border-collapse:collapse;}.tbl td{border:1px solid #000;padding:4px 6px;vertical-align:top;}.lbl{background:#f1f5f9;font-weight:700;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Yazdır / PDF</button></div><h2>TEKİNAK GIDA — PAKETLEME BİRİMİ PERİYODİK BAKIM FORMU</h2>${blocks}</body></html>`);
+      w.document.close();
+    };
+
+    // ================= PAKETLEME AY SONU SARF MALZEME TABLOSU =================
+    window.getActivePkgConsSheet = function() {
+      const sheets = (Array.isArray(window.allPackagingConsumablesSheets) && window.allPackagingConsumablesSheets.length)
+        ? window.allPackagingConsumablesSheets
+        : [window.getDefaultNov2026ConsumablesSheet()];
+      if (window.pkgConsWorkingSheet && window.pkgConsWorkingSheet.periodKey === window.pkgConsActivePeriod) {
+        return window.pkgConsWorkingSheet;
+      }
+      const found = sheets.find(s => s.periodKey === window.pkgConsActivePeriod) || sheets[0];
+      window.pkgConsActivePeriod = found.periodKey;
+      window.pkgConsWorkingSheet = JSON.parse(JSON.stringify(found));
+      window.pkgConsHasUnsaved = false;
+      return window.pkgConsWorkingSheet;
+    };
+
+    window.selectPkgConsPeriod = function(periodKey) {
+      if (window.pkgConsHasUnsaved && !confirm("Kaydedilmemiş değişiklikler var. Dönem değiştirilsin mi?")) return;
+      window.pkgConsActivePeriod = periodKey;
+      window.pkgConsWorkingSheet = null;
+      window.pkgConsHasUnsaved = false;
+      window.renderPackagingConsumables();
+    };
+
+    window.renderPackagingConsumables = function() {
+      const sheets = (Array.isArray(window.allPackagingConsumablesSheets) && window.allPackagingConsumablesSheets.length)
+        ? window.allPackagingConsumablesSheets
+        : [window.getDefaultNov2026ConsumablesSheet()];
+      const sheet = window.getActivePkgConsSheet();
+      const rows = Array.isArray(sheet.rows) ? sheet.rows : [];
+      const canEdit = window.canUserEditSubPage("pkg_consumables", window.currentUser);
+      const canSignControl = window.canSignPackagingControl(window.currentUser);
+
+      const badge = document.getElementById("pkgConsCountBadge");
+      if (badge) badge.innerText = String(rows.length);
+      const titleEl = document.getElementById("pkgConsSheetTitle");
+      if (titleEl) titleEl.textContent = `${sheet.countDateDisplay || ""} ${sheet.title || "AY SONU SARF MALZEME"}`;
+      const metaEl = document.getElementById("pkgConsSheetMeta");
+      if (metaEl) metaEl.textContent = `${rows.length} Sarf Malzeme Kalemi • Dönem: ${sheet.periodKey} ${sheet.updatedByName ? "• Son Kayıt: " + sheet.updatedByName : ""}`;
+
+      ["btnAddPkgConsRow", "btnSavePkgConsSheet", "btnNewPkgConsPeriod"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", !canEdit);
+      });
+      const unsavedBanner = document.getElementById("pkgConsUnsavedBanner");
+      if (unsavedBanner) unsavedBanner.classList.toggle("hidden", !window.pkgConsHasUnsaved);
+
+      const periodChips = document.getElementById("pkgConsPeriodChips");
+      if (periodChips) {
+        periodChips.innerHTML = sheets.map(s => {
+          const active = s.periodKey === sheet.periodKey;
+          return `<button type="button" onclick="selectPkgConsPeriod('${escapeHtml(s.periodKey)}')" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold transition ${active ? "bg-[#1E3A8A] text-amber-300" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">${escapeHtml(s.countDateDisplay || s.periodKey)}</button>`;
+        }).join("");
+      }
+
+      const tbody = document.getElementById("pkgConsumablesTableBody");
+      if (tbody) {
+        tbody.innerHTML = rows.map((row, idx) => `
+          <tr class="${idx % 2 === 1 ? "bg-slate-50" : "bg-white"} hover:bg-blue-50/40">
+            <td class="border border-slate-300 px-2 py-2 text-center font-bold text-slate-500">${idx + 1}</td>
+            <td class="border border-slate-300 px-3 py-2 font-extrabold text-slate-900">
+              ${escapeHtml(row.productName || "-")}
+              ${row.notes ? `<div class="text-[10px] font-medium text-slate-500">${escapeHtml(row.notes)}</div>` : ""}
+            </td>
+            <td class="border border-slate-300 px-3 py-2 font-semibold text-slate-800">${escapeHtml(row.boxInfo || "-")}</td>
+            <td class="border border-slate-300 px-3 py-2 font-black text-[#1E3A8A]">${escapeHtml(row.pieceInfo || "-")}</td>
+            <td class="border border-slate-300 px-2 py-1.5 text-center">
+              ${canEdit
+                ? `<div class="flex items-center justify-center gap-1"><button type="button" onclick="openPkgConsumableRowModal('${escapeHtml(row.id)}')" class="px-2 py-1 rounded bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold">Düzenle</button><button type="button" onclick="deletePkgConsumableRow('${escapeHtml(row.id)}')" class="px-1.5 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Sil</button></div>`
+                : `<span class="text-[10px] text-slate-400">🔒</span>`}
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      const signRow = document.getElementById("pkgConsumablesSignRow");
+      if (signRow) {
+        signRow.innerHTML = `
+          <div class="border border-slate-300 rounded-xl p-3 bg-slate-50 space-y-1.5 text-xs">
+            <div class="text-[10px] font-extrabold text-[#1E3A8A]">SAYIMI YAPAN &amp; E-İMZA</div>
+            <div class="font-bold text-slate-900">${escapeHtml(sheet.countedBy || "-")}</div>
+            ${sheet.countedSignature ? `<img src="${sheet.countedSignature}" class="h-12 max-w-full object-contain bg-white border border-slate-200 rounded p-0.5">` : `<div class="text-[10px] text-slate-400 italic">Henüz imzalanmadı</div>`}
+            ${canEdit ? `<button type="button" onclick="signPkgConsumables(false)" class="px-3 py-1.5 rounded-lg bg-[#1E3A8A] text-white text-[11px] font-bold">✍️ ${sheet.countedSignature ? "Yeniden İmzala" : "Sayımı Yapan İmzala"}</button>` : ""}
+          </div>
+          <div class="border border-slate-300 rounded-xl p-3 bg-slate-50 space-y-1.5 text-xs">
+            <div class="text-[10px] font-extrabold text-emerald-800">KONTROL EDEN (YETKİLİ) &amp; E-İMZA</div>
+            <div class="font-bold text-slate-900">${escapeHtml(sheet.checkedBy || "-")}</div>
+            ${sheet.checkedSignature ? `<img src="${sheet.checkedSignature}" class="h-12 max-w-full object-contain bg-white border border-emerald-200 rounded p-0.5">` : `<div class="text-[10px] text-slate-400 italic">Yetkili kontrol imzası bekleniyor</div>`}
+            ${canSignControl
+              ? `<button type="button" onclick="signPkgConsumables(true)" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">✍️ ${sheet.checkedSignature ? "Yeniden Onayla" : "Kontrol İmzala"}</button>`
+              : `<span class="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-0.5 inline-block font-semibold">🔒 Yetkili Kişi İmzalar</span>`}
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    };
+
+    window.onPkgConsBoxInput = function() {
+      const boxVal = document.getElementById("pkgConsRowBox")?.value || "";
+      const calc = window.tryAutoCalcConsumablePiece(boxVal);
+      const btn = document.getElementById("btnPkgConsAutoCalc");
+      if (!btn) return;
+      if (calc) {
+        btn.textContent = `🧮 Otomatik Hesapla: ${calc} uygula`;
+        btn.setAttribute("data-calc", calc);
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    };
+
+    window.applyPkgConsAutoCalc = function() {
+      const btn = document.getElementById("btnPkgConsAutoCalc");
+      const calc = btn?.getAttribute("data-calc");
+      const pInp = document.getElementById("pkgConsRowPiece");
+      if (calc && pInp) pInp.value = calc;
+    };
+
+    window.openPkgConsumableRowModal = function(rowId = null) {
+      if (!window.canUserEditSubPage("pkg_consumables", window.currentUser)) return;
+      const sheet = window.getActivePkgConsSheet();
+      const row = rowId ? (sheet.rows || []).find(r => r.id === rowId) : null;
+      document.getElementById("pkgConsRowEditId").value = row ? row.id : "";
+      document.getElementById("pkgConsRowProduct").value = row?.productName || "";
+      document.getElementById("pkgConsRowBox").value = row?.boxInfo || "";
+      document.getElementById("pkgConsRowPiece").value = row?.pieceInfo || "";
+      document.getElementById("pkgConsRowNotes").value = row?.notes || "";
+      const t = document.getElementById("pkgConsRowModalTitle");
+      if (t) t.textContent = row ? "Sarf Malzeme Satırını Düzenle" : "Yeni Sarf Malzeme Satırı";
+      window.onPkgConsBoxInput();
+      document.getElementById("modalPkgConsumableRow")?.classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.savePkgConsumableRow = function() {
+      const sheet = window.getActivePkgConsSheet();
+      const editId = document.getElementById("pkgConsRowEditId").value.trim();
+      const productName = document.getElementById("pkgConsRowProduct").value.trim();
+      const boxInfo = document.getElementById("pkgConsRowBox").value.trim() || "-";
+      const pieceInfo = document.getElementById("pkgConsRowPiece").value.trim() || "-";
+      const notes = document.getElementById("pkgConsRowNotes").value.trim();
+      if (!productName) { alert("Ürün adı boş bırakılamaz."); return; }
+      const item = { id: editId || `c_${Date.now()}`, productName, boxInfo, pieceInfo, notes };
+      if (!Array.isArray(sheet.rows)) sheet.rows = [];
+      if (editId) sheet.rows = sheet.rows.map(r => r.id === editId ? item : r);
+      else sheet.rows.push(item);
+      window.pkgConsHasUnsaved = true;
+      closeModal("modalPkgConsumableRow");
+      window.renderPackagingConsumables();
+    };
+
+    window.deletePkgConsumableRow = function(rowId) {
+      if (!window.canUserEditSubPage("pkg_consumables", window.currentUser)) return;
+      if (!confirm("Bu sarf malzeme satırını listeden kaldırmak istiyor musunuz?")) return;
+      const sheet = window.getActivePkgConsSheet();
+      sheet.rows = (sheet.rows || []).filter(r => r.id !== rowId);
+      window.pkgConsHasUnsaved = true;
+      window.renderPackagingConsumables();
+    };
+
+    window.openPkgConsumablePeriodModal = function() {
+      if (!window.canUserEditSubPage("pkg_consumables", window.currentUser)) return;
+      document.getElementById("modalPkgConsumablePeriod")?.classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.createPkgConsumablePeriod = async function() {
+      const pKey = document.getElementById("pkgConsNewPeriodKey").value.trim();
+      const dDisp = document.getElementById("pkgConsNewPeriodDate").value.trim();
+      const reset = !!document.getElementById("pkgConsNewPeriodReset")?.checked;
+      if (!pKey || !dDisp) { alert("Dönem kodu ve sayım tarihini girin."); return; }
+      const base = window.getActivePkgConsSheet();
+      const copiedRows = (base.rows || window.getDefaultNov2026ConsumablesSheet().rows).map((r, i) => ({
+        id: `c_${pKey}_${i + 1}`,
+        productName: r.productName,
+        boxInfo: reset ? "-" : r.boxInfo,
+        pieceInfo: reset ? "-" : r.pieceInfo,
+        notes: r.notes || ""
+      }));
+      const u = window.currentUser || {};
+      const newSheet = {
+        id: pKey,
+        periodKey: pKey,
+        countDateDisplay: dDisp,
+        title: "AY SONU SARF MALZEME",
+        rows: copiedRows,
+        countedBy: "", countedByUid: "", countedSignature: "", countedSignedAtMillis: 0,
+        checkedBy: "", checkedByUid: "", checkedSignature: "", checkedSignedAtMillis: 0,
+        notes: "",
+        updatedByName: u.displayName || u.username || "Personel",
+        updatedAtMillis: Date.now(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "packaging_consumables", pKey), newSheet, { merge: true });
+        window.allPackagingConsumablesSheets = [newSheet, ...(window.allPackagingConsumablesSheets || []).filter(s => s.periodKey !== pKey)];
+        window.pkgConsActivePeriod = pKey;
+        window.pkgConsWorkingSheet = JSON.parse(JSON.stringify(newSheet));
+        window.pkgConsHasUnsaved = false;
+        closeModal("modalPkgConsumablePeriod");
+        window.renderPackagingConsumables();
+      } catch (err) {
+        alert("Dönem oluşturulamadı: " + err.message);
+      }
+    };
+
+    window.signPkgConsumables = function(isChecker) {
+      if (isChecker && !window.canSignPackagingControl(window.currentUser)) {
+        alert("⛔ Yetkisiz İşlem: 'Kontrol Eden' imzası yalnızca yetkilendirilmiş personel tarafından atılabilir.");
+        return;
+      }
+      if (!isChecker && !window.canUserEditSubPage("pkg_consumables", window.currentUser)) return;
+      const u = window.currentUser || {};
+      const signerName = u.displayName || u.username || "Personel";
+      const signerUid = u.userId || u.id || u.email || "";
+      window.openPackagingSignaturePad(
+        isChecker ? `Kontrol Eden E-İmza (${signerName})` : `Sayımı Yapan E-İmza (${signerName})`,
+        async (pngUri) => {
+          const sheet = window.getActivePkgConsSheet();
+          const now = Date.now();
+          if (isChecker) {
+            sheet.checkedBy = signerName;
+            sheet.checkedByUid = signerUid;
+            sheet.checkedSignature = pngUri;
+            sheet.checkedSignedAtMillis = now;
+          } else {
+            sheet.countedBy = signerName;
+            sheet.countedByUid = signerUid;
+            sheet.countedSignature = pngUri;
+            sheet.countedSignedAtMillis = now;
+          }
+          await window.savePackagingConsumablesSheet();
+        }
+      );
+    };
+
+    window.savePackagingConsumablesSheet = async function() {
+      if (!window.canUserEditSubPage("pkg_consumables", window.currentUser) && !window.canSignPackagingControl(window.currentUser)) return;
+      const sheet = window.getActivePkgConsSheet();
+      const u = window.currentUser || {};
+      const now = Date.now();
+      const payload = {
+        ...sheet,
+        id: sheet.periodKey,
+        updatedByName: u.displayName || u.username || "Personel",
+        updatedAtMillis: now,
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, "packaging_consumables", sheet.periodKey), payload, { merge: true });
+        window.pkgConsHasUnsaved = false;
+        const idx = (window.allPackagingConsumablesSheets || []).findIndex(s => s.periodKey === sheet.periodKey);
+        const cleanCopy = JSON.parse(JSON.stringify({ ...sheet, updatedByName: payload.updatedByName, updatedAtMillis: now }));
+        if (idx >= 0) window.allPackagingConsumablesSheets[idx] = cleanCopy;
+        else window.allPackagingConsumablesSheets.unshift(cleanCopy);
+        window.renderPackagingConsumables();
+      } catch (err) {
+        alert("Sarf malzeme tablosu kaydedilemedi: " + err.message);
+      }
+    };
+
+    window.printPackagingConsumablesSheet = function() {
+      const sheet = window.getActivePkgConsSheet();
+      const rows = sheet.rows || [];
+      const w = window.open("", "_blank");
+      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
+      const trs = rows.map((r, i) => `
+        <tr style="${i % 2 === 1 ? "background:#f8fafc;" : ""}">
+          <td style="text-align:center;">${i + 1}</td>
+          <td style="font-weight:700;">${escapeHtml(r.productName || "-")}${r.notes ? ` <span style="font-weight:400;color:#475569;">(${escapeHtml(r.notes)})</span>` : ""}</td>
+          <td>${escapeHtml(r.boxInfo || "-")}</td>
+          <td style="font-weight:700;">${escapeHtml(r.pieceInfo || "-")}</td>
+        </tr>`).join("");
+      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${escapeHtml(sheet.countDateDisplay)} ${escapeHtml(sheet.title)}</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10.5px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:8px;margin:0 0 8px 0;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #000;padding:5px 7px;}th{background:#1e3a8a;color:#fff;text-align:left;}.sigs{display:flex;gap:12px;margin-top:14px;}.sig{flex:1;border:1px solid #000;padding:8px;min-height:74px;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Yazdır / PDF</button></div><h2>${escapeHtml(sheet.countDateDisplay || "")} ${escapeHtml(sheet.title || "AY SONU SARF MALZEME")} — TEKİNAK GIDA PAKETLEME</h2><table><thead><tr><th style="width:32px;text-align:center;">#</th><th>ÜRÜN ADI</th><th style="width:24%;">KOLİ</th><th style="width:20%;">ADET</th></tr></thead><tbody>${trs}</tbody></table><div class="sigs"><div class="sig"><div><b>SAYIMI YAPAN:</b> ${escapeHtml(sheet.countedBy || "-")}</div>${sheet.countedSignature ? `<img src="${sheet.countedSignature}" style="height:42px;max-width:160px;object-fit:contain;margin-top:5px;">` : ""}</div><div class="sig"><div><b>KONTROL EDEN (YETKİLİ):</b> ${escapeHtml(sheet.checkedBy || "-")}</div>${sheet.checkedSignature ? `<img src="${sheet.checkedSignature}" style="height:42px;max-width:160px;object-fit:contain;margin-top:5px;">` : ""}</div></div></body></html>`);
       w.document.close();
     };
 
@@ -18016,18 +19295,18 @@
 
     function renderAppVersionBadge() {
       const v = window.currentAppVersion || {
-        versionName: "1.7.5",
-        versionCode: 44,
+        versionName: "1.7.6",
+        versionCode: 45,
         releaseDate: "2026-11-30",
-        title: "Tekinak CMMS v1.7.5",
+        title: "Tekinak CMMS v1.7.6",
         changelog: [
-          "Firebase Firestore günlük okuma tüketimini %80-90 azaltan sekme bazlı tembel veri yükleme ve sorgu limitleri devreye alındı.",
-          "Android (100 MB disk) ve Web (IndexedDB) kalıcı yerel önbellek aktif edilerek tekrar açılışlardaki gereksiz bulut okumaları kaldırıldı.",
-          "Nadir değişen ayarlar tek seferlik okumaya alındı, çevrimiçi kalp atışı seyrekleştirildi ve performans iyileştirildi (v1.7.5 - Kod: 44)."
+          "Paketleme Arıza (FR-59) tablosuna ayrı ayrı Arızayı Gideren ve Yetkili Kontrol Eden E-İmza alanları ile PDF imza çıktısı eklendi.",
+          "Paketleme Birimi altına ekipman kontrol listeli ve çift e-imzalı Periyodik Bakımlar sekmesi eklendi.",
+          "Paketleme Birimi altına 30.11.2026 şablonlu, otomatik AxB hesaplamalı ve imzalı Ay Sonu Sarf Malzeme tablosu eklendi (v1.7.6 - Kod: 45)."
         ]
       };
-      const vName = v.versionName || "1.7.5";
-      const vCode = Number(v.versionCode || 44);
+      const vName = v.versionName || "1.7.6";
+      const vCode = Number(v.versionCode || 45);
       const localApkHref = `app-release.apk?v=${vCode}`;
 
       const badgeText = document.getElementById("topVersionBadgeText");
@@ -18086,7 +19365,7 @@
     };
 
     window.dismissWebUpdateBanner = function() {
-      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 44);
+      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 45);
       localStorage.setItem("tekinak_dismissed_ver_" + vCode, "1");
       const banner = document.getElementById("webAppUpdateBanner");
       if (banner) banner.classList.add("hidden");
@@ -18095,17 +19374,17 @@
     async function seedInitialAppVersionInFirebase() {
       try {
         const initialData = {
-          versionCode: 44,
-          versionName: "1.7.5",
-          releaseTag: "v1.7.5",
+          versionCode: 45,
+          versionName: "1.7.6",
+          releaseTag: "v1.7.6",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.5",
+          title: "Tekinak CMMS v1.7.6",
           changelog: [
-            "Firebase Firestore günlük okuma tüketimini %80-90 azaltan sekme bazlı tembel veri yükleme ve sorgu limitleri devreye alındı.",
-            "Android (100 MB disk) ve Web (IndexedDB) kalıcı yerel önbellek aktif edilerek tekrar açılışlardaki gereksiz bulut okumaları kaldırıldı.",
-            "Nadir değişen ayarlar tek seferlik okumaya alındı, çevrimiçi kalp atışı seyrekleştirildi ve performans iyileştirildi (v1.7.5 - Kod: 44)."
+            "Paketleme Arıza (FR-59) tablosuna ayrı ayrı Arızayı Gideren ve Yetkili Kontrol Eden E-İmza alanları ile PDF imza çıktısı eklendi.",
+            "Paketleme Birimi altına ekipman kontrol listeli ve çift e-imzalı Periyodik Bakımlar sekmesi eklendi.",
+            "Paketleme Birimi altına 30.11.2026 şablonlu, otomatik AxB hesaplamalı ve imzalı Ay Sonu Sarf Malzeme tablosu eklendi (v1.7.6 - Kod: 45)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -18124,10 +19403,10 @@
         alert("⛔ Yetkisiz İşlem: Mobil sürüm güncelleme yönetimi yalnızca usluozaykagan@gmail.com hesabına tanımlıdır.");
         return;
       }
-      const v = window.currentAppVersion || { versionCode: 44, versionName: "1.7.5", title: "Tekinak CMMS v1.7.5", apkUrl: "", changelog: [] };
-      document.getElementById("verFormCode").value = v.versionCode || 44;
-      document.getElementById("verFormName").value = v.versionName || "1.7.5";
-      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.5"})`;
+      const v = window.currentAppVersion || { versionCode: 45, versionName: "1.7.6", title: "Tekinak CMMS v1.7.6", apkUrl: "", changelog: [] };
+      document.getElementById("verFormCode").value = v.versionCode || 45;
+      document.getElementById("verFormName").value = v.versionName || "1.7.6";
+      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.6"})`;
       document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk";
       document.getElementById("verFormChangelog").value = (v.changelog && v.changelog.length) ? v.changelog.join("\n") : "Yeni bakım özellikleri ve performans iyileştirmeleri eklendi.";
       document.getElementById("modalAppVersion").classList.remove("hidden");
@@ -18152,7 +19431,7 @@
         return;
       }
       if (!name) {
-        alert("Lütfen sürüm adı giriniz (örn: 1.7.5).");
+        alert("Lütfen sürüm adı giriniz (örn: 1.7.6).");
         return;
       }
 
@@ -18212,17 +19491,17 @@
       }
       try {
         const payload = {
-          versionCode: 44,
-          versionName: "1.7.5",
-          releaseTag: "v1.7.5",
+          versionCode: 45,
+          versionName: "1.7.6",
+          releaseTag: "v1.7.6",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.5",
+          title: "Tekinak CMMS v1.7.6",
           changelog: [
-            "Firebase Firestore günlük okuma tüketimini %80-90 azaltan sekme bazlı tembel veri yükleme ve sorgu limitleri devreye alındı.",
-            "Android (100 MB disk) ve Web (IndexedDB) kalıcı yerel önbellek aktif edilerek tekrar açılışlardaki gereksiz bulut okumaları kaldırıldı.",
-            "Nadir değişen ayarlar tek seferlik okumaya alındı, çevrimiçi kalp atışı seyrekleştirildi ve performans iyileştirildi (v1.7.5 - Kod: 44)."
+            "Paketleme Arıza (FR-59) tablosuna ayrı ayrı Arızayı Gideren ve Yetkili Kontrol Eden E-İmza alanları ile PDF imza çıktısı eklendi.",
+            "Paketleme Birimi altına ekipman kontrol listeli ve çift e-imzalı Periyodik Bakımlar sekmesi eklendi.",
+            "Paketleme Birimi altına 30.11.2026 şablonlu, otomatik AxB hesaplamalı ve imzalı Ay Sonu Sarf Malzeme tablosu eklendi (v1.7.6 - Kod: 45)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -18231,7 +19510,7 @@
         window.currentAppVersion = payload;
         renderAppVersionBadge();
         closeModal("modalAppVersion");
-        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.5 (Kod: 44) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
+        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.6 (Kod: 45) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
       } catch (err) {
         alert("Eşitleme hatası: " + err.message);
       }
@@ -22359,12 +23638,18 @@
       ctx.restore();
     };
 
+    window.openPackagingSignaturePad = function(labelTitle, onSaveCallback) {
+      window._pkgSigCallback = (typeof onSaveCallback === "function") ? onSaveCallback : null;
+      window.openIsgSignaturePad("__pkg_callback", labelTitle || "Paketleme E-İmza");
+    };
+
     window.openIsgSignaturePad = function(slotKey, labelTitle) {
       const isUygSig = String(slotKey || "").startsWith("__uyg_");
-      if (!isUygSig) {
+      const isPkgSig = String(slotKey || "").startsWith("__pkg_");
+      if (!isUygSig && !isPkgSig) {
         const f = window.isgUiState.activeForm;
         if (!f || !window.canCurrentUserEditIsgForm(f)) return;
-      } else if (!window.isgUygState?.activeDoc) {
+      } else if (isUygSig && !window.isgUygState?.activeDoc) {
         return;
       }
       bindIsgSignatureCanvasEvents();
@@ -22396,9 +23681,10 @@
       const strokes = window.isgUiState.sigStrokes || [];
       const slotKey = window.isgUiState.sigSlotKey;
       const isUygSig = String(slotKey || "").startsWith("__uyg_");
+      const isPkgSig = String(slotKey || "").startsWith("__pkg_");
       const f = window.isgUiState.activeForm;
       if (!slotKey) return;
-      if (!isUygSig && (!f || !window.canCurrentUserEditIsgForm(f))) return;
+      if (!isUygSig && !isPkgSig && (!f || !window.canCurrentUserEditIsgForm(f))) return;
       if (isUygSig && !window.isgUygState?.activeDoc) return;
       if (strokes.length === 0) {
         alert("Lütfen önce alana imzanızı çizin.");
@@ -22428,6 +23714,12 @@
       });
       const pngUri = out.toDataURL("image/png");
       closeModal("modalIsgSignaturePad");
+      if (isPkgSig) {
+        const cb = window._pkgSigCallback;
+        window._pkgSigCallback = null;
+        if (typeof cb === "function") cb(pngUri);
+        return;
+      }
       if (isUygSig) {
         const docObj = window.isgUygState.activeDoc;
         if (slotKey === "__uyg_reporter") {
