@@ -3603,9 +3603,13 @@
     import { 
       getFirestore, 
       initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
       collection, 
       query,
       where,
+      orderBy,
+      limit,
       getDocs,
       getDocsFromServer,
       getDoc,
@@ -3633,16 +3637,24 @@
     const app = initializeApp(firebaseConfig);
     let db;
     try {
-      // Kurumsal/fabrika güvenlik duvarı ve proxy ağlarında WebChannel kopmalarını önlemek için
+      // Kalıcı IndexedDB önbelleği + güvenlik duvarı/proxy uyumlu long-polling (F5 yenilemede değişmeyen dokümanlar 0 okuma ile önbellekten gelir)
       db = initializeFirestore(app, {
+        localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
         experimentalAutoDetectLongPolling: true,
         useFetchStreams: false
       }, FIRESTORE_DATABASE_ID);
     } catch (_) {
       try {
-        db = getFirestore(app, FIRESTORE_DATABASE_ID);
+        db = initializeFirestore(app, {
+          experimentalAutoDetectLongPolling: true,
+          useFetchStreams: false
+        }, FIRESTORE_DATABASE_ID);
       } catch (__) {
-        db = getFirestore(app);
+        try {
+          db = getFirestore(app, FIRESTORE_DATABASE_ID);
+        } catch (___) {
+          db = getFirestore(app);
+        }
       }
     }
     const auth = getAuth(app);
@@ -5935,6 +5947,8 @@
         let blockedRawList = [];
         try {
           blockedRawList = await fetchCollectionFromCloud("blocked_accounts", { allowCacheFallback: true, sdkTimeoutMs: 4000, restTimeoutMs: 5000 });
+          window.blockedAccounts = blockedRawList;
+          window._blockedAccountsLoadedAt = Date.now();
         } catch (_) {}
 
         window.allUsers = deduplicateUsers(freshRawList);
@@ -6207,6 +6221,8 @@
       let blockedRawList = [];
       try {
         blockedRawList = await fetchCollectionFromCloud("blocked_accounts", { allowCacheFallback: true, sdkTimeoutMs: 4000, restTimeoutMs: 5000 });
+        window.blockedAccounts = blockedRawList;
+        window._blockedAccountsLoadedAt = Date.now();
       } catch (_) {}
 
       const allDeduped = deduplicateUsers(freshRawList);
@@ -6684,13 +6700,350 @@
       { id: "sp_yag_06", name: "Gıda Onaylı Gres Yağı (H1)", partCode: "YAG-H1-400", category: "Yağlama", currentStock: 11, minStock: 4, unit: "Kartuş", warehouseLocation: "Yağ Deposu" }
     ];
 
-    // GERÇEK ZAMANLI LİSTENER'LAR (Android Snapshot Listener İle Birebir)
-    function startRealtimeSync() {
-      if (isRealtimeSyncStarted) return;
-      isRealtimeSyncStarted = true;
+    // KOTA DOSTU TEMEL + SEKMELERE GÖRE TEMBEL (LAZY) GERÇEK ZAMANLI DİNLEYİCİLER
+    window._webActiveUnsubs = window._webActiveUnsubs || [];
+    window._webStartedGroups = window._webStartedGroups || new Set();
+    window._webStaticConfigLoaded = false;
+    window._webAssignedIsgChecked = false;
 
-      // 1. Arızalar (fault_reports) - Gerçek Firestore document ID her zaman önceliklidir
-      onSnapshot(collection(db, "fault_reports"), (snapshot) => {
+    function registerWebUnsub(unsub) {
+      if (typeof unsub === "function") {
+        window._webActiveUnsubs.push(unsub);
+      }
+      return unsub;
+    }
+
+    window.stopRealtimeSync = function() {
+      (window._webActiveUnsubs || []).forEach(fn => {
+        try { fn(); } catch (_) {}
+      });
+      window._webActiveUnsubs = [];
+      window._webStartedGroups = new Set();
+      window._webStaticConfigLoaded = false;
+      window._webAssignedIsgChecked = false;
+      isRealtimeSyncStarted = false;
+    };
+
+    function setupCustomRegistryMergers() {
+      if (window._customRegistryMergersReady) return;
+      window._customRegistryMergersReady = true;
+
+      // Roller
+      window._primaryRolesMap = window._primaryRolesMap || {};
+      window._registryRolesMap = window._registryRolesMap || {};
+      window._deletedRoleTargets = window._deletedRoleTargets || new Set();
+      window._hasSeededRoles = false;
+      window._rolesCloudSeeded = false;
+      window._mergeAndApplyCustomRoles = function(fromCloud) {
+        const deleted = window._deletedRoleTargets || new Set();
+        const combined = new Map();
+        const ingest = (src) => {
+          Object.values(src || {}).forEach(r => {
+            if (!r || !r.name) return;
+            const idKey = String(r.id || r.name).trim().toLowerCase();
+            const nameKey = String(r.name || "").trim().toLowerCase();
+            if (deleted.has(idKey) || deleted.has(nameKey)) return;
+            const prev = combined.get(idKey);
+            if (!prev || (Number(r.updatedAtMillis || 0) >= Number(prev.updatedAtMillis || 0))) {
+              combined.set(idKey, { ...r, isBuiltIn: false });
+            }
+          });
+        };
+        ingest(window._primaryRolesMap);
+        ingest(window._registryRolesMap);
+        const list = Array.from(combined.values());
+        if (list.length === 0 && fromCloud && !window._hasSeededRoles && !window._rolesCloudSeeded && deleted.size === 0) {
+          window._hasSeededRoles = true;
+          window._rolesCloudSeeded = true;
+          const nowSeed = Date.now();
+          const seeded = window.BUILT_IN_ROLES_SEED.map(seed => ({
+            ...seed,
+            isBuiltIn: false,
+            createdAtMillis: nowSeed,
+            updatedAtMillis: nowSeed
+          }));
+          window.allCustomRoles = seeded;
+          window.persistCustomRolesToCloud(seeded, Array.from(deleted)).catch(() => {});
+        } else if (list.length > 0 || window._rolesCloudSeeded || deleted.size > 0) {
+          list.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "tr"));
+          window.allCustomRoles = list;
+        }
+        window.refreshDepartmentAndRoleDropdowns();
+        if (window.currentUser) updateTopBarUser(window.currentUser);
+        renderTeam();
+        renderMembers();
+        const rolesModal = document.getElementById("modalManageRoles");
+        if (rolesModal && !rolesModal.classList.contains("hidden") && typeof window.renderManageRolesModal === "function") {
+          window.renderManageRolesModal();
+        }
+      };
+
+      // Departmanlar
+      window._primaryDeptsMap = window._primaryDeptsMap || {};
+      window._registryDeptsMap = window._registryDeptsMap || {};
+      window._deletedDeptTargets = window._deletedDeptTargets || new Set();
+      window._mergeAndApplyCustomDepartments = function(fromCloud) {
+        const deleted = window._deletedDeptTargets || new Set();
+        const byName = new Map();
+        const ingest = (src) => {
+          Object.values(src || {}).forEach(d => {
+            const cleanName = (d && d.name ? String(d.name) : "").trim();
+            if (!cleanName) return;
+            const idKey = String(d.id || cleanName).trim().toLowerCase();
+            const nameKey = cleanName.toLowerCase();
+            if (deleted.has(idKey) || deleted.has(nameKey)) return;
+            const prev = byName.get(nameKey);
+            if (!prev || (Number(d.updatedAtMillis || d.createdAtMillis || 0) >= Number(prev.updatedAtMillis || prev.createdAtMillis || 0))) {
+              byName.set(nameKey, { ...d, id: d.id || idKey, name: cleanName });
+            }
+          });
+        };
+        ingest(window._primaryDeptsMap);
+        ingest(window._registryDeptsMap);
+        let depts = Array.from(byName.values());
+        if (depts.length === 0 && fromCloud && !window._deptsSeedAttempted && !window._deptsCloudSeeded && deleted.size === 0) {
+          window._deptsSeedAttempted = true;
+          window._deptsCloudSeeded = true;
+          const nowSeed = Date.now();
+          depts = window.BUILT_IN_DEPARTMENTS_SEED
+            .filter(s => !deleted.has(s.id.toLowerCase()) && !deleted.has(s.name.toLowerCase()))
+            .map(s => ({
+              ...s,
+              createdBy: "Sistem",
+              createdAtMillis: nowSeed,
+              updatedAtMillis: nowSeed
+            }));
+          window._deptsInitialized = true;
+          window.allCustomDepartments = depts;
+          window.persistCustomDepartmentsToCloud(depts, Array.from(deleted)).catch(() => {});
+        } else if (depts.length > 0 || window._deptsCloudSeeded || deleted.size > 0) {
+          depts.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "tr"));
+          window._deptsInitialized = true;
+          window.allCustomDepartments = depts;
+        }
+        window.refreshDepartmentAndRoleDropdowns();
+        refreshDashboard();
+        renderMembers();
+        renderTeam();
+        const deptModal = document.getElementById("modalManageDepartments");
+        if (deptModal && !deptModal.classList.contains("hidden") && typeof window.renderManageDepartmentsModal === "function") {
+          window.renderManageDepartmentsModal();
+        }
+      };
+
+      // Vardiyalar
+      window._primaryShiftsMap = window._primaryShiftsMap || {};
+      window._registryShiftsMap = window._registryShiftsMap || {};
+      window._deletedShiftTargets = window._deletedShiftTargets || new Set();
+      window._mergeAndApplyCustomShifts = function(fromCloud) {
+        const deleted = window._deletedShiftTargets || new Set();
+        const byName = new Map();
+        const ingest = (src) => {
+          Object.values(src || {}).forEach(s => {
+            const cleanName = (s && s.name ? String(s.name) : "").trim();
+            if (!cleanName) return;
+            const idKey = String(s.id || cleanName).trim().toLowerCase();
+            const nameKey = cleanName.toLowerCase();
+            if (deleted.has(idKey) || deleted.has(nameKey)) return;
+            const prev = byName.get(nameKey);
+            if (!prev || (Number(s.updatedAtMillis || s.createdAtMillis || 0) >= Number(prev.updatedAtMillis || prev.createdAtMillis || 0))) {
+              byName.set(nameKey, { ...s, id: s.id || idKey, name: cleanName });
+            }
+          });
+        };
+        ingest(window._primaryShiftsMap);
+        ingest(window._registryShiftsMap);
+        let shifts = Array.from(byName.values());
+        if (shifts.length === 0 && fromCloud && !window._shiftsSeedAttempted && !window._shiftsCloudSeeded && deleted.size === 0) {
+          window._shiftsSeedAttempted = true;
+          window._shiftsCloudSeeded = true;
+          const nowSeed = Date.now();
+          shifts = window.BUILT_IN_SHIFTS_SEED
+            .filter(s => !deleted.has(s.id.toLowerCase()) && !deleted.has(s.name.toLowerCase()))
+            .map(s => ({
+              ...s,
+              createdBy: "Sistem",
+              createdAtMillis: nowSeed,
+              updatedAtMillis: nowSeed
+            }));
+          window._shiftsInitialized = true;
+          window.allCustomShifts = shifts;
+          window.persistCustomShiftsToCloud(shifts, Array.from(deleted)).catch(() => {});
+        } else if (shifts.length > 0 || window._shiftsCloudSeeded || deleted.size > 0) {
+          shifts.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "tr"));
+          window._shiftsInitialized = true;
+          window.allCustomShifts = shifts;
+        }
+        if (typeof populatePackagingFilterSelects === "function") populatePackagingFilterSelects();
+        const shiftsModal = document.getElementById("modalManageShifts");
+        if (shiftsModal && !shiftsModal.classList.contains("hidden") && typeof window.renderManageShiftsModal === "function") {
+          window.renderManageShiftsModal();
+        }
+      };
+    }
+
+    async function loadWebStaticConfigOnce() {
+      if (window._webStaticConfigLoaded) return;
+      window._webStaticConfigLoaded = true;
+      setupCustomRegistryMergers();
+      window.refreshDepartmentAndRoleDropdowns();
+
+      // 1. Sekme sıralaması (tek belge okuma)
+      getDoc(doc(db, "app_config", "tab_order")).then((docSnap) => {
+        const rawOrder = docSnap.exists() && Array.isArray(docSnap.data()?.order) ? docSnap.data().order : [];
+        const cleaned = rawOrder.filter(id => window.MASTER_ALL_TABS.includes(id));
+        window.MASTER_ALL_TABS.forEach(id => { if (!cleaned.includes(id)) cleaned.push(id); });
+        window.globalTabOrder = cleaned;
+        if (typeof window.applyGlobalTabOrder === "function") window.applyGlobalTabOrder();
+      }).catch(err => console.warn("tab_order load notice:", err));
+
+      // 2. Uygulama sürüm belgesi (tek belge okuma)
+      getDoc(doc(db, "app_version", "current")).then((docSnap) => {
+        const isMasterNow = window.currentUser && typeof window.isMasterUser === "function" && window.isMasterUser(window.currentUser);
+        if (docSnap && docSnap.exists()) {
+          const data = docSnap.data();
+          window.currentAppVersion = data;
+          renderAppVersionBadge();
+          const verCodeNum = Number(data.versionCode || 0);
+          if (isMasterNow && verCodeNum < 43) {
+            seedInitialAppVersionInFirebase();
+          }
+        } else if (isMasterNow) {
+          seedInitialAppVersionInFirebase();
+        }
+      }).catch(err => console.warn("app_version load notice:", err));
+
+      // 3. Özel Roller (yalnızca tek registry belgesi okunur; yoksa koleksiyon yedeği)
+      getDoc(doc(db, "app_version", "custom_roles_registry")).then(async (docSnap) => {
+        if (docSnap && docSnap.exists()) {
+          const data = docSnap.data() || {};
+          if (data.seededDefaults === true) window._rolesCloudSeeded = true;
+          const del = Array.isArray(data.deletedIds) ? data.deletedIds.map(x => String(x || "").trim().toLowerCase()).filter(Boolean) : [];
+          window._deletedRoleTargets = new Set(del);
+          const map = {};
+          (Array.isArray(data.items) ? data.items : []).forEach(r => {
+            if (r && (r.name || "").trim()) {
+              const rid = String(r.id || r.name).trim();
+              map[rid.toLowerCase()] = { ...r, id: rid, isBuiltIn: false };
+            }
+          });
+          window._registryRolesMap = map;
+          window._mergeAndApplyCustomRoles(!docSnap.metadata?.fromCache);
+        } else {
+          const snap = await getDocs(collection(db, "custom_roles"));
+          const map = {};
+          snap.forEach(ds => {
+            const d = ds.data() || {};
+            if ((d.name || "").trim()) map[ds.id.toLowerCase()] = { ...d, id: ds.id, isBuiltIn: false };
+          });
+          window._primaryRolesMap = map;
+          window._mergeAndApplyCustomRoles(!snap.metadata?.fromCache);
+        }
+      }).catch(err => console.warn("custom_roles_registry load notice:", err));
+
+      // 4. Özel Departmanlar (tek registry belgesi okuma)
+      getDoc(doc(db, "app_version", "custom_departments_registry")).then(async (docSnap) => {
+        if (docSnap && docSnap.exists()) {
+          const data = docSnap.data() || {};
+          if (data.seededDefaults === true) window._deptsCloudSeeded = true;
+          const del = Array.isArray(data.deletedIds) ? data.deletedIds.map(x => String(x || "").trim().toLowerCase()).filter(Boolean) : [];
+          window._deletedDeptTargets = new Set(del);
+          const map = {};
+          (Array.isArray(data.items) ? data.items : []).forEach(d => {
+            const cleanName = (d && d.name ? String(d.name) : "").trim();
+            if (cleanName) {
+              const did = String(d.id || cleanName).trim();
+              map[did.toLowerCase()] = { ...d, id: did, name: cleanName };
+            }
+          });
+          window._registryDeptsMap = map;
+          window._mergeAndApplyCustomDepartments(!docSnap.metadata?.fromCache);
+        } else {
+          const snap = await getDocs(collection(db, "custom_departments"));
+          const map = {};
+          snap.forEach(ds => {
+            const d = ds.data() || {};
+            if ((d.name || "").trim()) map[ds.id.toLowerCase()] = { ...d, id: ds.id, name: d.name.trim() };
+          });
+          window._primaryDeptsMap = map;
+          window._mergeAndApplyCustomDepartments(!snap.metadata?.fromCache);
+        }
+      }).catch(err => console.warn("custom_departments_registry load notice:", err));
+
+      // 5. Özel Vardiyalar (tek registry belgesi okuma)
+      getDoc(doc(db, "app_version", "custom_shifts_registry")).then(async (docSnap) => {
+        if (docSnap && docSnap.exists()) {
+          const data = docSnap.data() || {};
+          if (data.seededDefaults === true) window._shiftsCloudSeeded = true;
+          const del = Array.isArray(data.deletedIds) ? data.deletedIds.map(x => String(x || "").trim().toLowerCase()).filter(Boolean) : [];
+          window._deletedShiftTargets = new Set(del);
+          const map = {};
+          (Array.isArray(data.items) ? data.items : []).forEach(s => {
+            const cleanName = (s && s.name ? String(s.name) : "").trim();
+            if (cleanName) {
+              const sid = String(s.id || cleanName).trim();
+              map[sid.toLowerCase()] = { ...s, id: sid, name: cleanName };
+            }
+          });
+          window._registryShiftsMap = map;
+          window._mergeAndApplyCustomShifts(!docSnap.metadata?.fromCache);
+        } else {
+          const snap = await getDocs(collection(db, "custom_shifts"));
+          const map = {};
+          snap.forEach(ds => {
+            const s = ds.data() || {};
+            if ((s.name || "").trim()) map[ds.id.toLowerCase()] = { ...s, id: ds.id, name: s.name.trim() };
+          });
+          window._primaryShiftsMap = map;
+          window._mergeAndApplyCustomShifts(!snap.metadata?.fromCache);
+        }
+      }).catch(err => console.warn("custom_shifts_registry load notice:", err));
+
+      // 6. Engellenen Hesaplar (girişte zaten yüklendiyse tekrar okuma; aksi halde tek seferlik oku)
+      const recentlyLoadedBlocked = window._blockedAccountsLoadedAt && (Date.now() - window._blockedAccountsLoadedAt) < 60_000;
+      if (!recentlyLoadedBlocked) {
+        window.refreshWebBlockedAccountsOnce();
+      }
+    }
+
+    window.refreshWebBlockedAccountsOnce = function(force = false) {
+      if (!force && window._webStartedGroups.has("blocked_once")) return;
+      window._webStartedGroups.add("blocked_once");
+      getDocs(collection(db, "blocked_accounts")).then((snapshot) => {
+        window.blockedAccounts = [];
+        snapshot.forEach(docSnap => {
+          window.blockedAccounts.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        window._blockedAccountsLoadedAt = Date.now();
+        checkCurrentSessionValidity();
+        renderTeam();
+        renderMembers();
+      }).catch(err => console.warn("blocked_accounts load notice:", err));
+    };
+
+    function checkWebAssignedIsgOnce() {
+      if (window._webAssignedIsgChecked || !window.currentUser) return;
+      const u = window.currentUser;
+      if (window.isMasterUser(u) || window.canUserViewTab("isg", u)) {
+        window._webAssignedIsgChecked = true;
+        return;
+      }
+      const myUid = String(u.userId || u.id || "").trim();
+      if (!myUid) return;
+      window._webAssignedIsgChecked = true;
+      getDocs(query(collection(db, "isg_forms"), where("assignedToUid", "==", myUid), limit(1))).then((snap) => {
+        if (!snap.empty) {
+          ensureWebIsgListeners();
+        }
+      }).catch(() => {});
+    }
+
+    function ensureWebElectricalListeners() {
+      if (window._webStartedGroups.has("electrical")) return;
+      window._webStartedGroups.add("electrical");
+
+      // Arızalar (son 150 kayıt)
+      registerWebUnsub(onSnapshot(query(collection(db, "fault_reports"), orderBy("createdAtMillis", "desc"), limit(150)), (snapshot) => {
         window.allFaults = [];
         snapshot.forEach(docSnap => {
           const d = docSnap.data();
@@ -6700,12 +7053,10 @@
         refreshDashboard();
         renderFaults();
         renderAnalytics();
-      }, (err) => {
-        console.warn("fault_reports listener error:", err);
-      });
+      }, (err) => console.warn("fault_reports listener error:", err)));
 
-      // 2. İş Emirleri (work_orders)
-      onSnapshot(collection(db, "work_orders"), (snapshot) => {
+      // İş Emirleri (son 150 kayıt)
+      registerWebUnsub(onSnapshot(query(collection(db, "work_orders"), orderBy("createdAtMillis", "desc"), limit(150)), (snapshot) => {
         window.allWorkOrders = [];
         snapshot.forEach(docSnap => {
           const d = docSnap.data();
@@ -6715,12 +7066,10 @@
         refreshDashboard();
         renderWorkOrders();
         renderAnalytics();
-      }, (err) => {
-        console.warn("work_orders listener error:", err);
-      });
+      }, (err) => console.warn("work_orders listener error:", err)));
 
-      // 3. Periyodik Bakım (maintenance_schedules)
-      onSnapshot(collection(db, "maintenance_schedules"), (snapshot) => {
+      // Periyodik Bakım (en fazla 150 plan)
+      registerWebUnsub(onSnapshot(query(collection(db, "maintenance_schedules"), limit(150)), (snapshot) => {
         window.allSchedules = [];
         snapshot.forEach(docSnap => {
           window.allSchedules.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id });
@@ -6728,13 +7077,16 @@
         window.allSchedules.sort((a,b) => (a.scheduledDateMillis || 0) - (b.scheduledDateMillis || 0));
         renderSchedules();
         refreshDashboard();
-      }, (err) => {
-        console.warn("maintenance_schedules listener error:", err);
-      });
+      }, (err) => console.warn("maintenance_schedules listener error:", err)));
+    }
 
-      // 3.5 Yardımcı Tesisler Kontrol Formları (utility_control_logs)
+    function ensureWebUtilityListeners() {
+      if (window._webStartedGroups.has("utility")) return;
+      window._webStartedGroups.add("utility");
+
+      // Yardımcı Tesisler Kontrol Formları (son 120 kayıt)
       try {
-        onSnapshot(collection(db, "utility_control_logs"), (snapshot) => {
+        registerWebUnsub(onSnapshot(query(collection(db, "utility_control_logs"), orderBy("updatedAtMillis", "desc"), limit(120)), (snapshot) => {
           window.allUtilityLogs = [];
           snapshot.forEach(docSnap => {
             window.allUtilityLogs.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id });
@@ -6745,38 +7097,30 @@
           if (pane && !pane.classList.contains("hidden") && typeof window.renderUtilityControls === "function") {
             window.renderUtilityControls();
           }
-        }, (err) => {
-          console.warn("utility_control_logs listener error:", err);
-        });
+        }, (err) => console.warn("utility_control_logs listener error:", err)));
       } catch (e) {
         console.warn("Failed to listen to utility_control_logs:", e);
       }
 
-      // 3.6 Yan Tesisler Referans Limitleri (utility_references)
-      try {
-        onSnapshot(collection(db, "utility_references"), (snapshot) => {
-          const nextMap = {};
-          snapshot.forEach(docSnap => {
-            const data = docSnap.data() || {};
-            const k = data.key || docSnap.id;
-            nextMap[k] = { ...data, key: k };
-          });
-          window.allUtilityReferences = nextMap;
-          refreshDashboard();
-          const pane = document.getElementById("pane-utilityControls");
-          if (pane && !pane.classList.contains("hidden") && typeof window.renderUtilityControls === "function") {
-            window.renderUtilityControls();
-          }
-        }, (err) => {
-          console.warn("utility_references listener error:", err);
+      // Yan Tesisler Referans Limitleri (kalıcı listener yerine tek seferlik okuma)
+      getDocs(collection(db, "utility_references")).then((snapshot) => {
+        const nextMap = {};
+        snapshot.forEach(docSnap => {
+          const data = docSnap.data() || {};
+          const k = data.key || docSnap.id;
+          nextMap[k] = { ...data, key: k };
         });
-      } catch (e) {
-        console.warn("Failed to listen to utility_references:", e);
-      }
+        window.allUtilityReferences = nextMap;
+        refreshDashboard();
+        const pane = document.getElementById("pane-utilityControls");
+        if (pane && !pane.classList.contains("hidden") && typeof window.renderUtilityControls === "function") {
+          window.renderUtilityControls();
+        }
+      }).catch(err => console.warn("utility_references load notice:", err));
 
-      // 3.7 Yan Tesisler Referans Dışı Dikkat Bildirimleri (utility_alerts)
+      // Yan Tesisler Referans Dışı Uyarılar (son 80 uyarı)
       try {
-        onSnapshot(collection(db, "utility_alerts"), (snapshot) => {
+        registerWebUnsub(onSnapshot(query(collection(db, "utility_alerts"), orderBy("createdAtMillis", "desc"), limit(80)), (snapshot) => {
           const list = [];
           const freshArrivals = [];
           snapshot.forEach(docSnap => {
@@ -6785,9 +7129,7 @@
             const sig = `${item.id}_${item.createdAtMillis || 0}_${item.enteredValue || ""}`;
             if (!seenUtilityAlertIds.has(sig)) {
               seenUtilityAlertIds.add(sig);
-              if (utilityAlertsInitialLoaded) {
-                freshArrivals.push(item);
-              }
+              if (utilityAlertsInitialLoaded) freshArrivals.push(item);
             }
           });
           utilityAlertsInitialLoaded = true;
@@ -6818,20 +7160,19 @@
               }
             }
           }
-        }, (err) => {
-          console.warn("utility_alerts listener error:", err);
-        });
+        }, (err) => console.warn("utility_alerts listener error:", err)));
       } catch (e) {
         console.warn("Failed to listen to utility_alerts:", e);
       }
+    }
 
-      // 3.8 Makarna Paketleme Birimi Kayıtları (packaging_logs)
+    function ensureWebPackagingLogsListener() {
+      if (window._webStartedGroups.has("packaging_logs")) return;
+      window._webStartedGroups.add("packaging_logs");
       try {
-        onSnapshot(collection(db, "packaging_logs"), (snapshot) => {
+        registerWebUnsub(onSnapshot(query(collection(db, "packaging_logs"), orderBy("updatedAtMillis", "desc"), limit(120)), (snapshot) => {
           const list = [];
-          snapshot.forEach(docSnap => {
-            list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id });
-          });
+          snapshot.forEach(docSnap => list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id }));
           list.sort((a, b) => {
             const dCmp = (b.dateIso || "").localeCompare(a.dateIso || "");
             if (dCmp !== 0) return dCmp;
@@ -6839,23 +7180,20 @@
           });
           window.allPackagingLogs = list;
           refreshDashboard();
-          if (typeof window.renderPackagingUnit === "function") {
-            window.renderPackagingUnit();
-          }
-        }, (err) => {
-          console.warn("packaging_logs listener error:", err);
-        });
+          if (typeof window.renderPackagingUnit === "function") window.renderPackagingUnit();
+        }, (err) => console.warn("packaging_logs listener error:", err)));
       } catch (e) {
         console.warn("Failed to listen to packaging_logs:", e);
       }
+    }
 
-      // 3.8b Paketleme Arıza ve Bakım Takip Formu (FR-59 - packaging_fault_forms)
+    function ensureWebPackagingFaultsListener() {
+      if (window._webStartedGroups.has("packaging_faults")) return;
+      window._webStartedGroups.add("packaging_faults");
       try {
-        onSnapshot(collection(db, "packaging_fault_forms"), (snapshot) => {
+        registerWebUnsub(onSnapshot(query(collection(db, "packaging_fault_forms"), orderBy("updatedAtMillis", "desc"), limit(120)), (snapshot) => {
           const list = [];
-          snapshot.forEach(docSnap => {
-            list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id });
-          });
+          snapshot.forEach(docSnap => list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id }));
           list.sort((a, b) => {
             const dCmp = (b.dateIso || "").localeCompare(a.dateIso || "");
             if (dCmp !== 0) return dCmp;
@@ -6865,42 +7203,23 @@
             return (b.updatedAtMillis || 0) - (a.updatedAtMillis || 0);
           });
           window.allPackagingFaultForms = list;
-          if (typeof window.renderPackagingFaultForms === "function") {
-            window.renderPackagingFaultForms();
-          }
-        }, (err) => {
-          console.warn("packaging_fault_forms listener error:", err);
-        });
+          if (typeof window.renderPackagingFaultForms === "function") window.renderPackagingFaultForms();
+        }, (err) => console.warn("packaging_fault_forms listener error:", err)));
       } catch (e) {
         console.warn("Failed to listen to packaging_fault_forms:", e);
       }
+    }
 
-      // 3.8c Global Yönetici Sekme Sıralaması (app_config/tab_order — herkeste anlık güncellenir)
-      try {
-        onSnapshot(doc(db, "app_config", "tab_order"), (docSnap) => {
-          const rawOrder = docSnap.exists() && Array.isArray(docSnap.data()?.order) ? docSnap.data().order : [];
-          const cleaned = rawOrder.filter(id => window.MASTER_ALL_TABS.includes(id));
-          window.MASTER_ALL_TABS.forEach(id => { if (!cleaned.includes(id)) cleaned.push(id); });
-          window.globalTabOrder = cleaned;
-          if (typeof window.applyGlobalTabOrder === "function") {
-            window.applyGlobalTabOrder();
-          }
-        }, (err) => {
-          console.warn("tab_order listener error:", err);
-        });
-      } catch (e) {
-        console.warn("Failed to listen to tab_order:", e);
-      }
+    function ensureWebIsgListeners() {
+      if (window._webStartedGroups.has("isg")) return;
+      window._webStartedGroups.add("isg");
 
-      // 3.8d İş Sağlığı ve Güvenliği (İSG) Formları (isg_forms) + Canlı Yönlendirme & Tamamlanma Bildirimleri
       let isFirstIsgLoad = true;
       const notifiedIsgKeys = new Set();
       try {
-        onSnapshot(collection(db, "isg_forms"), (snapshot) => {
+        registerWebUnsub(onSnapshot(query(collection(db, "isg_forms"), orderBy("updatedAtMillis", "desc"), limit(120)), (snapshot) => {
           const list = [];
-          snapshot.forEach(docSnap => {
-            list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id });
-          });
+          snapshot.forEach(docSnap => list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id }));
           list.sort((a, b) => {
             const rankA = (a.status === "COMPLETED" && a.managerNotified) ? 0 : (a.status !== "COMPLETED" ? 1 : 2);
             const rankB = (b.status === "COMPLETED" && b.managerNotified) ? 0 : (b.status !== "COMPLETED" ? 1 : 2);
@@ -6915,7 +7234,6 @@
             snapshot.docChanges().forEach(change => {
               if (change.type !== "added" && change.type !== "modified") return;
               const f = { ...change.doc.data(), id: change.doc.id };
-              // 1) Yeni yönlendirme bildirimi (yönlendirilen kişiye)
               if (f.status !== "COMPLETED" && window.isIsgFormAssignedToUser(f, cur) && !myIds.has(String(f.assignedByUid || "").trim().toLowerCase())) {
                 const k = `assign_${f.id}_${f.assignedAtMillis || 0}`;
                 if (!notifiedIsgKeys.has(k)) {
@@ -6925,7 +7243,6 @@
                   }
                 }
               }
-              // 2) Tamamlandı bildirimi (İSG yöneticisine / yönlendirene)
               if (f.status === "COMPLETED" && f.managerNotified === true) {
                 const isMgrOrAssigner = window.isIsgManager(cur) || myIds.has(String(f.assignedByUid || "").trim().toLowerCase());
                 const doneByMe = myIds.has(String(f.completedByUid || "").trim().toLowerCase());
@@ -6943,28 +7260,21 @@
           }
           isFirstIsgLoad = false;
 
-          if (window.currentUser) {
-            window.updateTopBarUser(window.currentUser);
-          }
+          if (window.currentUser) window.updateTopBarUser(window.currentUser);
           if (typeof window.updateIsgTabBadge === "function") window.updateIsgTabBadge();
           if (typeof window.renderIsgTab === "function") window.renderIsgTab();
-        }, (err) => {
-          console.warn("isg_forms listener error:", err);
-        });
+        }, (err) => console.warn("isg_forms listener error:", err)));
       } catch (e) {
         console.warn("Failed to listen to isg_forms:", e);
       }
 
-      // 3.8e İSG Uygunsuzluk Bildirimi Evrakları (isg_nonconformities) + Canlı Bildirimler
       let isFirstIsgUygLoad = true;
       const notifiedIsgUygKeys = new Set();
       window.allIsgNonconformities = window.allIsgNonconformities || [];
       try {
-        onSnapshot(collection(db, "isg_nonconformities"), (snapshot) => {
+        registerWebUnsub(onSnapshot(query(collection(db, "isg_nonconformities"), orderBy("createdAtMillis", "desc"), limit(120)), (snapshot) => {
           const list = [];
-          snapshot.forEach(docSnap => {
-            list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id });
-          });
+          snapshot.forEach(docSnap => list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id }));
           const statusRank = { OPEN: 0, IN_REVIEW: 1, ACTION_PLANNED: 2, CLOSED: 3 };
           list.sort((a, b) => {
             const ra = statusRank[String(a.status || "OPEN").toUpperCase()] ?? 0;
@@ -7002,127 +7312,158 @@
 
           if (typeof window.updateIsgTabBadge === "function") window.updateIsgTabBadge();
           if (typeof window.renderIsgTab === "function") window.renderIsgTab();
-        }, (err) => {
-          console.warn("isg_nonconformities listener error:", err);
-        });
+        }, (err) => console.warn("isg_nonconformities listener error:", err)));
       } catch (e) {
         console.warn("Failed to listen to isg_nonconformities:", e);
       }
+    }
 
-      // 3.9 Yedek Parça Envanteri (spare_parts)
-      let seededSparePartsOnce = false;
-      try {
-        onSnapshot(collection(db, "spare_parts"), async (snapshot) => {
-          const list = [];
-          snapshot.forEach(docSnap => {
-            list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id });
-          });
-          if (list.length === 0 && !seededSparePartsOnce) {
-            seededSparePartsOnce = true;
-            try {
-              await Promise.all(DEFAULT_SPARE_PARTS.map(p => setDoc(doc(db, "spare_parts", p.id), {
-                ...p,
-                updatedAtMillis: Date.now(),
-                updatedAt: serverTimestamp()
-              }, { merge: true })));
-            } catch (_) {}
-            window.allSpareParts = [...DEFAULT_SPARE_PARTS];
-          } else {
-            list.sort((a, b) => (a.name || "").localeCompare((b.name || ""), "tr"));
-            window.allSpareParts = list;
-          }
-        }, (err) => {
-          console.warn("spare_parts listener error:", err);
-          if (!window.allSpareParts.length) window.allSpareParts = [...DEFAULT_SPARE_PARTS];
-        });
-      } catch (e) {
+    function ensureWebSparePartsOnce() {
+      if (window._webStartedGroups.has("spare_parts")) return;
+      window._webStartedGroups.add("spare_parts");
+      getDocs(collection(db, "spare_parts")).then(async (snapshot) => {
+        const list = [];
+        snapshot.forEach(docSnap => list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id }));
+        if (list.length === 0 && !snapshot.metadata?.fromCache) {
+          try {
+            await Promise.all(DEFAULT_SPARE_PARTS.map(p => setDoc(doc(db, "spare_parts", p.id), {
+              ...p,
+              updatedAtMillis: Date.now(),
+              updatedAt: serverTimestamp()
+            }, { merge: true })));
+          } catch (_) {}
+          window.allSpareParts = [...DEFAULT_SPARE_PARTS];
+        } else if (list.length > 0) {
+          list.sort((a, b) => (a.name || "").localeCompare((b.name || ""), "tr"));
+          window.allSpareParts = list;
+        }
+      }).catch(err => {
+        console.warn("spare_parts load notice:", err);
         if (!window.allSpareParts.length) window.allSpareParts = [...DEFAULT_SPARE_PARTS];
-      }
+      });
+    }
 
-      // 3.10 Bağımsız Üretim Arızaları (production_faults)
+    function ensureWebProductionListeners() {
+      if (window._webStartedGroups.has("production")) return;
+      window._webStartedGroups.add("production");
       try {
-        onSnapshot(collection(db, "production_faults"), (snapshot) => {
+        registerWebUnsub(onSnapshot(query(collection(db, "production_faults"), orderBy("updatedAtMillis", "desc"), limit(150)), (snapshot) => {
           const list = [];
-          snapshot.forEach(docSnap => {
-            list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id });
-          });
+          snapshot.forEach(docSnap => list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id }));
           list.sort((a, b) => (b.faultOccurredAtMillis || b.createdAtMillis || 0) - (a.faultOccurredAtMillis || a.createdAtMillis || 0));
           window.allProductionFaults = list;
-          if (typeof window.updateProductionBadges === "function") {
-            window.updateProductionBadges();
-          }
+          if (typeof window.updateProductionBadges === "function") window.updateProductionBadges();
           const pane = document.getElementById("pane-production");
           if (pane && !pane.classList.contains("hidden") && typeof window.renderProductionTab === "function") {
             window.renderProductionTab();
           }
-        }, (err) => {
-          console.warn("production_faults listener error:", err);
-        });
+        }, (err) => console.warn("production_faults listener error:", err)));
       } catch (e) {
         console.warn("Failed to listen to production_faults:", e);
       }
+    }
 
-      // 3.11 ISO 50001 Enerji Yönetimi Listeners (Yalnızca Enerji Yönetimi erişimine sahip Master Yönetici için bağla - gereksiz 7 koleksiyon okumasını önler)
-      if (window.currentUser && typeof window.isMasterUser === "function" && window.isMasterUser(window.currentUser)) {
-        const attachEnergyCol = (colName, targetKey, sortFn) => {
-          try {
-            onSnapshot(collection(db, colName), (snapshot) => {
-              const list = [];
-              snapshot.forEach(docSnap => list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id }));
-              if (sortFn) list.sort(sortFn);
-              window[targetKey] = list;
-              if (typeof window.updateEnergyNavBadge === "function") window.updateEnergyNavBadge();
-              const pane = document.getElementById("pane-energyManagement");
-              if (pane && !pane.classList.contains("hidden") && typeof window.renderEnergyManagementTab === "function") {
-                window.renderEnergyManagementTab();
-              }
-            }, (err) => console.warn(colName + " listener error:", err));
-          } catch (e) {
-            console.warn("Failed to listen to " + colName, e);
-          }
-        };
-        const cmpDateDesc = (a, b) => ((b.dateIso || "").localeCompare(a.dateIso || "")) || ((b.updatedAtMillis || 0) - (a.updatedAtMillis || 0));
-        attachEnergyCol("energy_meters", "allEnergyMeters", cmpDateDesc);
-        attachEnergyCol("energy_sec_logs", "allEnergySecLogs", cmpDateDesc);
-        attachEnergyCol("energy_seu_logs", "allEnergySeuLogs", cmpDateDesc);
-        attachEnergyCol("energy_transformer_checks", "allTransformerChecks", cmpDateDesc);
-        attachEnergyCol("energy_thermal_logs", "allThermalRecords", cmpDateDesc);
-        attachEnergyCol("energy_efficiency_projects", "allEnergyProjects", (a, b) => (b.updatedAtMillis || 0) - (a.updatedAtMillis || 0));
-        attachEnergyCol("energy_smartpower_snapshots", "allSmartPowerSnapshots", (a, b) => (b.syncedAtMillis || 0) - (a.syncedAtMillis || 0));
-      }
+    function ensureWebEnergyListeners() {
+      if (!(window.currentUser && typeof window.isMasterUser === "function" && window.isMasterUser(window.currentUser))) return;
+      if (window._webStartedGroups.has("energy")) return;
+      window._webStartedGroups.add("energy");
 
-      // 4. Saha Chat Mesajları (chat_messages)
-      onSnapshot(collection(db, "chat_messages"), (snapshot) => {
-        window.allChatMessages = [];
-        snapshot.forEach(docSnap => {
-          window.allChatMessages.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id });
-        });
-        window.allChatMessages.sort((a,b) => (a.timestampMillis || 0) - (b.timestampMillis || 0));
-        if (typeof window.updateChatUnreadBadge === "function") window.updateChatUnreadBadge();
-        renderChat();
-      }, (err) => {
-        console.warn("chat_messages listener error:", err);
-      });
+      const attachEnergyCol = (colName, targetKey, sortFn, orderField = "updatedAtMillis") => {
+        try {
+          const qRef = orderField
+            ? query(collection(db, colName), orderBy(orderField, "desc"), limit(120))
+            : query(collection(db, colName), limit(120));
+          registerWebUnsub(onSnapshot(qRef, (snapshot) => {
+            const list = [];
+            snapshot.forEach(docSnap => list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id }));
+            if (sortFn) list.sort(sortFn);
+            window[targetKey] = list;
+            if (typeof window.updateEnergyNavBadge === "function") window.updateEnergyNavBadge();
+            const pane = document.getElementById("pane-energyManagement");
+            if (pane && !pane.classList.contains("hidden") && typeof window.renderEnergyManagementTab === "function") {
+              window.renderEnergyManagementTab();
+            }
+          }, (err) => console.warn(colName + " listener error:", err)));
+        } catch (e) {
+          console.warn("Failed to listen to " + colName, e);
+        }
+      };
+      const cmpDateDesc = (a, b) => ((b.dateIso || "").localeCompare(a.dateIso || "")) || ((b.updatedAtMillis || 0) - (a.updatedAtMillis || 0));
+      attachEnergyCol("energy_meters", "allEnergyMeters", cmpDateDesc, "updatedAtMillis");
+      attachEnergyCol("energy_sec_logs", "allEnergySecLogs", cmpDateDesc, "updatedAtMillis");
+      attachEnergyCol("energy_seu_logs", "allEnergySeuLogs", cmpDateDesc, "updatedAtMillis");
+      attachEnergyCol("energy_transformer_checks", "allTransformerChecks", cmpDateDesc, "updatedAtMillis");
+      attachEnergyCol("energy_thermal_logs", "allThermalRecords", cmpDateDesc, "updatedAtMillis");
+      attachEnergyCol("energy_efficiency_projects", "allEnergyProjects", (a, b) => (b.updatedAtMillis || 0) - (a.updatedAtMillis || 0), "updatedAtMillis");
+      attachEnergyCol("energy_smartpower_snapshots", "allSmartPowerSnapshots", (a, b) => (b.syncedAtMillis || 0) - (a.syncedAtMillis || 0), null);
+    }
 
-      // 5. Engellenen ve Silinen Hesaplar (blocked_accounts - Anlık Oturum Sonlandırma)
+    window.ensureWebChatListener = function() {
+      if (window._webStartedGroups.has("chat")) return;
+      window._webStartedGroups.add("chat");
       try {
-        onSnapshot(collection(db, "blocked_accounts"), (snapshot) => {
-          window.blockedAccounts = [];
+        registerWebUnsub(onSnapshot(query(collection(db, "chat_messages"), orderBy("timestampMillis", "desc"), limit(80)), (snapshot) => {
+          window.allChatMessages = [];
           snapshot.forEach(docSnap => {
-            window.blockedAccounts.push({ id: docSnap.id, ...docSnap.data() });
+            window.allChatMessages.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id });
           });
-          checkCurrentSessionValidity();
-          renderTeam();
-          renderMembers();
-        }, (err) => {
-          console.warn("blocked_accounts listener error:", err);
-        });
+          window.allChatMessages.sort((a,b) => (a.timestampMillis || 0) - (b.timestampMillis || 0));
+          if (typeof window.updateChatUnreadBadge === "function") window.updateChatUnreadBadge();
+          renderChat();
+        }, (err) => console.warn("chat_messages listener error:", err)));
       } catch (e) {
-        console.warn("Failed to listen to blocked_accounts:", e);
+        console.warn("Failed to listen to chat_messages:", e);
       }
+    };
 
-      // 6. Fabrika Personelleri (users)
-      onSnapshot(collection(db, "users"), (snapshot) => {
+    window.ensureWebTabListeners = function(tabId) {
+      if (!isRealtimeSyncStarted) startRealtimeSync();
+      const u = window.currentUser;
+      if (tabId === "dashboard") {
+        ensureWebElectricalListeners();
+        if (!u || window.isMasterUser(u) || window.canUserViewTab("packagingUnit", u)) {
+          ensureWebPackagingLogsListener();
+        }
+        if (!u || window.isMasterUser(u) || window.canUserViewTab("utilityControls", u)) {
+          ensureWebUtilityListeners();
+        }
+      } else if (tabId === "electricalMaintenance") {
+        ensureWebElectricalListeners();
+        ensureWebSparePartsOnce();
+      } else if (tabId === "packagingUnit") {
+        ensureWebPackagingLogsListener();
+        ensureWebPackagingFaultsListener();
+      } else if (tabId === "utilityControls") {
+        ensureWebUtilityListeners();
+      } else if (tabId === "production") {
+        ensureWebProductionListeners();
+        ensureWebSparePartsOnce();
+      } else if (tabId === "isg") {
+        ensureWebIsgListeners();
+      } else if (tabId === "energyManagement") {
+        ensureWebEnergyListeners();
+        ensureWebPackagingLogsListener();
+        ensureWebUtilityListeners();
+      } else if (tabId === "team") {
+        window.refreshWebBlockedAccountsOnce(false);
+      } else if (tabId === "excel_export") {
+        ensureWebElectricalListeners();
+        if (!u || window.isMasterUser(u) || window.canUserViewTab("packagingUnit", u)) {
+          ensureWebPackagingLogsListener();
+          ensureWebPackagingFaultsListener();
+        }
+        if (!u || window.isMasterUser(u) || window.canUserViewTab("utilityControls", u)) {
+          ensureWebUtilityListeners();
+        }
+      }
+    };
+
+    function startRealtimeSync() {
+      if (isRealtimeSyncStarted) return;
+      isRealtimeSyncStarted = true;
+
+      // 1. Çekirdek Fabrika Personelleri (users) - canlı yetki ve oturum güvenliği için
+      registerWebUnsub(onSnapshot(collection(db, "users"), (snapshot) => {
         const rawList = [];
         snapshot.forEach(docSnap => {
           rawList.push({ id: docSnap.id, ...docSnap.data() });
@@ -7131,7 +7472,6 @@
         window.hasUsersLoadedOnce = true;
         window.hasUsersLoadedFromServer = !snapshot.metadata?.fromCache;
 
-        // Aktif oturum sahibinin yetkileri web veya mobilden güncellendiyse anında yansıt
         if (window.currentUser) {
           const myEmail = (window.currentUser.email || "").toLowerCase();
           const myUname = (window.currentUser.username || "").toLowerCase();
@@ -7186,16 +7526,13 @@
             updateTopBarUser(window.currentUser);
             if (typeof window.updateChatUnreadBadge === "function") window.updateChatUnreadBadge();
             if (typeof window.renderChat === "function") window.renderChat();
-            
-            // Kullanıcının aktif sekmesi artık görüntülenemiyorsa ilk izinli sekmeye (veya boş duruma) yönlendir
+
             const currentActiveNav = document.querySelector(".nav-btn.border-amber-400");
             const currentTabId = currentActiveNav ? currentActiveNav.id.replace("nav-", "") : null;
             if (!currentTabId || !window.canUserViewTab(currentTabId, window.currentUser)) {
               window.switchToFirstAllowedTab();
             } else {
-              if (currentTabId === "electricalMaintenance") {
-                window.selectElectricalSubTab(window.selectedElectricalSubTab || "faults");
-              }
+              if (currentTabId === "electricalMaintenance") window.selectElectricalSubTab(window.selectedElectricalSubTab || "faults");
               if (currentTabId === "packagingUnit" && typeof window.renderPackagingUnit === "function") window.renderPackagingUnit();
               if (currentTabId === "utilityControls" && typeof window.renderUtilityControls === "function") window.renderUtilityControls();
               if (currentTabId === "production" && typeof window.renderProductionTab === "function") window.renderProductionTab();
@@ -7206,6 +7543,7 @@
         }
 
         checkCurrentSessionValidity();
+        checkWebAssignedIsgOnce();
         refreshDashboard();
         renderFaults();
         renderWorkOrders();
@@ -7215,340 +7553,11 @@
         if (typeof window.refreshUtilityOperatorDropdowns === "function") {
           window.refreshUtilityOperatorDropdowns();
         }
-      }, (err) => {
-        console.warn("users listener error:", err);
-      });
+      }, (err) => console.warn("users listener error:", err)));
 
-      // 6. Mobil Uygulama Sürüm Takibi ve Firebase Yönetimi (app_version/current)
-      let hasAutoSyncedV39 = false;
-      try {
-        onSnapshot(doc(db, "app_version", "current"), async (docSnap) => {
-          const isMasterNow = window.currentUser && typeof window.isMasterUser === "function" && window.isMasterUser(window.currentUser);
-          if (docSnap && docSnap.exists()) {
-            const data = docSnap.data();
-            window.currentAppVersion = data;
-            renderAppVersionBadge();
-
-            // Sürüm kodu 43'ten küçükse yalnızca Master oturumda otomatik olarak v1.7.4 (Kod: 43)'e yükselt
-            const verCodeNum = Number(data.versionCode || 0);
-            if (isMasterNow && verCodeNum < 43 && !hasAutoSyncedV39) {
-              hasAutoSyncedV39 = true;
-              console.log("Firestore app_version sürüm kodu 43 (v1.7.4) olarak otomatik eşitleniyor...");
-              seedInitialAppVersionInFirebase();
-            }
-          } else if (isMasterNow && !hasAutoSyncedV39) {
-            hasAutoSyncedV39 = true;
-            seedInitialAppVersionInFirebase();
-          }
-        }, (err) => {
-          console.warn("app_version snapshot listener notice:", err);
-        });
-      } catch (e) {
-        console.warn("Failed to listen to app_version:", e);
-      }
-
-      // 7. Bulut Senkronlu Roller (custom_roles + app_version/custom_roles_registry çift kanal; sabit rol kilidi yok)
-      window._primaryRolesMap = {};
-      window._registryRolesMap = {};
-      window._deletedRoleTargets = new Set();
-      window._hasSeededRoles = false;
-      window._rolesCloudSeeded = false;
-      window._mergeAndApplyCustomRoles = function(fromCloud) {
-        const deleted = window._deletedRoleTargets || new Set();
-        const combined = new Map();
-        const ingest = (src) => {
-          Object.values(src || {}).forEach(r => {
-            if (!r || !r.name) return;
-            const idKey = String(r.id || r.name).trim().toLowerCase();
-            const nameKey = String(r.name || "").trim().toLowerCase();
-            if (deleted.has(idKey) || deleted.has(nameKey)) return;
-            const prev = combined.get(idKey);
-            if (!prev || (Number(r.updatedAtMillis || 0) >= Number(prev.updatedAtMillis || 0))) {
-              combined.set(idKey, { ...r, isBuiltIn: false });
-            }
-          });
-        };
-        ingest(window._primaryRolesMap);
-        ingest(window._registryRolesMap);
-        const list = Array.from(combined.values());
-        if (list.length === 0 && fromCloud && !window._hasSeededRoles && !window._rolesCloudSeeded && deleted.size === 0) {
-          window._hasSeededRoles = true;
-          window._rolesCloudSeeded = true;
-          const nowSeed = Date.now();
-          const seeded = window.BUILT_IN_ROLES_SEED.map(seed => ({
-            ...seed,
-            isBuiltIn: false,
-            createdAtMillis: nowSeed,
-            updatedAtMillis: nowSeed
-          }));
-          window.allCustomRoles = seeded;
-          window.persistCustomRolesToCloud(seeded, Array.from(deleted)).catch(() => {});
-        } else if (list.length > 0 || window._rolesCloudSeeded || deleted.size > 0) {
-          list.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "tr"));
-          window.allCustomRoles = list;
-        }
-        window.refreshDepartmentAndRoleDropdowns();
-        if (window.currentUser) updateTopBarUser(window.currentUser);
-        renderTeam();
-        renderMembers();
-        const rolesModal = document.getElementById("modalManageRoles");
-        if (rolesModal && !rolesModal.classList.contains("hidden") && typeof window.renderManageRolesModal === "function") {
-          window.renderManageRolesModal();
-        }
-      };
-
-      try {
-        window.refreshDepartmentAndRoleDropdowns();
-        onSnapshot(collection(db, "custom_roles"), (snapshot) => {
-          const map = {};
-          snapshot.forEach(docSnap => {
-            const d = docSnap.data() || {};
-            if ((d.name || "").trim()) {
-              map[docSnap.id.toLowerCase()] = { ...d, id: docSnap.id, isBuiltIn: false };
-            }
-          });
-          window._primaryRolesMap = map;
-          window._mergeAndApplyCustomRoles(!snapshot.metadata?.fromCache);
-        }, (err) => {
-          if (err && err.code === "permission-denied") {
-            console.info("custom_roles primary fallback aktif (app_version/custom_roles_registry kullanılıyor).");
-          } else {
-            console.warn("custom_roles listener notice:", err);
-          }
-        });
-      } catch (e) {
-        console.warn("Failed to listen to custom_roles:", e);
-      }
-
-      try {
-        onSnapshot(doc(db, "app_version", "custom_roles_registry"), (docSnap) => {
-          if (docSnap && docSnap.exists()) {
-            const data = docSnap.data() || {};
-            if (data.seededDefaults === true) window._rolesCloudSeeded = true;
-            const del = Array.isArray(data.deletedIds) ? data.deletedIds.map(x => String(x || "").trim().toLowerCase()).filter(Boolean) : [];
-            window._deletedRoleTargets = new Set(del);
-            const map = {};
-            const items = Array.isArray(data.items) ? data.items : [];
-            items.forEach(r => {
-              if (r && (r.name || "").trim()) {
-                const rid = String(r.id || r.name).trim();
-                map[rid.toLowerCase()] = { ...r, id: rid, isBuiltIn: false };
-              }
-            });
-            window._registryRolesMap = map;
-            window._mergeAndApplyCustomRoles(!docSnap.metadata?.fromCache);
-          } else if (docSnap && !docSnap.metadata?.fromCache) {
-            window._mergeAndApplyCustomRoles(true);
-          }
-        }, (err) => {
-          console.warn("custom_roles_registry listener notice:", err);
-        });
-      } catch (e) {
-        console.warn("Failed to listen to custom_roles_registry:", e);
-      }
-
-      // 8. Bulut Senkronlu Departmanlar (custom_departments + app_version/custom_departments_registry çift kanal; sabit kilit yok)
-      window._primaryDeptsMap = {};
-      window._registryDeptsMap = {};
-      window._deletedDeptTargets = new Set();
-      window._mergeAndApplyCustomDepartments = function(fromCloud) {
-        const deleted = window._deletedDeptTargets || new Set();
-        const byName = new Map();
-        const ingest = (src) => {
-          Object.values(src || {}).forEach(d => {
-            const cleanName = (d && d.name ? String(d.name) : "").trim();
-            if (!cleanName) return;
-            const idKey = String(d.id || cleanName).trim().toLowerCase();
-            const nameKey = cleanName.toLowerCase();
-            if (deleted.has(idKey) || deleted.has(nameKey)) return;
-            const prev = byName.get(nameKey);
-            if (!prev || (Number(d.updatedAtMillis || d.createdAtMillis || 0) >= Number(prev.updatedAtMillis || prev.createdAtMillis || 0))) {
-              byName.set(nameKey, { ...d, id: d.id || idKey, name: cleanName });
-            }
-          });
-        };
-        ingest(window._primaryDeptsMap);
-        ingest(window._registryDeptsMap);
-        let depts = Array.from(byName.values());
-        if (depts.length === 0 && fromCloud && !window._deptsSeedAttempted && !window._deptsCloudSeeded && deleted.size === 0) {
-          window._deptsSeedAttempted = true;
-          window._deptsCloudSeeded = true;
-          const nowSeed = Date.now();
-          depts = window.BUILT_IN_DEPARTMENTS_SEED
-            .filter(s => !deleted.has(s.id.toLowerCase()) && !deleted.has(s.name.toLowerCase()))
-            .map(s => ({
-              ...s,
-              createdBy: "Sistem",
-              createdAtMillis: nowSeed,
-              updatedAtMillis: nowSeed
-            }));
-          window._deptsInitialized = true;
-          window.allCustomDepartments = depts;
-          window.persistCustomDepartmentsToCloud(depts, Array.from(deleted)).catch(() => {});
-        } else if (depts.length > 0 || window._deptsCloudSeeded || deleted.size > 0) {
-          depts.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "tr"));
-          window._deptsInitialized = true;
-          window.allCustomDepartments = depts;
-        }
-        window.refreshDepartmentAndRoleDropdowns();
-        refreshDashboard();
-        renderMembers();
-        renderTeam();
-        const deptModal = document.getElementById("modalManageDepartments");
-        if (deptModal && !deptModal.classList.contains("hidden") && typeof window.renderManageDepartmentsModal === "function") {
-          window.renderManageDepartmentsModal();
-        }
-      };
-
-      try {
-        onSnapshot(collection(db, "custom_departments"), (snapshot) => {
-          const map = {};
-          snapshot.forEach(docSnap => {
-            const d = docSnap.data() || {};
-            if ((d.name || "").trim()) {
-              map[docSnap.id.toLowerCase()] = { ...d, id: docSnap.id, name: d.name.trim() };
-            }
-          });
-          window._primaryDeptsMap = map;
-          window._mergeAndApplyCustomDepartments(!snapshot.metadata?.fromCache);
-        }, (err) => {
-          if (err && err.code === "permission-denied") {
-            console.info("custom_departments primary fallback aktif (app_version/custom_departments_registry kullanılıyor).");
-          } else {
-            console.warn("custom_departments listener notice:", err);
-          }
-        });
-      } catch (e) {
-        console.warn("Failed to listen to custom_departments:", e);
-      }
-
-      try {
-        onSnapshot(doc(db, "app_version", "custom_departments_registry"), (docSnap) => {
-          if (docSnap && docSnap.exists()) {
-            const data = docSnap.data() || {};
-            if (data.seededDefaults === true) window._deptsCloudSeeded = true;
-            const del = Array.isArray(data.deletedIds) ? data.deletedIds.map(x => String(x || "").trim().toLowerCase()).filter(Boolean) : [];
-            window._deletedDeptTargets = new Set(del);
-            const map = {};
-            const items = Array.isArray(data.items) ? data.items : [];
-            items.forEach(d => {
-              const cleanName = (d && d.name ? String(d.name) : "").trim();
-              if (cleanName) {
-                const did = String(d.id || cleanName).trim();
-                map[did.toLowerCase()] = { ...d, id: did, name: cleanName };
-              }
-            });
-            window._registryDeptsMap = map;
-            window._mergeAndApplyCustomDepartments(!docSnap.metadata?.fromCache);
-          } else if (docSnap && !docSnap.metadata?.fromCache) {
-            window._mergeAndApplyCustomDepartments(true);
-          }
-        }, (err) => {
-          console.warn("custom_departments_registry listener notice:", err);
-        });
-      } catch (e) {
-        console.warn("Failed to listen to custom_departments_registry:", e);
-      }
-
-      // 9. Bulut Senkronlu Vardiyalar (custom_shifts + app_version/custom_shifts_registry çift kanal; sabit kilit yok)
-      window._primaryShiftsMap = {};
-      window._registryShiftsMap = {};
-      window._deletedShiftTargets = new Set();
-      window._mergeAndApplyCustomShifts = function(fromCloud) {
-        const deleted = window._deletedShiftTargets || new Set();
-        const byName = new Map();
-        const ingest = (src) => {
-          Object.values(src || {}).forEach(s => {
-            const cleanName = (s && s.name ? String(s.name) : "").trim();
-            if (!cleanName) return;
-            const idKey = String(s.id || cleanName).trim().toLowerCase();
-            const nameKey = cleanName.toLowerCase();
-            if (deleted.has(idKey) || deleted.has(nameKey)) return;
-            const prev = byName.get(nameKey);
-            if (!prev || (Number(s.updatedAtMillis || s.createdAtMillis || 0) >= Number(prev.updatedAtMillis || prev.createdAtMillis || 0))) {
-              byName.set(nameKey, { ...s, id: s.id || idKey, name: cleanName });
-            }
-          });
-        };
-        ingest(window._primaryShiftsMap);
-        ingest(window._registryShiftsMap);
-        let shifts = Array.from(byName.values());
-        if (shifts.length === 0 && fromCloud && !window._shiftsSeedAttempted && !window._shiftsCloudSeeded && deleted.size === 0) {
-          window._shiftsSeedAttempted = true;
-          window._shiftsCloudSeeded = true;
-          const nowSeed = Date.now();
-          shifts = window.BUILT_IN_SHIFTS_SEED
-            .filter(s => !deleted.has(s.id.toLowerCase()) && !deleted.has(s.name.toLowerCase()))
-            .map(s => ({
-              ...s,
-              createdBy: "Sistem",
-              createdAtMillis: nowSeed,
-              updatedAtMillis: nowSeed
-            }));
-          window._shiftsInitialized = true;
-          window.allCustomShifts = shifts;
-          window.persistCustomShiftsToCloud(shifts, Array.from(deleted)).catch(() => {});
-        } else if (shifts.length > 0 || window._shiftsCloudSeeded || deleted.size > 0) {
-          shifts.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "tr"));
-          window._shiftsInitialized = true;
-          window.allCustomShifts = shifts;
-        }
-        if (typeof populatePackagingFilterSelects === "function") populatePackagingFilterSelects();
-        const shiftsModal = document.getElementById("modalManageShifts");
-        if (shiftsModal && !shiftsModal.classList.contains("hidden") && typeof window.renderManageShiftsModal === "function") {
-          window.renderManageShiftsModal();
-        }
-      };
-
-      try {
-        onSnapshot(collection(db, "custom_shifts"), (snapshot) => {
-          const map = {};
-          snapshot.forEach(docSnap => {
-            const s = docSnap.data() || {};
-            if ((s.name || "").trim()) {
-              map[docSnap.id.toLowerCase()] = { ...s, id: docSnap.id, name: s.name.trim() };
-            }
-          });
-          window._primaryShiftsMap = map;
-          window._mergeAndApplyCustomShifts(!snapshot.metadata?.fromCache);
-        }, (err) => {
-          if (err && err.code === "permission-denied") {
-            console.info("custom_shifts primary fallback aktif (app_version/custom_shifts_registry kullanılıyor).");
-          } else {
-            console.warn("custom_shifts listener notice:", err);
-          }
-        });
-      } catch (e) {
-        console.warn("Failed to listen to custom_shifts:", e);
-      }
-
-      try {
-        onSnapshot(doc(db, "app_version", "custom_shifts_registry"), (docSnap) => {
-          if (docSnap && docSnap.exists()) {
-            const data = docSnap.data() || {};
-            if (data.seededDefaults === true) window._shiftsCloudSeeded = true;
-            const del = Array.isArray(data.deletedIds) ? data.deletedIds.map(x => String(x || "").trim().toLowerCase()).filter(Boolean) : [];
-            window._deletedShiftTargets = new Set(del);
-            const map = {};
-            const items = Array.isArray(data.items) ? data.items : [];
-            items.forEach(s => {
-              const cleanName = (s && s.name ? String(s.name) : "").trim();
-              if (cleanName) {
-                const sid = String(s.id || cleanName).trim();
-                map[sid.toLowerCase()] = { ...s, id: sid, name: cleanName };
-              }
-            });
-            window._registryShiftsMap = map;
-            window._mergeAndApplyCustomShifts(!docSnap.metadata?.fromCache);
-          } else if (docSnap && !docSnap.metadata?.fromCache) {
-            window._mergeAndApplyCustomShifts(true);
-          }
-        }, (err) => {
-          console.warn("custom_shifts_registry listener notice:", err);
-        });
-      } catch (e) {
-        console.warn("Failed to listen to custom_shifts_registry:", e);
-      }
+      // 2. Nadir Değişen Yapılandırma Belgeleri (Tek seferlik hafif okuma)
+      loadWebStaticConfigOnce();
+      checkWebAssignedIsgOnce();
     }
 
     // DEPARTMANA GÖRE DİNAMİK DASHBOARD GÜNCELLEME
@@ -17289,6 +17298,9 @@
         activeNav.classList.remove("border-transparent", "text-slate-300");
         activeNav.classList.add("border-amber-400", "text-amber-400");
       }
+      if (typeof window.ensureWebTabListeners === "function") {
+        window.ensureWebTabListeners(resolvedTab);
+      }
       if (resolvedTab === 'dashboard') refreshDashboard();
       if (resolvedTab === 'electricalMaintenance') window.selectElectricalSubTab(resolvedSub || window.selectedElectricalSubTab || 'faults');
       if (resolvedTab === 'packagingUnit') window.renderPackagingUnit();
@@ -17993,6 +18005,9 @@
         alert("⚠️ PDF / Yazdır rapor çıktısı alma yetkiniz bulunmamaktadır. Lütfen sistem yöneticisi ile iletişime geçiniz.");
         return;
       }
+      if (typeof window.ensureWebTabListeners === "function") {
+        window.ensureWebTabListeners("excel_export");
+      }
       document.getElementById("modalExcel").classList.remove("hidden");
     };
     window.openNotificationWizard = () => document.getElementById("modalNotifWizard")?.classList.remove("hidden");
@@ -18495,6 +18510,9 @@
       }
       drawer.classList.toggle("translate-x-full");
       if (isOpening) {
+        if (typeof window.ensureWebChatListener === "function") {
+          window.ensureWebChatListener();
+        }
         const cur = window.currentUser;
         if (cur) {
           const uid = cur.userId || cur.id || cur.username || "user";
@@ -18639,6 +18657,7 @@
     // Oturumu Kapat (Tüm oturum izlerini temizler ve Giriş Ekranına döner)
     window.handleLogout = function() {
       if (confirm("Oturumu kapatmak istediğinizden emin misiniz?")) {
+        if (typeof window.stopRealtimeSync === "function") window.stopRealtimeSync();
         try { signOut(auth).catch(() => {}); } catch (_) {}
         localStorage.removeItem("tekinak_session");
         sessionStorage.removeItem("tekinak_session");
@@ -18750,6 +18769,7 @@
         return;
       }
       console.warn("Zorunlu çıkış yapılıyor:", reason, message);
+      if (typeof window.stopRealtimeSync === "function") window.stopRealtimeSync();
       try { signOut(auth).catch(() => {}); } catch (_) {}
       localStorage.removeItem("tekinak_session");
       sessionStorage.removeItem("tekinak_session");
