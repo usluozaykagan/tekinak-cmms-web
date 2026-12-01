@@ -1,15 +1,15 @@
 {
-  "versionCode": 48,
-  "versionName": "1.7.9",
-  "releaseTag": "v1.7.9",
+  "versionCode": 49,
+  "versionName": "1.8.0",
+  "releaseTag": "v1.8.0",
   "releaseDate": "2026-12-01",
   "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.7.9)",
+  "title": "Yeni Sürüm Mevcut (v1.8.0)",
   "changelog": [
-    "Yardımcı Tesisler / Kazan Dairesi Enerji & Fatura ekranına elektrik için günlük T1, T2, T3, Ri (Endüktif) ve Rc (Kapasitif) sayaç tablosu eklendi.",
-    "Doğalgaz (Kargaz) girişi sadece ay sonu fatura girişi olacak şekilde ayrı bölüme taşındı (Fatura tarihi, fatura no, m³/Sm³/kWh ve detaylı vergi hesabı).",
-    "Çok zamanlı T1/T2/T3 aktif enerji, dağıtım, EPDK reaktif ceza (%20 Ri / %15 Rc), güç bedeli, ETV, ÖTV ve KDV kalemleriyle detaylı fatura dökümü ve PDF çıktısı eklendi (v1.7.9 - Kod: 48)."
+    "Elektrik Faturası, Doğalgaz Faturasından ayrılarak Elektrik Bakım modülü içine ayrı sekme olarak taşındı.",
+    "Elektrik faturası tablosuna T (Toplam Aktif) sütunu eklendi: T, T1, T2, T3, Rc, Ri ve Ri % sütunlarıyla canlı hesaplama ve ayrı PDF çıktısı sağlanır.",
+    "Yardımcı Tesisler / Kazan Dairesi sekmesi yalnızca Ay Sonu Doğalgaz (Kargaz) Faturasına ayrıldı; iki modül birbirinin verisini ezmeden buluta kaydedilir (v1.8.0 - Kod: 49)."
   ],
   "forceUpdate": false
 }
