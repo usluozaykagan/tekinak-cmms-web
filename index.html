@@ -36,7 +36,7 @@
   <!-- SheetJS for authentic Microsoft Excel (.xlsx) Generation -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
   <!-- 10 İSG Kontrol Listesi Şablonu (136 Konu Başlığı, 1.347 Madde) -->
-  <script src="isg_checklist_templates.js?v=47"></script>
+  <script src="isg_checklist_templates.js?v=48"></script>
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -343,9 +343,9 @@
         </div>
 
         <div class="pt-3 text-center border-t border-slate-100 flex flex-col items-center justify-center gap-2">
-          <a href="app-release.apk?v=47" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
+          <a href="app-release.apk?v=48" id="loginApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
             <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span id="loginApkBtnText">Android APK İndir (v1.7.8)</span>
+            <span id="loginApkBtnText">Android APK İndir (v1.7.9)</span>
           </a>
           <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -396,15 +396,15 @@
         </div>
 
         <!-- Android APK İndir Butonu (Tüm Kullanıcılar Görür) -->
-        <a href="app-release.apk?v=47" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
+        <a href="app-release.apk?v=48" id="topApkDownloadLink" download="tekinak-bakim.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
           <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topApkBtnText">APK İndir (v1.7.8)</span>
+          <span id="topApkBtnText">APK İndir (v1.7.9)</span>
         </a>
 
         <!-- Mobil Sürüm Yönetimi Butonu (Sadece usluozaykagan@gmail.com için görünür) -->
         <button id="topAppVersionBtn" onclick="openAppVersionModal()" style="display: none;" class="hidden items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-600/70 hover:bg-emerald-600 text-white border border-emerald-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Firebase Mobil Sürüm Kontrolü ve Güncelleme">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topVersionBadgeText">Sürüm: v1.7.8</span>
+          <span id="topVersionBadgeText">Sürüm: v1.7.9</span>
         </button>
 
         <!-- Saha Chatbox Butonu (Badged) -->
@@ -495,11 +495,11 @@
         </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold text-blue-950">
-              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.8</span>
-              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.8 (Kod: 47)</span>
+              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.7.9</span>
+              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.7.9 (Kod: 48)</span>
             </div>
             <div id="webUpdateBannerSummary" class="text-[11px] text-slate-600 mt-0.5 break-words">
-              Sarf Malzeme doğrudan hücre içi yazım, Periyodik Bakımda özel tarih aralığı ve sadeleştirilmiş manuel form yayında!
+              Yardımcı Tesisler / Kazan Dairesi Enerji &amp; Fatura: Günlük T1/T2/T3/Ri/Rc elektrik tablosu, ay sonu doğalgaz faturası ve detaylı TL fatura dökümü yayında!
             </div>
           </div>
         </div>
@@ -507,9 +507,9 @@
           <button type="button" onclick="toggleWebUpdateChangelog()" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-blue-800 border border-blue-200 rounded-lg font-bold text-[11px] transition">
             Yenilikler
           </button>
-          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=47" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
+          <a id="webUpdateBannerDownloadBtn" href="app-release.apk?v=48" download="tekinak-bakim.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.8)</span>
+            <span id="webUpdateBannerDownloadText">APK İndir (v1.7.9)</span>
           </a>
         <button type="button" onclick="dismissWebUpdateBanner()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg" title="Bu sürüm için gizle">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -2157,7 +2157,7 @@
         <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
           <div class="flex items-center gap-1.5 font-semibold text-slate-700">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            <span id="profSystemVersionText">Sistem Sürümü: v1.7.8</span>
+            <span id="profSystemVersionText">Sistem Sürümü: v1.7.9</span>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Güncel ✓</span>
         </div>
@@ -2923,12 +2923,12 @@
         <div>
           <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Aktif Firebase Sürümü</div>
           <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2" id="verModalCurrentBadge">
-            <span id="verModalVersionName">v1.7.8</span>
-            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 47</span>
+            <span id="verModalVersionName">v1.7.9</span>
+            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 48</span>
           </div>
         </div>
         <div class="text-right text-[11px] text-emerald-700">
-          <div>Son Yayın: <span id="verModalReleaseDate" class="font-semibold">2026-11-30</span></div>
+          <div>Son Yayın: <span id="verModalReleaseDate" class="font-semibold">2026-12-01</span></div>
           <div class="text-emerald-600 font-medium flex items-center justify-end gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Anlık Dinlemede</div>
         </div>
       </div>
@@ -2937,18 +2937,18 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Kodu (Build Code) *</label>
-            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 47" min="1">
+            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 48" min="1">
             <span class="text-[10px] text-slate-400">Yeni sürüm için kod mevcut koddan büyük olmalıdır</span>
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Adı (Version Name) *</label>
-            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.8">
+            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.7.9">
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Güncelleme Bildirim Başlığı *</label>
-          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.8)">
+          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.7.9)">
         </div>
 
         <div>
@@ -2967,9 +2967,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t">
-          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.8 (Kod: 47) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
+          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.7.9 (Kod: 48) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>Mevcut APK ile Eşitle (v1.7.8 - Kod: 47)</span>
+            <span>Mevcut APK ile Eşitle (v1.7.9 - Kod: 48)</span>
           </button>
           <div class="flex gap-2">
             <button type="button" onclick="closeModal('modalAppVersion')" class="px-4 py-2 border rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Kapat</button>
@@ -7262,7 +7262,7 @@
           window.currentAppVersion = data;
           renderAppVersionBadge();
           const verCodeNum = Number(data.versionCode || 0);
-          if (isMasterNow && verCodeNum < 47) {
+          if (isMasterNow && verCodeNum < 48) {
             seedInitialAppVersionInFirebase();
           }
         } else if (isMasterNow) {
@@ -18734,10 +18734,11 @@
       `;
     };
 
-    // ================= KAZAN DAİRESİ: ENERJİ & OTOMATİK TL FATURA =================
+    // ================= KAZAN DAİRESİ: GÜNLÜK ELEKTRİK (T1/T2/T3/Ri/Rc) + AY SONU DOĞALGAZ & DETAYLI TL FATURA =================
     window.allBoilerEnergyBills = window.allBoilerEnergyBills || [];
     window.boilerBillUiState = window.boilerBillUiState || {
       selectedPeriodKey: "2026-11",
+      selectedTrafo: "MAKARNA",
       activeDraft: null,
       hasUnsaved: false,
       showTariffs: false
@@ -18748,21 +18749,50 @@
         id: "2026-11",
         periodKey: "2026-11",
         periodLabel: "30.11.2026 Dönemi",
+        dailyElectricRows: [],
         makarnaTrafoKwh: 1466600,
         degirmenTrafoKwh: 1256850,
+        gasInvoiceDateIso: "2026-11-30",
+        gasInvoiceNo: "",
         kazanKargazM3: 306696,
+        gasCorrectionFactor: 1.0,
+        gasCalorificKwhPerM3: 10.64,
+        electricT1RateTl: 3.45,
+        electricT2RateTl: 5.15,
+        electricT3RateTl: 2.25,
         electricActiveRateTl: 3.45,
         electricDistributionRateTl: 0.80,
+        electricReactiveRateTl: 2.15,
+        electricInductiveLimitPct: 20.0,
+        electricCapacitiveLimitPct: 15.0,
+        electricPowerCapacityKw: 0.0,
+        electricPowerRateTl: 0.0,
         electricEtvPercent: 1.0,
         electricVatPercent: 20.0,
         gasUnitRateTl: 14.50,
+        gasDistributionRateTl: 0.0,
         gasOtvPerM3Tl: 0.0747,
         gasVatPercent: 20.0,
-        notes: "Makarna trafo, Değirmen trafo ve Kazan dairesi Kargaz aylık tüketim faturası",
+        notes: "Makarna & Değirmen trafo günlük elektrik (T1/T2/T3/Ri/Rc) ve Kazan dairesi ay sonu Kargaz faturası",
         updatedByUid: "",
         updatedByName: "",
         updatedAtMillis: Date.now()
       };
+    };
+
+    window.normalizeDailyElectricRows = function(rawRows) {
+      if (!Array.isArray(rawRows)) return [];
+      return rawRows.map((r, idx) => ({
+        id: String(r?.id || `d_${idx + 1}_${Date.now()}`),
+        dateIso: String(r?.dateIso || ""),
+        trafo: String(r?.trafo || "MAKARNA").toUpperCase() === "DEGIRMEN" ? "DEGIRMEN" : "MAKARNA",
+        t1Kwh: Math.max(0, Number(r?.t1Kwh || 0) || 0),
+        t2Kwh: Math.max(0, Number(r?.t2Kwh || 0) || 0),
+        t3Kwh: Math.max(0, Number(r?.t3Kwh || 0) || 0),
+        riKvarh: Math.max(0, Number(r?.riKvarh || 0) || 0),
+        rcKvarh: Math.max(0, Number(r?.rcKvarh || 0) || 0),
+        note: String(r?.note || "")
+      }));
     };
 
     window.ensureBoilerEnergyBillsLoadedOnce = async function(force = false) {
@@ -18771,21 +18801,36 @@
       try {
         const snap = await getDocs(query(collection(db, "boiler_energy_bills"), limit(24)));
         const list = [];
+        const def = window.getDefaultNov2026BoilerBill();
         snap.forEach(d => {
           const data = d.data() || {};
-          const def = window.getDefaultNov2026BoilerBill();
+          const fallbackActive = Number(data.electricActiveRateTl ?? def.electricActiveRateTl);
           list.push({
             id: d.id,
             periodKey: data.periodKey || d.id,
             periodLabel: data.periodLabel || data.periodKey || d.id,
+            dailyElectricRows: window.normalizeDailyElectricRows(data.dailyElectricRows),
             makarnaTrafoKwh: Number(data.makarnaTrafoKwh ?? 0),
             degirmenTrafoKwh: Number(data.degirmenTrafoKwh ?? 0),
+            gasInvoiceDateIso: data.gasInvoiceDateIso || `${data.periodKey || d.id}-30`,
+            gasInvoiceNo: data.gasInvoiceNo || "",
             kazanKargazM3: Number(data.kazanKargazM3 ?? 0),
-            electricActiveRateTl: Number(data.electricActiveRateTl ?? def.electricActiveRateTl),
+            gasCorrectionFactor: Number(data.gasCorrectionFactor ?? def.gasCorrectionFactor) || 1.0,
+            gasCalorificKwhPerM3: Number(data.gasCalorificKwhPerM3 ?? def.gasCalorificKwhPerM3) || 10.64,
+            electricT1RateTl: Number(data.electricT1RateTl ?? fallbackActive),
+            electricT2RateTl: Number(data.electricT2RateTl ?? def.electricT2RateTl),
+            electricT3RateTl: Number(data.electricT3RateTl ?? def.electricT3RateTl),
+            electricActiveRateTl: fallbackActive,
             electricDistributionRateTl: Number(data.electricDistributionRateTl ?? def.electricDistributionRateTl),
+            electricReactiveRateTl: Number(data.electricReactiveRateTl ?? def.electricReactiveRateTl),
+            electricInductiveLimitPct: Number(data.electricInductiveLimitPct ?? def.electricInductiveLimitPct),
+            electricCapacitiveLimitPct: Number(data.electricCapacitiveLimitPct ?? def.electricCapacitiveLimitPct),
+            electricPowerCapacityKw: Number(data.electricPowerCapacityKw ?? 0),
+            electricPowerRateTl: Number(data.electricPowerRateTl ?? 0),
             electricEtvPercent: Number(data.electricEtvPercent ?? def.electricEtvPercent),
             electricVatPercent: Number(data.electricVatPercent ?? def.electricVatPercent),
             gasUnitRateTl: Number(data.gasUnitRateTl ?? def.gasUnitRateTl),
+            gasDistributionRateTl: Number(data.gasDistributionRateTl ?? 0),
             gasOtvPerM3Tl: Number(data.gasOtvPerM3Tl ?? def.gasOtvPerM3Tl),
             gasVatPercent: Number(data.gasVatPercent ?? def.gasVatPercent),
             notes: data.notes || "",
@@ -18811,6 +18856,7 @@
       const st = window.boilerBillUiState;
       const pKey = st.selectedPeriodKey || "2026-11";
       if (st.activeDraft && st.activeDraft.periodKey === pKey) {
+        if (!Array.isArray(st.activeDraft.dailyElectricRows)) st.activeDraft.dailyElectricRows = [];
         return st.activeDraft;
       }
       const found = (window.allBoilerEnergyBills || []).find(r => r.periodKey === pKey || r.id === pKey);
@@ -18824,11 +18870,15 @@
                 id: pKey,
                 periodKey: pKey,
                 periodLabel: `${pKey} Dönemi`,
+                dailyElectricRows: [],
                 makarnaTrafoKwh: 0,
                 degirmenTrafoKwh: 0,
+                gasInvoiceDateIso: `${pKey}-30`,
+                gasInvoiceNo: "",
                 kazanKargazM3: 0,
                 notes: ""
               });
+      if (!Array.isArray(base.dailyElectricRows)) base.dailyElectricRows = [];
       st.activeDraft = base;
       st.hasUnsaved = false;
       return base;
@@ -18846,45 +18896,124 @@
       return `${window.formatTrNum(val, 2)} ₺`;
     };
 
+    window.computeElectricRowsBreakdown = function(rows, legacyKwh, r) {
+      const numPos = (v) => Math.max(0, Number.isFinite(Number(v)) ? Number(v) : 0);
+      const t1Rate = numPos(r.electricT1RateTl ?? r.electricActiveRateTl);
+      const t2Rate = numPos(r.electricT2RateTl);
+      const t3Rate = numPos(r.electricT3RateTl);
+      const fallbackRate = numPos(r.electricActiveRateTl ?? t1Rate);
+      const distRate = numPos(r.electricDistributionRateTl);
+      const reactiveRate = numPos(r.electricReactiveRateTl);
+      const riLim = Math.max(0.1, numPos(r.electricInductiveLimitPct || 20));
+      const rcLim = Math.max(0.1, numPos(r.electricCapacitiveLimitPct || 15));
+      const etvPct = numPos(r.electricEtvPercent);
+      const eVatPct = numPos(r.electricVatPercent);
+
+      const hasRows = Array.isArray(rows) && rows.length > 0;
+      const t1Kwh = hasRows ? rows.reduce((s, x) => s + numPos(x.t1Kwh), 0) : numPos(legacyKwh);
+      const t2Kwh = hasRows ? rows.reduce((s, x) => s + numPos(x.t2Kwh), 0) : 0;
+      const t3Kwh = hasRows ? rows.reduce((s, x) => s + numPos(x.t3Kwh), 0) : 0;
+      const kwh = t1Kwh + t2Kwh + t3Kwh;
+      const riKvarh = hasRows ? rows.reduce((s, x) => s + numPos(x.riKvarh), 0) : 0;
+      const rcKvarh = hasRows ? rows.reduce((s, x) => s + numPos(x.rcKvarh), 0) : 0;
+
+      const t1Tl = hasRows ? t1Kwh * t1Rate : t1Kwh * fallbackRate;
+      const t2Tl = t2Kwh * t2Rate;
+      const t3Tl = t3Kwh * t3Rate;
+      const activeTl = t1Tl + t2Tl + t3Tl;
+      const distributionTl = kwh * distRate;
+
+      const riRatioPct = kwh > 0 ? (riKvarh / kwh) * 100 : 0;
+      const rcRatioPct = kwh > 0 ? (rcKvarh / kwh) * 100 : 0;
+      const riExceeded = kwh > 0 && riRatioPct > riLim;
+      const rcExceeded = kwh > 0 && rcRatioPct > rcLim;
+      const riPenaltyTl = riExceeded ? riKvarh * reactiveRate : 0;
+      const rcPenaltyTl = rcExceeded ? rcKvarh * reactiveRate : 0;
+      const reactivePenaltyTl = riPenaltyTl + rcPenaltyTl;
+
+      const etvTl = activeTl * (etvPct / 100);
+      const subTotalTl = activeTl + distributionTl + reactivePenaltyTl + etvTl;
+      const vatTl = subTotalTl * (eVatPct / 100);
+      const grandTotalTl = subTotalTl + vatTl;
+      const avgUnitCostTl = kwh > 0 ? grandTotalTl / kwh : 0;
+
+      return {
+        dayCount: hasRows ? rows.length : 0,
+        t1Kwh, t2Kwh, t3Kwh, kwh,
+        riKvarh, rcKvarh, riRatioPct, rcRatioPct, riExceeded, rcExceeded,
+        t1Tl, t2Tl, t3Tl, activeTl, distributionTl,
+        riPenaltyTl, rcPenaltyTl, reactivePenaltyTl,
+        powerFeeTl: 0,
+        etvTl, subTotalTl, vatTl, grandTotalTl, avgUnitCostTl
+      };
+    };
+
     window.calculateBoilerEnergyBill = function(rec) {
       const r = rec || window.getDefaultNov2026BoilerBill();
       const numPos = (v) => Math.max(0, Number.isFinite(Number(v)) ? Number(v) : 0);
-      const activeRate = numPos(r.electricActiveRateTl);
-      const distRate = numPos(r.electricDistributionRateTl);
-      const etvPct = numPos(r.electricEtvPercent);
+      const allRows = Array.isArray(r.dailyElectricRows) ? r.dailyElectricRows : [];
+      const makRows = allRows.filter(x => String(x.trafo || "MAKARNA").toUpperCase() === "MAKARNA");
+      const degRows = allRows.filter(x => String(x.trafo || "").toUpperCase() === "DEGIRMEN");
+
+      const makarnaElectric = window.computeElectricRowsBreakdown(makRows, r.makarnaTrafoKwh, r);
+      const degirmenElectric = window.computeElectricRowsBreakdown(degRows, r.degirmenTrafoKwh, r);
+
+      const powerFeeTl = numPos(r.electricPowerCapacityKw) * numPos(r.electricPowerRateTl);
       const eVatPct = numPos(r.electricVatPercent);
-      const gasRate = numPos(r.gasUnitRateTl);
-      const gasOtvRate = numPos(r.gasOtvPerM3Tl);
-      const gVatPct = numPos(r.gasVatPercent);
+      const powerVatTl = powerFeeTl * (eVatPct / 100);
 
-      const calcElec = (kwhRaw) => {
-        const kwh = numPos(kwhRaw);
-        const activeTl = kwh * activeRate;
-        const distributionTl = kwh * distRate;
-        const etvTl = activeTl * (etvPct / 100);
-        const subTotalTl = activeTl + distributionTl + etvTl;
-        const vatTl = subTotalTl * (eVatPct / 100);
-        return { kwh, activeTl, distributionTl, etvTl, subTotalTl, vatTl, grandTotalTl: subTotalTl + vatTl };
-      };
+      const totKwh = makarnaElectric.kwh + degirmenElectric.kwh;
+      const totRi = makarnaElectric.riKvarh + degirmenElectric.riKvarh;
+      const totRc = makarnaElectric.rcKvarh + degirmenElectric.rcKvarh;
+      const totSub = makarnaElectric.subTotalTl + degirmenElectric.subTotalTl + powerFeeTl;
+      const totVat = makarnaElectric.vatTl + degirmenElectric.vatTl + powerVatTl;
+      const totGrand = totSub + totVat;
 
-      const makarnaElectric = calcElec(r.makarnaTrafoKwh);
-      const degirmenElectric = calcElec(r.degirmenTrafoKwh);
       const totalElectric = {
-        kwh: makarnaElectric.kwh + degirmenElectric.kwh,
+        dayCount: makarnaElectric.dayCount + degirmenElectric.dayCount,
+        t1Kwh: makarnaElectric.t1Kwh + degirmenElectric.t1Kwh,
+        t2Kwh: makarnaElectric.t2Kwh + degirmenElectric.t2Kwh,
+        t3Kwh: makarnaElectric.t3Kwh + degirmenElectric.t3Kwh,
+        kwh: totKwh,
+        riKvarh: totRi,
+        rcKvarh: totRc,
+        riRatioPct: totKwh > 0 ? (totRi / totKwh) * 100 : 0,
+        rcRatioPct: totKwh > 0 ? (totRc / totKwh) * 100 : 0,
+        riExceeded: makarnaElectric.riExceeded || degirmenElectric.riExceeded,
+        rcExceeded: makarnaElectric.rcExceeded || degirmenElectric.rcExceeded,
+        t1Tl: makarnaElectric.t1Tl + degirmenElectric.t1Tl,
+        t2Tl: makarnaElectric.t2Tl + degirmenElectric.t2Tl,
+        t3Tl: makarnaElectric.t3Tl + degirmenElectric.t3Tl,
         activeTl: makarnaElectric.activeTl + degirmenElectric.activeTl,
         distributionTl: makarnaElectric.distributionTl + degirmenElectric.distributionTl,
+        riPenaltyTl: makarnaElectric.riPenaltyTl + degirmenElectric.riPenaltyTl,
+        rcPenaltyTl: makarnaElectric.rcPenaltyTl + degirmenElectric.rcPenaltyTl,
+        reactivePenaltyTl: makarnaElectric.reactivePenaltyTl + degirmenElectric.reactivePenaltyTl,
+        powerFeeTl,
         etvTl: makarnaElectric.etvTl + degirmenElectric.etvTl,
-        subTotalTl: makarnaElectric.subTotalTl + degirmenElectric.subTotalTl,
-        vatTl: makarnaElectric.vatTl + degirmenElectric.vatTl,
-        grandTotalTl: makarnaElectric.grandTotalTl + degirmenElectric.grandTotalTl
+        subTotalTl: totSub,
+        vatTl: totVat,
+        grandTotalTl: totGrand,
+        avgUnitCostTl: totKwh > 0 ? totGrand / totKwh : 0
       };
 
       const m3 = numPos(r.kazanKargazM3);
-      const baseGasTl = m3 * gasRate;
-      const otvTl = m3 * gasOtvRate;
-      const gasSub = baseGasTl + otvTl;
-      const gasVat = gasSub * (gVatPct / 100);
-      const kazanGas = { m3, baseGasTl, otvTl, subTotalTl: gasSub, vatTl: gasVat, grandTotalTl: gasSub + gasVat };
+      const kFactor = numPos(r.gasCorrectionFactor) > 0 ? numPos(r.gasCorrectionFactor) : 1.0;
+      const correctedSm3 = m3 * kFactor;
+      const calorific = numPos(r.gasCalorificKwhPerM3) > 0 ? numPos(r.gasCalorificKwhPerM3) : 10.64;
+      const energyKwh = correctedSm3 * calorific;
+      const baseGasTl = correctedSm3 * numPos(r.gasUnitRateTl);
+      const distributionTl = correctedSm3 * numPos(r.gasDistributionRateTl);
+      const otvTl = correctedSm3 * numPos(r.gasOtvPerM3Tl);
+      const gasSub = baseGasTl + distributionTl + otvTl;
+      const gasVat = gasSub * (numPos(r.gasVatPercent) / 100);
+      const gasGrand = gasSub + gasVat;
+      const kazanGas = {
+        m3, correctedSm3, energyKwh,
+        baseGasTl, distributionTl, otvTl,
+        subTotalTl: gasSub, vatTl: gasVat, grandTotalTl: gasGrand,
+        avgUnitCostTl: m3 > 0 ? gasGrand / m3 : 0
+      };
 
       const grandSubTotalTl = totalElectric.subTotalTl + kazanGas.subTotalTl;
       const grandVatTl = totalElectric.vatTl + kazanGas.vatTl;
@@ -18913,6 +19042,11 @@
       window.renderUtilityControls();
     };
 
+    window.setBoilerElectricTrafoTab = function(trafo) {
+      window.boilerBillUiState.selectedTrafo = trafo === "DEGIRMEN" ? "DEGIRMEN" : "MAKARNA";
+      window.renderUtilityControls();
+    };
+
     window.toggleBoilerTariffPanel = function() {
       window.boilerBillUiState.showTariffs = !window.boilerBillUiState.showTariffs;
       window.renderUtilityControls();
@@ -18921,7 +19055,6 @@
     window.parseBoilerNumericInput = function(rawVal) {
       const s = String(rawVal ?? "").trim().replace(/\s+/g, "");
       if (!s) return 0;
-      // Eğer hem nokta hem virgül varsa (örn 1.466.600,50) noktaları binlik say, virgülü ondalık yap
       let normalized = s;
       if (normalized.includes(",") && normalized.includes(".")) {
         normalized = normalized.replace(/\./g, "").replace(",", ".");
@@ -18934,27 +19067,161 @@
       return Number.isFinite(n) && n >= 0 ? n : 0;
     };
 
+    window.nextBoilerDailyIsoDate = function(rec, trafo) {
+      const rows = (rec.dailyElectricRows || []).filter(r => r.trafo === trafo);
+      const validDates = rows.map(r => String(r.dateIso || "").trim()).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+      if (validDates.length > 0) {
+        const last = validDates[validDates.length - 1];
+        const parts = last.split("-").map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2] + 1);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      }
+      if (/^\d{4}-\d{2}$/.test(rec.periodKey || "")) return `${rec.periodKey}-01`;
+      return new Date().toISOString().slice(0, 10);
+    };
+
+    window.addBoilerDailyElectricRow = function() {
+      if (!window.canEditBoilerEnergyBilling(window.currentUser)) return;
+      const rec = window.getActiveBoilerBillRecord();
+      const trafo = window.boilerBillUiState.selectedTrafo || "MAKARNA";
+      if (!Array.isArray(rec.dailyElectricRows)) rec.dailyElectricRows = [];
+      const nextDate = window.nextBoilerDailyIsoDate(rec, trafo);
+      rec.dailyElectricRows.push({
+        id: `d_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        dateIso: nextDate,
+        trafo,
+        t1Kwh: 0,
+        t2Kwh: 0,
+        t3Kwh: 0,
+        riKvarh: 0,
+        rcKvarh: 0,
+        note: ""
+      });
+      window.boilerBillUiState.hasUnsaved = true;
+      window.renderUtilityControls();
+    };
+
+    window.deleteBoilerDailyElectricRow = function(rowId) {
+      if (!window.canEditBoilerEnergyBilling(window.currentUser)) return;
+      const rec = window.getActiveBoilerBillRecord();
+      rec.dailyElectricRows = (rec.dailyElectricRows || []).filter(r => r.id !== rowId);
+      window.boilerBillUiState.hasUnsaved = true;
+      window.renderUtilityControls();
+    };
+
+    window.onBoilerDailyCellInput = function(rowId, field, rawVal) {
+      if (!window.canEditBoilerEnergyBilling(window.currentUser)) return;
+      const rec = window.getActiveBoilerBillRecord();
+      const row = (rec.dailyElectricRows || []).find(r => r.id === rowId);
+      if (!row) return;
+      if (field === "dateIso" || field === "note") {
+        row[field] = String(rawVal ?? "");
+      } else {
+        row[field] = window.parseBoilerNumericInput(rawVal);
+      }
+      window.boilerBillUiState.hasUnsaved = true;
+
+      // Sadece satır içi anlık hesaplama etiketlerini güncelle (input odak kaybı olmaz)
+      const rowCalc = window.computeElectricRowsBreakdown([row], 0, rec);
+      const riLim = Number(rec.electricInductiveLimitPct || 20);
+      const rcLim = Number(rec.electricCapacitiveLimitPct || 15);
+      const totEl = document.getElementById(`bbRowTot_${rowId}`);
+      if (totEl) totEl.innerText = `${window.formatTrNum(rowCalc.kwh, 0)} kWh`;
+      const riPctEl = document.getElementById(`bbRowRiPct_${rowId}`);
+      if (riPctEl) {
+        riPctEl.innerText = `%${window.formatTrNum(rowCalc.riRatioPct, 1)}`;
+        riPctEl.className = rowCalc.kwh > 0 && rowCalc.riRatioPct > riLim
+          ? "inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-rose-600 text-white"
+          : "inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800";
+      }
+      const rcPctEl = document.getElementById(`bbRowRcPct_${rowId}`);
+      if (rcPctEl) {
+        rcPctEl.innerText = `%${window.formatTrNum(rowCalc.rcRatioPct, 1)}`;
+        rcPctEl.className = rowCalc.kwh > 0 && rowCalc.rcRatioPct > rcLim
+          ? "inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-rose-600 text-white"
+          : "inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-100 text-violet-800";
+      }
+      const tlEl = document.getElementById(`bbRowTl_${rowId}`);
+      if (tlEl) tlEl.innerText = window.formatTrTl(rowCalc.grandTotalTl);
+
+      window.updateBoilerBillLiveSummaryDom();
+    };
+
     window.updateBoilerBillLiveSummaryDom = function() {
       const rec = window.getActiveBoilerBillRecord();
       const calc = window.calculateBoilerEnergyBill(rec);
+      const selTrafo = window.boilerBillUiState.selectedTrafo || "MAKARNA";
+      const selCalc = selTrafo === "DEGIRMEN" ? calc.degirmenElectric : calc.makarnaElectric;
       const setTxt = (id, text) => {
         const el = document.getElementById(id);
         if (el) el.innerText = text;
       };
-      setTxt("bbMakarnaTotalTl", window.formatTrTl(calc.makarnaElectric.grandTotalTl));
-      setTxt("bbMakarnaSubMeta", `Aktif: ${window.formatTrTl(calc.makarnaElectric.activeTl)} • Dağıtım: ${window.formatTrTl(calc.makarnaElectric.distributionTl)} • ETV: ${window.formatTrTl(calc.makarnaElectric.etvTl)} • KDV: ${window.formatTrTl(calc.makarnaElectric.vatTl)}`);
-      setTxt("bbDegirmenTotalTl", window.formatTrTl(calc.degirmenElectric.grandTotalTl));
-      setTxt("bbDegirmenSubMeta", `Aktif: ${window.formatTrTl(calc.degirmenElectric.activeTl)} • Dağıtım: ${window.formatTrTl(calc.degirmenElectric.distributionTl)} • ETV: ${window.formatTrTl(calc.degirmenElectric.etvTl)} • KDV: ${window.formatTrTl(calc.degirmenElectric.vatTl)}`);
-      setTxt("bbTotalElectricKwh", `${window.formatTrNum(calc.totalElectric.kwh, 0)} kWh`);
-      setTxt("bbTotalElectricTl", window.formatTrTl(calc.totalElectric.grandTotalTl));
-      setTxt("bbKazanGasTotalTl", window.formatTrTl(calc.kazanGas.grandTotalTl));
-      setTxt("bbKazanGasSubMeta", `Gaz Bedeli: ${window.formatTrTl(calc.kazanGas.baseGasTl)} • ÖTV: ${window.formatTrTl(calc.kazanGas.otvTl)} • KDV: ${window.formatTrTl(calc.kazanGas.vatTl)}`);
+
+      // Executive özet
       setTxt("bbGrandSubTotalTl", window.formatTrTl(calc.grandSubTotalTl));
       setTxt("bbGrandVatTl", window.formatTrTl(calc.grandVatTl));
       setTxt("bbGrandTotalTl", window.formatTrTl(calc.grandTotalTl));
-      setTxt("bbShareLegend", `⚡ Elektrik: %${window.formatTrNum(calc.electricSharePct, 1)} (${window.formatTrTl(calc.totalElectric.grandTotalTl)})  •  🔥 Kargaz: %${window.formatTrNum(calc.gasSharePct, 1)} (${window.formatTrTl(calc.kazanGas.grandTotalTl)})`);
+      setTxt("bbShareLegend", `⚡ Elektrik: %${window.formatTrNum(calc.electricSharePct, 1)} (${window.formatTrTl(calc.totalElectric.grandTotalTl)})  •  🔥 Doğalgaz: %${window.formatTrNum(calc.gasSharePct, 1)} (${window.formatTrTl(calc.kazanGas.grandTotalTl)})`);
       const elecBar = document.getElementById("bbElectricShareBar");
       if (elecBar) elecBar.style.width = `${Math.max(0, Math.min(100, calc.electricSharePct)).toFixed(1)}%`;
+
+      const penBanner = document.getElementById("bbReactivePenaltyBanner");
+      if (penBanner) {
+        if (calc.totalElectric.reactivePenaltyTl > 0) {
+          penBanner.classList.remove("hidden");
+          setTxt("bbReactivePenaltyText", `⚠️ Reaktif Sınır Aşımı Ceza Tutarı: ${window.formatTrTl(calc.totalElectric.reactivePenaltyTl)} (Ri: %${window.formatTrNum(calc.totalElectric.riRatioPct, 1)} • Rc: %${window.formatTrNum(calc.totalElectric.rcRatioPct, 1)})`);
+        } else {
+          penBanner.classList.add("hidden");
+        }
+      }
+
+      // Seçili Trafo Tablo Alt Toplamları
+      setTxt("bbFootT1", window.formatTrNum(selCalc.t1Kwh, 0));
+      setTxt("bbFootT2", window.formatTrNum(selCalc.t2Kwh, 0));
+      setTxt("bbFootT3", window.formatTrNum(selCalc.t3Kwh, 0));
+      setTxt("bbFootActive", `${window.formatTrNum(selCalc.kwh, 0)} kWh`);
+      setTxt("bbFootRi", `${window.formatTrNum(selCalc.riKvarh, 0)} (%${window.formatTrNum(selCalc.riRatioPct, 1)})`);
+      setTxt("bbFootRc", `${window.formatTrNum(selCalc.rcKvarh, 0)} (%${window.formatTrNum(selCalc.rcRatioPct, 1)})`);
+      setTxt("bbFootTl", window.formatTrTl(selCalc.grandTotalTl));
+
+      // Doğalgaz Ay Sonu Kartı
+      setTxt("bbGasSm3", `${window.formatTrNum(calc.kazanGas.correctedSm3, 0)} Sm³`);
+      setTxt("bbGasKwh", `${window.formatTrNum(calc.kazanGas.energyKwh, 0)} kWh`);
+      setTxt("bbKazanGasTotalTl", window.formatTrTl(calc.kazanGas.grandTotalTl));
+      setTxt("bbKazanGasSubMeta", `Gaz Bedeli: ${window.formatTrTl(calc.kazanGas.baseGasTl)} • Dağıtım: ${window.formatTrTl(calc.kazanGas.distributionTl)} • ÖTV: ${window.formatTrTl(calc.kazanGas.otvTl)} • KDV: ${window.formatTrTl(calc.kazanGas.vatTl)} • Ort: ${window.formatTrNum(calc.kazanGas.avgUnitCostTl, 2)} ₺/m³`);
+
+      // Detaylı Fatura Döküm Satırları
+      setTxt("bbDetT1Qty", `${window.formatTrNum(calc.totalElectric.t1Kwh, 0)} kWh`);
+      setTxt("bbDetT1Tl", window.formatTrTl(calc.totalElectric.t1Tl));
+      setTxt("bbDetT2Qty", `${window.formatTrNum(calc.totalElectric.t2Kwh, 0)} kWh`);
+      setTxt("bbDetT2Tl", window.formatTrTl(calc.totalElectric.t2Tl));
+      setTxt("bbDetT3Qty", `${window.formatTrNum(calc.totalElectric.t3Kwh, 0)} kWh`);
+      setTxt("bbDetT3Tl", window.formatTrTl(calc.totalElectric.t3Tl));
+      setTxt("bbDetDistQty", `${window.formatTrNum(calc.totalElectric.kwh, 0)} kWh`);
+      setTxt("bbDetDistTl", window.formatTrTl(calc.totalElectric.distributionTl));
+      setTxt("bbDetRiQty", `${window.formatTrNum(calc.totalElectric.riKvarh, 0)} kVArh (%${window.formatTrNum(calc.totalElectric.riRatioPct, 1)})`);
+      setTxt("bbDetRiTl", calc.totalElectric.riPenaltyTl > 0 ? window.formatTrTl(calc.totalElectric.riPenaltyTl) : "Sınır İçi (0,00 ₺)");
+      setTxt("bbDetRcQty", `${window.formatTrNum(calc.totalElectric.rcKvarh, 0)} kVArh (%${window.formatTrNum(calc.totalElectric.rcRatioPct, 1)})`);
+      setTxt("bbDetRcTl", calc.totalElectric.rcPenaltyTl > 0 ? window.formatTrTl(calc.totalElectric.rcPenaltyTl) : "Sınır İçi (0,00 ₺)");
+      setTxt("bbDetPowerTl", window.formatTrTl(calc.totalElectric.powerFeeTl));
+      setTxt("bbDetEtvTl", window.formatTrTl(calc.totalElectric.etvTl));
+      setTxt("bbDetElecSubTl", window.formatTrTl(calc.totalElectric.subTotalTl));
+      setTxt("bbDetElecVatTl", window.formatTrTl(calc.totalElectric.vatTl));
+      setTxt("bbDetElecGrandTl", window.formatTrTl(calc.totalElectric.grandTotalTl));
+      setTxt("bbDetElecAvg", `${window.formatTrNum(calc.totalElectric.avgUnitCostTl, 2)} ₺/kWh`);
+      setTxt("bbMakarnaTotalTl", window.formatTrTl(calc.makarnaElectric.grandTotalTl));
+      setTxt("bbDegirmenTotalTl", window.formatTrTl(calc.degirmenElectric.grandTotalTl));
+
+      setTxt("bbDetGasQty", `${window.formatTrNum(calc.kazanGas.m3, 0)} m³ / ${window.formatTrNum(calc.kazanGas.correctedSm3, 0)} Sm³`);
+      setTxt("bbDetGasBaseTl", window.formatTrTl(calc.kazanGas.baseGasTl));
+      setTxt("bbDetGasDistTl", window.formatTrTl(calc.kazanGas.distributionTl));
+      setTxt("bbDetGasOtvTl", window.formatTrTl(calc.kazanGas.otvTl));
+      setTxt("bbDetGasSubTl", window.formatTrTl(calc.kazanGas.subTotalTl));
+      setTxt("bbDetGasVatTl", window.formatTrTl(calc.kazanGas.vatTl));
+      setTxt("bbDetGasGrandTl", window.formatTrTl(calc.kazanGas.grandTotalTl));
+      setTxt("bbDetGasAvg", `${window.formatTrNum(calc.kazanGas.avgUnitCostTl, 2)} ₺/m³`);
+      setTxt("bbDetGrandFinalTl", window.formatTrTl(calc.grandTotalTl));
+
       const saveBtn = document.getElementById("btnBoilerBillSave");
       if (saveBtn) {
         saveBtn.innerText = window.boilerBillUiState.hasUnsaved ? "💾 Fatura Verilerini Kaydet *" : "💾 Fatura Verilerini Kaydet";
@@ -18965,6 +19232,9 @@
       if (!window.canEditBoilerEnergyBilling(window.currentUser)) return;
       const rec = window.getActiveBoilerBillRecord();
       rec[fieldName] = isText ? String(rawValue ?? "") : window.parseBoilerNumericInput(rawValue);
+      if (fieldName === "electricT1RateTl") {
+        rec.electricActiveRateTl = rec.electricT1RateTl;
+      }
       window.boilerBillUiState.hasUnsaved = true;
       window.updateBoilerBillLiveSummaryDom();
     };
@@ -18991,16 +19261,30 @@
         id: pKey,
         periodKey: pKey,
         periodLabel: pLabel || defLabel,
+        dailyElectricRows: [],
         makarnaTrafoKwh: 0,
         degirmenTrafoKwh: 0,
+        gasInvoiceDateIso: `${pKey}-${String(lastDay).padStart(2, "0")}`,
+        gasInvoiceNo: "",
         kazanKargazM3: 0,
-        electricActiveRateTl: cur.electricActiveRateTl,
-        electricDistributionRateTl: cur.electricDistributionRateTl,
-        electricEtvPercent: cur.electricEtvPercent,
-        electricVatPercent: cur.electricVatPercent,
-        gasUnitRateTl: cur.gasUnitRateTl,
-        gasOtvPerM3Tl: cur.gasOtvPerM3Tl,
-        gasVatPercent: cur.gasVatPercent,
+        gasCorrectionFactor: cur.gasCorrectionFactor || 1.0,
+        gasCalorificKwhPerM3: cur.gasCalorificKwhPerM3 || 10.64,
+        electricT1RateTl: cur.electricT1RateTl ?? 3.45,
+        electricT2RateTl: cur.electricT2RateTl ?? 5.15,
+        electricT3RateTl: cur.electricT3RateTl ?? 2.25,
+        electricActiveRateTl: cur.electricT1RateTl ?? cur.electricActiveRateTl ?? 3.45,
+        electricDistributionRateTl: cur.electricDistributionRateTl ?? 0.80,
+        electricReactiveRateTl: cur.electricReactiveRateTl ?? 2.15,
+        electricInductiveLimitPct: cur.electricInductiveLimitPct ?? 20.0,
+        electricCapacitiveLimitPct: cur.electricCapacitiveLimitPct ?? 15.0,
+        electricPowerCapacityKw: cur.electricPowerCapacityKw ?? 0.0,
+        electricPowerRateTl: cur.electricPowerRateTl ?? 0.0,
+        electricEtvPercent: cur.electricEtvPercent ?? 1.0,
+        electricVatPercent: cur.electricVatPercent ?? 20.0,
+        gasUnitRateTl: cur.gasUnitRateTl ?? 14.50,
+        gasDistributionRateTl: cur.gasDistributionRateTl ?? 0.0,
+        gasOtvPerM3Tl: cur.gasOtvPerM3Tl ?? 0.0747,
+        gasVatPercent: cur.gasVatPercent ?? 20.0,
         notes: "",
         updatedByUid: u?.userId || "",
         updatedByName: u?.displayName || u?.email || "",
@@ -19030,18 +19314,37 @@
         return;
       }
       const rec = window.getActiveBoilerBillRecord();
+      const rows = window.normalizeDailyElectricRows(rec.dailyElectricRows);
+      const makRows = rows.filter(r => r.trafo === "MAKARNA");
+      const degRows = rows.filter(r => r.trafo === "DEGIRMEN");
+      const syncedMakarnaKwh = makRows.length > 0 ? makRows.reduce((s, r) => s + r.t1Kwh + r.t2Kwh + r.t3Kwh, 0) : Number(rec.makarnaTrafoKwh || 0);
+      const syncedDegirmenKwh = degRows.length > 0 ? degRows.reduce((s, r) => s + r.t1Kwh + r.t2Kwh + r.t3Kwh, 0) : Number(rec.degirmenTrafoKwh || 0);
       const now = Date.now();
       const payload = {
         periodKey: rec.periodKey,
         periodLabel: rec.periodLabel || `${rec.periodKey} Dönemi`,
-        makarnaTrafoKwh: Number(rec.makarnaTrafoKwh || 0),
-        degirmenTrafoKwh: Number(rec.degirmenTrafoKwh || 0),
+        dailyElectricRows: rows,
+        makarnaTrafoKwh: syncedMakarnaKwh,
+        degirmenTrafoKwh: syncedDegirmenKwh,
+        gasInvoiceDateIso: String(rec.gasInvoiceDateIso || ""),
+        gasInvoiceNo: String(rec.gasInvoiceNo || ""),
         kazanKargazM3: Number(rec.kazanKargazM3 || 0),
-        electricActiveRateTl: Number(rec.electricActiveRateTl || 0),
+        gasCorrectionFactor: Number(rec.gasCorrectionFactor || 1.0) || 1.0,
+        gasCalorificKwhPerM3: Number(rec.gasCalorificKwhPerM3 || 10.64) || 10.64,
+        electricT1RateTl: Number(rec.electricT1RateTl || 0),
+        electricT2RateTl: Number(rec.electricT2RateTl || 0),
+        electricT3RateTl: Number(rec.electricT3RateTl || 0),
+        electricActiveRateTl: Number(rec.electricT1RateTl || rec.electricActiveRateTl || 0),
         electricDistributionRateTl: Number(rec.electricDistributionRateTl || 0),
+        electricReactiveRateTl: Number(rec.electricReactiveRateTl || 0),
+        electricInductiveLimitPct: Number(rec.electricInductiveLimitPct || 20.0),
+        electricCapacitiveLimitPct: Number(rec.electricCapacitiveLimitPct || 15.0),
+        electricPowerCapacityKw: Number(rec.electricPowerCapacityKw || 0),
+        electricPowerRateTl: Number(rec.electricPowerRateTl || 0),
         electricEtvPercent: Number(rec.electricEtvPercent || 0),
         electricVatPercent: Number(rec.electricVatPercent || 0),
         gasUnitRateTl: Number(rec.gasUnitRateTl || 0),
+        gasDistributionRateTl: Number(rec.gasDistributionRateTl || 0),
         gasOtvPerM3Tl: Number(rec.gasOtvPerM3Tl || 0),
         gasVatPercent: Number(rec.gasVatPercent || 0),
         notes: rec.notes || "",
@@ -19058,7 +19361,7 @@
         if (idx >= 0) window.allBoilerEnergyBills[idx] = cleanCopy;
         else window.allBoilerEnergyBills.unshift(cleanCopy);
         window.boilerBillUiState.activeDraft = JSON.parse(JSON.stringify(cleanCopy));
-        alert("✅ Kazan Dairesi enerji sarfiyatı ve otomatik TL faturası buluta kaydedildi.");
+        alert("✅ Günlük elektrik (T1/T2/T3/Ri/Rc), ay sonu doğalgaz ve detaylı TL faturası buluta kaydedildi.");
         window.renderUtilityControls();
       } catch (err) {
         alert("Fatura kaydı başarısız: " + err.message);
@@ -19070,7 +19373,33 @@
       const calc = window.calculateBoilerEnergyBill(rec);
       const w = window.open("", "_blank");
       if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
-      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Kazan Dairesi Enerji Faturası - ${escapeHtml(rec.periodLabel)}</title><style>@page{size:A4 portrait;margin:12mm;}body{font-family:Arial,sans-serif;font-size:11px;color:#0f172a;}h2{background:#1e3a8a;color:#fff;padding:10px;text-align:center;margin:0 0 10px 0;}table{width:100%;border-collapse:collapse;margin-bottom:12px;}th,td{border:1px solid #334155;padding:6px 8px;}th{background:#1e3a8a;color:#fff;text-align:left;}.num{text-align:right;font-variant-numeric:tabular-nums;}.tot{background:#f1f5f9;font-weight:700;}.grand{background:#0f172a;color:#fbbf24;font-weight:700;font-size:13px;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Fatura PDF / Yazdır</button></div><h2>TEKİNAK GIDA • KAZAN DAİRESİ ENERJİ SARFİYAT &amp; OTOMATİK TL FATURA ÖZETİ (${escapeHtml(rec.periodLabel)})</h2><table><thead><tr><th>KALEM</th><th class="num">TÜKETİM</th><th class="num">ANA BEDEL (TL)</th><th class="num">DAĞITIM / ÖTV (TL)</th><th class="num">ETV (TL)</th><th class="num">KDV (TL)</th><th class="num">TOPLAM (TL)</th></tr></thead><tbody><tr><td><b>Makarna Trafo Sarfiyatı</b></td><td class="num">${window.formatTrNum(calc.makarnaElectric.kwh, 0)} kWh</td><td class="num">${window.formatTrTl(calc.makarnaElectric.activeTl)}</td><td class="num">${window.formatTrTl(calc.makarnaElectric.distributionTl)}</td><td class="num">${window.formatTrTl(calc.makarnaElectric.etvTl)}</td><td class="num">${window.formatTrTl(calc.makarnaElectric.vatTl)}</td><td class="num"><b>${window.formatTrTl(calc.makarnaElectric.grandTotalTl)}</b></td></tr><tr><td><b>Değirmen Trafo Sarfiyatı</b></td><td class="num">${window.formatTrNum(calc.degirmenElectric.kwh, 0)} kWh</td><td class="num">${window.formatTrTl(calc.degirmenElectric.activeTl)}</td><td class="num">${window.formatTrTl(calc.degirmenElectric.distributionTl)}</td><td class="num">${window.formatTrTl(calc.degirmenElectric.etvTl)}</td><td class="num">${window.formatTrTl(calc.degirmenElectric.vatTl)}</td><td class="num"><b>${window.formatTrTl(calc.degirmenElectric.grandTotalTl)}</b></td></tr><tr class="tot"><td>TOPLAM ELEKTRİK</td><td class="num">${window.formatTrNum(calc.totalElectric.kwh, 0)} kWh</td><td class="num">${window.formatTrTl(calc.totalElectric.activeTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.distributionTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.etvTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.vatTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.grandTotalTl)}</td></tr><tr><td><b>Kazan Dairesi Kargaz Tüketim</b></td><td class="num">${window.formatTrNum(calc.kazanGas.m3, 0)} m³</td><td class="num">${window.formatTrTl(calc.kazanGas.baseGasTl)}</td><td class="num">${window.formatTrTl(calc.kazanGas.otvTl)}</td><td class="num">-</td><td class="num">${window.formatTrTl(calc.kazanGas.vatTl)}</td><td class="num"><b>${window.formatTrTl(calc.kazanGas.grandTotalTl)}</b></td></tr><tr class="grand"><td colspan="5">GENEL FATURA TOPLAMI (KDV Hariç: ${window.formatTrTl(calc.grandSubTotalTl)} • KDV: ${window.formatTrTl(calc.grandVatTl)})</td><td colspan="2" class="num">${window.formatTrTl(calc.grandTotalTl)}</td></tr></tbody></table><p style="font-size:10px;color:#475569;"><b>Uygulanan Tarifeler:</b> Elektrik Aktif ${window.formatTrNum(rec.electricActiveRateTl, 4)} TL/kWh • Dağıtım ${window.formatTrNum(rec.electricDistributionRateTl, 4)} TL/kWh • ETV %${window.formatTrNum(rec.electricEtvPercent, 2)} • Elektrik KDV %${window.formatTrNum(rec.electricVatPercent, 1)} | Kargaz ${window.formatTrNum(rec.gasUnitRateTl, 4)} TL/m³ • ÖTV ${window.formatTrNum(rec.gasOtvPerM3Tl, 4)} TL/m³ • Gaz KDV %${window.formatTrNum(rec.gasVatPercent, 1)}</p>${rec.notes ? `<p style="font-size:10.5px;"><b>Not:</b> ${escapeHtml(rec.notes)}</p>` : ""}<p style="font-size:10px;color:#64748b;">Kaydeden Yetkili: ${escapeHtml(rec.updatedByName || "-")}</p></body></html>`);
+      const dailyHtml = (rec.dailyElectricRows && rec.dailyElectricRows.length > 0)
+        ? `<h3>GÜNLÜK ELEKTRİK SAYAÇ KAYITLARI (${rec.dailyElectricRows.length} SATIR)</h3>
+           <table><thead><tr><th>TARİH</th><th>TRAFO</th><th class="num">T1 (kWh)</th><th class="num">T2 (kWh)</th><th class="num">T3 (kWh)</th><th class="num">TOPLAM (kWh)</th><th class="num">Ri (kVArh / %)</th><th class="num">Rc (kVArh / %)</th><th class="num">TAHMİNİ TL</th></tr></thead><tbody>
+           ${rec.dailyElectricRows.map(r => {
+             const rc = window.computeElectricRowsBreakdown([r], 0, rec);
+             return `<tr><td>${escapeHtml(r.dateIso || "-")}</td><td>${r.trafo === "DEGIRMEN" ? "Değirmen" : "Makarna"}</td><td class="num">${window.formatTrNum(r.t1Kwh, 0)}</td><td class="num">${window.formatTrNum(r.t2Kwh, 0)}</td><td class="num">${window.formatTrNum(r.t3Kwh, 0)}</td><td class="num"><b>${window.formatTrNum(rc.kwh, 0)}</b></td><td class="num">${window.formatTrNum(r.riKvarh, 0)} (%${window.formatTrNum(rc.riRatioPct, 1)})</td><td class="num">${window.formatTrNum(r.rcKvarh, 0)} (%${window.formatTrNum(rc.rcRatioPct, 1)})</td><td class="num">${window.formatTrTl(rc.grandTotalTl)}</td></tr>`;
+           }).join("")}</tbody></table>`
+        : "";
+
+      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Kazan Dairesi Detaylı Enerji Faturası - ${escapeHtml(rec.periodLabel)}</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10.5px;color:#0f172a;}h2{background:#1e3a8a;color:#fff;padding:10px;text-align:center;margin:0 0 10px 0;}h3{color:#1e3a8a;margin:12px 0 6px 0;font-size:11.5px;}table{width:100%;border-collapse:collapse;margin-bottom:10px;}th,td{border:1px solid #334155;padding:5px 7px;}th{background:#1e3a8a;color:#fff;text-align:left;font-size:10px;}.num{text-align:right;font-variant-numeric:tabular-nums;}.tot{background:#f1f5f9;font-weight:700;}.warn{color:#b91c1c;font-weight:700;}.grand{background:#0f172a;color:#fbbf24;font-weight:700;font-size:12.5px;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Detaylı Fatura PDF / Yazdır</button></div><h2>TEKİNAK GIDA • KAZAN DAİRESİ DETAYLI ENERJİ FATURASI (${escapeHtml(rec.periodLabel)})</h2>
+      <h3>1. DETAYLI ELEKTRİK &amp; AY SONU DOĞALGAZ FATURA DÖKÜMÜ</h3>
+      <table><thead><tr><th>FATURA KALEMİ</th><th class="num">MİKTAR / ORAN</th><th class="num">BİRİM / DETAY</th><th class="num">TUTAR (TL)</th></tr></thead><tbody>
+      <tr><td>Elektrik T1 Gündüz Aktif</td><td class="num">${window.formatTrNum(calc.totalElectric.t1Kwh, 0)} kWh</td><td class="num">${window.formatTrNum(rec.electricT1RateTl, 4)} TL/kWh</td><td class="num">${window.formatTrTl(calc.totalElectric.t1Tl)}</td></tr>
+      <tr><td>Elektrik T2 Puant Aktif</td><td class="num">${window.formatTrNum(calc.totalElectric.t2Kwh, 0)} kWh</td><td class="num">${window.formatTrNum(rec.electricT2RateTl, 4)} TL/kWh</td><td class="num">${window.formatTrTl(calc.totalElectric.t2Tl)}</td></tr>
+      <tr><td>Elektrik T3 Gece Aktif</td><td class="num">${window.formatTrNum(calc.totalElectric.t3Kwh, 0)} kWh</td><td class="num">${window.formatTrNum(rec.electricT3RateTl, 4)} TL/kWh</td><td class="num">${window.formatTrTl(calc.totalElectric.t3Tl)}</td></tr>
+      <tr><td>Elektrik Dağıtım Bedeli</td><td class="num">${window.formatTrNum(calc.totalElectric.kwh, 0)} kWh</td><td class="num">${window.formatTrNum(rec.electricDistributionRateTl, 4)} TL/kWh</td><td class="num">${window.formatTrTl(calc.totalElectric.distributionTl)}</td></tr>
+      <tr class="${calc.totalElectric.riPenaltyTl > 0 ? 'warn' : ''}"><td>Endüktif Reaktif (Ri) — Sınır %${window.formatTrNum(rec.electricInductiveLimitPct, 0)}</td><td class="num">${window.formatTrNum(calc.totalElectric.riKvarh, 0)} kVArh (%${window.formatTrNum(calc.totalElectric.riRatioPct, 1)})</td><td class="num">${window.formatTrNum(rec.electricReactiveRateTl, 4)} TL/kVArh</td><td class="num">${window.formatTrTl(calc.totalElectric.riPenaltyTl)}</td></tr>
+      <tr class="${calc.totalElectric.rcPenaltyTl > 0 ? 'warn' : ''}"><td>Kapasitif Reaktif (Rc) — Sınır %${window.formatTrNum(rec.electricCapacitiveLimitPct, 0)}</td><td class="num">${window.formatTrNum(calc.totalElectric.rcKvarh, 0)} kVArh (%${window.formatTrNum(calc.totalElectric.rcRatioPct, 1)})</td><td class="num">${window.formatTrNum(rec.electricReactiveRateTl, 4)} TL/kVArh</td><td class="num">${window.formatTrTl(calc.totalElectric.rcPenaltyTl)}</td></tr>
+      <tr><td>Güç Bedeli + Sanayi ETV (%${window.formatTrNum(rec.electricEtvPercent, 1)})</td><td class="num">${window.formatTrNum(rec.electricPowerCapacityKw || 0, 0)} kW</td><td class="num">ETV: ${window.formatTrTl(calc.totalElectric.etvTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.powerFeeTl + calc.totalElectric.etvTl)}</td></tr>
+      <tr><td>Elektrik KDV (%${window.formatTrNum(rec.electricVatPercent, 0)})</td><td class="num">Matrah: ${window.formatTrTl(calc.totalElectric.subTotalTl)}</td><td class="num">Makarna: ${window.formatTrTl(calc.makarnaElectric.grandTotalTl)} | Değirmen: ${window.formatTrTl(calc.degirmenElectric.grandTotalTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.vatTl)}</td></tr>
+      <tr class="tot"><td>TOPLAM ELEKTRİK FATURASI (KDV DAHİL)</td><td class="num">${window.formatTrNum(calc.totalElectric.kwh, 0)} kWh</td><td class="num">Ort. ${window.formatTrNum(calc.totalElectric.avgUnitCostTl, 2)} TL/kWh</td><td class="num">${window.formatTrTl(calc.totalElectric.grandTotalTl)}</td></tr>
+      <tr><td>Doğalgaz (Kargaz) Ay Sonu Tüketim Bedeli (${escapeHtml(rec.gasInvoiceDateIso || "-")}${rec.gasInvoiceNo ? ` • No: ${escapeHtml(rec.gasInvoiceNo)}` : ""})</td><td class="num">${window.formatTrNum(calc.kazanGas.m3, 0)} m³ / ${window.formatTrNum(calc.kazanGas.correctedSm3, 0)} Sm³</td><td class="num">${window.formatTrNum(rec.gasUnitRateTl, 4)} TL/m³ (${window.formatTrNum(calc.kazanGas.energyKwh, 0)} kWh)</td><td class="num">${window.formatTrTl(calc.kazanGas.baseGasTl)}</td></tr>
+      <tr><td>Doğalgaz Dağıtım + ÖTV</td><td class="num">K=${window.formatTrNum(rec.gasCorrectionFactor || 1, 3)}</td><td class="num">Dağıtım: ${window.formatTrTl(calc.kazanGas.distributionTl)} | ÖTV: ${window.formatTrTl(calc.kazanGas.otvTl)}</td><td class="num">${window.formatTrTl(calc.kazanGas.distributionTl + calc.kazanGas.otvTl)}</td></tr>
+      <tr><td>Doğalgaz KDV (%${window.formatTrNum(rec.gasVatPercent, 0)})</td><td class="num">Matrah: ${window.formatTrTl(calc.kazanGas.subTotalTl)}</td><td class="num">Ort. ${window.formatTrNum(calc.kazanGas.avgUnitCostTl, 2)} TL/m³</td><td class="num">${window.formatTrTl(calc.kazanGas.vatTl)}</td></tr>
+      <tr class="tot"><td>TOPLAM AY SONU DOĞALGAZ FATURASI (KDV DAHİL)</td><td class="num">${window.formatTrNum(calc.kazanGas.m3, 0)} m³</td><td class="num">Sadece Ay Sonu Fatura</td><td class="num">${window.formatTrTl(calc.kazanGas.grandTotalTl)}</td></tr>
+      <tr class="grand"><td colspan="3">GENEL ENERJİ FATURA TOPLAMI (KDV Hariç: ${window.formatTrTl(calc.grandSubTotalTl)} • KDV: ${window.formatTrTl(calc.grandVatTl)})</td><td class="num">${window.formatTrTl(calc.grandTotalTl)}</td></tr>
+      </tbody></table>${dailyHtml}${rec.notes ? `<p style="font-size:10px;"><b>Not:</b> ${escapeHtml(rec.notes)}</p>` : ""}<p style="font-size:9.5px;color:#64748b;">Kaydeden Yetkili: ${escapeHtml(rec.updatedByName || "-")}</p></body></html>`);
       w.document.close();
     };
 
@@ -19080,10 +19409,15 @@
       const rec = window.getActiveBoilerBillRecord();
       const calc = window.calculateBoilerEnergyBill(rec);
       const showTariffs = !!window.boilerBillUiState.showTariffs;
+      const selectedTrafo = window.boilerBillUiState.selectedTrafo || "MAKARNA";
+      const selCalc = selectedTrafo === "DEGIRMEN" ? calc.degirmenElectric : calc.makarnaElectric;
       const disabledAttr = canEdit ? "" : "disabled readonly";
       const inputCls = canEdit
         ? "w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-extrabold text-slate-900 bg-white focus:ring-2 focus:ring-[#1E3A8A] outline-none"
         : "w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-extrabold text-slate-500 bg-slate-100 cursor-not-allowed";
+      const cellInputCls = canEdit
+        ? "w-full min-w-[76px] border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-extrabold text-slate-900 bg-white focus:ring-2 focus:ring-[#1E3A8A] outline-none text-right tabular-nums"
+        : "w-full min-w-[76px] border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 bg-slate-100 cursor-not-allowed text-right tabular-nums";
 
       const periodsMap = new Map();
       periodsMap.set("2026-11", "30.11.2026 Dönemi");
@@ -19100,6 +19434,66 @@
         </button>
       `).join("");
 
+      const allRows = Array.isArray(rec.dailyElectricRows) ? rec.dailyElectricRows : [];
+      const makCount = allRows.filter(r => r.trafo === "MAKARNA").length;
+      const degCount = allRows.filter(r => r.trafo === "DEGIRMEN").length;
+      const trafoRows = allRows.filter(r => r.trafo === selectedTrafo);
+      const riLim = Number(rec.electricInductiveLimitPct || 20);
+      const rcLim = Number(rec.electricCapacitiveLimitPct || 15);
+
+      const dailyTableRowsHtml = trafoRows.map((row, idx) => {
+        const rc = window.computeElectricRowsBreakdown([row], 0, rec);
+        const riOver = rc.kwh > 0 && rc.riRatioPct > riLim;
+        const rcOver = rc.kwh > 0 && rc.rcRatioPct > rcLim;
+        return `
+          <tr class="border-b border-slate-200 hover:bg-blue-50/40 ${(riOver || rcOver) ? 'bg-rose-50/50' : ''}">
+            <td class="px-2 py-2 text-center font-extrabold text-slate-500 text-xs">${idx + 1}</td>
+            <td class="px-2 py-2">
+              <input type="date" value="${escapeHtml(row.dateIso || "")}" ${disabledAttr}
+                oninput="onBoilerDailyCellInput('${escapeJsSingle(row.id)}', 'dateIso', this.value)"
+                class="${canEdit ? 'border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-900 bg-white focus:ring-2 focus:ring-[#1E3A8A] outline-none' : 'border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 bg-slate-100'}">
+            </td>
+            <td class="px-2 py-2">
+              <input type="number" step="any" min="0" value="${row.t1Kwh || ""}" placeholder="0" ${disabledAttr}
+                oninput="onBoilerDailyCellInput('${escapeJsSingle(row.id)}', 't1Kwh', this.value)" class="${cellInputCls}">
+            </td>
+            <td class="px-2 py-2">
+              <input type="number" step="any" min="0" value="${row.t2Kwh || ""}" placeholder="0" ${disabledAttr}
+                oninput="onBoilerDailyCellInput('${escapeJsSingle(row.id)}', 't2Kwh', this.value)" class="${cellInputCls}">
+            </td>
+            <td class="px-2 py-2">
+              <input type="number" step="any" min="0" value="${row.t3Kwh || ""}" placeholder="0" ${disabledAttr}
+                oninput="onBoilerDailyCellInput('${escapeJsSingle(row.id)}', 't3Kwh', this.value)" class="${cellInputCls}">
+            </td>
+            <td class="px-2 py-2 text-right font-extrabold text-[#1E3A8A] text-xs whitespace-nowrap tabular-nums" id="bbRowTot_${escapeHtml(row.id)}">
+              ${window.formatTrNum(rc.kwh, 0)} kWh
+            </td>
+            <td class="px-2 py-2">
+              <input type="number" step="any" min="0" value="${row.riKvarh || ""}" placeholder="0" ${disabledAttr}
+                oninput="onBoilerDailyCellInput('${escapeJsSingle(row.id)}', 'riKvarh', this.value)" class="${cellInputCls}">
+              <div class="text-right">
+                <span id="bbRowRiPct_${escapeHtml(row.id)}" class="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] ${riOver ? 'font-extrabold bg-rose-600 text-white' : 'font-bold bg-sky-100 text-sky-800'}">%${window.formatTrNum(rc.riRatioPct, 1)}</span>
+              </div>
+            </td>
+            <td class="px-2 py-2">
+              <input type="number" step="any" min="0" value="${row.rcKvarh || ""}" placeholder="0" ${disabledAttr}
+                oninput="onBoilerDailyCellInput('${escapeJsSingle(row.id)}', 'rcKvarh', this.value)" class="${cellInputCls}">
+              <div class="text-right">
+                <span id="bbRowRcPct_${escapeHtml(row.id)}" class="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] ${rcOver ? 'font-extrabold bg-rose-600 text-white' : 'font-bold bg-violet-100 text-violet-800'}">%${window.formatTrNum(rc.rcRatioPct, 1)}</span>
+              </div>
+            </td>
+            <td class="px-2 py-2 text-right font-extrabold text-emerald-700 text-xs whitespace-nowrap tabular-nums" id="bbRowTl_${escapeHtml(row.id)}">
+              ${window.formatTrTl(rc.grandTotalTl)}
+            </td>
+            ${canEdit ? `
+              <td class="px-2 py-2 text-center">
+                <button type="button" onclick="deleteBoilerDailyElectricRow('${escapeJsSingle(row.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold" title="Günü Sil">Sil</button>
+              </td>
+            ` : ""}
+          </tr>
+        `;
+      }).join("");
+
       container.innerHTML = `
         <div class="space-y-4">
           ${!canEdit ? `
@@ -19107,7 +19501,7 @@
               <span class="text-xl">🔒</span>
               <div class="text-xs text-rose-900">
                 <div class="font-extrabold text-sm">Yalnızca Yetkilendirilmiş Personel Veri Girebilir</div>
-                <p class="mt-0.5 text-rose-800">Kazan Dairesi enerji sarfiyatı ve otomatik TL fatura tutarlarını yalnızca Yönetici veya <b>Kazan Enerji &amp; Fatura</b> düzenleme yetkisi verilmiş personel değiştirebilir. Şu an salt okunur moddasınız.</p>
+                <p class="mt-0.5 text-rose-800">Kazan Dairesi günlük elektrik ve ay sonu doğalgaz fatura verilerini yalnızca Yönetici veya <b>Kazan Enerji &amp; Fatura</b> yetkisi verilmiş personel değiştirebilir.</p>
               </div>
             </div>
           ` : ""}
@@ -19116,18 +19510,18 @@
           <div class="bg-white rounded-2xl border border-slate-200 custom-shadow p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm sm:text-base font-extrabold text-[#1E3A8A]">🔥 KAZAN DAİRESİ • ENERJİ SARFİYATI &amp; OTOMATİK TL FATURA</h3>
+                <h3 class="text-sm sm:text-base font-extrabold text-[#1E3A8A]">🔥 KAZAN DAİRESİ • GÜNLÜK ELEKTRİK &amp; AY SONU DOĞALGAZ DETAYLI FATURA</h3>
                 <p class="text-[11px] text-slate-500">
-                  Makarna Trafo (kWh), Değirmen Trafo (kWh) ve Kazan Dairesi Kargaz (m³) verileri anlık olarak sanayi tarifesiyle TL faturaya dönüştürülür.
+                  Elektrik günlük T1 / T2 / T3 / Ri / Rc tablosu, Doğalgaz (Kargaz) sadece ay sonu fatura girişi ve detaylı TL fatura dökümü.
                   ${rec.updatedByName ? ` • Son Kayıt: <b>${escapeHtml(rec.updatedByName)}</b>` : ""}
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="toggleBoilerTariffPanel()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold transition">
-                  ⚙️ Birim Tarifeler ${showTariffs ? '▴' : '▾'}
+                  ⚙️ Detaylı Tarifeler ${showTariffs ? '▴' : '▾'}
                 </button>
                 <button type="button" onclick="printBoilerEnergyBillInvoice()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-                  🖨️ Fatura PDF
+                  🖨️ Detaylı Fatura PDF
                 </button>
                 ${canEdit ? `
                   <button type="button" id="btnBoilerBillSave" onclick="saveBoilerEnergyBill()" class="px-4 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-sm transition">
@@ -19144,17 +19538,17 @@
             </div>
           </div>
 
-          <!-- Executive Özet Kartı (KDV Dahil Genel Toplam TL) -->
+          <!-- Executive Özet Kartı -->
           <div class="bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#0F172A] text-white rounded-2xl p-5 shadow-lg space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">OTOMATİK HESAPLANAN TOPLAM ENERJİ FATURASI (${escapeHtml(rec.periodLabel)})</div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">TOPLAM ENERJİ FATURASI (${escapeHtml(rec.periodLabel)})</div>
                 <div id="bbGrandTotalTl" class="text-2xl sm:text-4xl font-black text-amber-300 mt-1 tabular-nums">${window.formatTrTl(calc.grandTotalTl)}</div>
-                <div class="text-[11px] text-blue-200 mt-1">KDV Dahil Genel Toplam</div>
+                <div class="text-[11px] text-blue-200 mt-1">KDV Dahil Genel Toplam (Elektrik + Ay Sonu Doğalgaz)</div>
               </div>
               <div class="grid grid-cols-2 gap-2.5 text-right">
                 <div class="bg-white/10 rounded-xl px-3.5 py-2 border border-white/15">
-                  <div class="text-[10px] text-blue-200 font-semibold">KDV HARİÇ ARA TOPLAM</div>
+                  <div class="text-[10px] text-blue-200 font-semibold">KDV HARİÇ MATRAH</div>
                   <div id="bbGrandSubTotalTl" class="text-sm sm:text-base font-extrabold text-white tabular-nums">${window.formatTrTl(calc.grandSubTotalTl)}</div>
                 </div>
                 <div class="bg-white/10 rounded-xl px-3.5 py-2 border border-white/15">
@@ -19163,126 +19557,282 @@
                 </div>
               </div>
             </div>
+
+            <div id="bbReactivePenaltyBanner" class="${calc.totalElectric.reactivePenaltyTl > 0 ? '' : 'hidden'} bg-rose-900/80 border border-rose-400 rounded-xl px-3.5 py-2 text-xs font-bold text-rose-100">
+              <span id="bbReactivePenaltyText">⚠️ Reaktif Sınır Aşımı Ceza Tutarı: ${window.formatTrTl(calc.totalElectric.reactivePenaltyTl)} (Ri: %${window.formatTrNum(calc.totalElectric.riRatioPct, 1)} • Rc: %${window.formatTrNum(calc.totalElectric.rcRatioPct, 1)})</span>
+            </div>
+
             <div class="space-y-1.5 pt-1">
               <div class="w-full h-3 bg-orange-500/80 rounded-full overflow-hidden flex">
                 <div id="bbElectricShareBar" class="h-full bg-amber-300 transition-all duration-300" style="width:${Math.max(0, Math.min(100, calc.electricSharePct)).toFixed(1)}%"></div>
               </div>
               <div id="bbShareLegend" class="text-[11px] font-bold text-blue-100">
-                ⚡ Elektrik: %${window.formatTrNum(calc.electricSharePct, 1)} (${window.formatTrTl(calc.totalElectric.grandTotalTl)})  •  🔥 Kargaz: %${window.formatTrNum(calc.gasSharePct, 1)} (${window.formatTrTl(calc.kazanGas.grandTotalTl)})
+                ⚡ Elektrik: %${window.formatTrNum(calc.electricSharePct, 1)} (${window.formatTrTl(calc.totalElectric.grandTotalTl)})  •  🔥 Doğalgaz: %${window.formatTrNum(calc.gasSharePct, 1)} (${window.formatTrTl(calc.kazanGas.grandTotalTl)})
               </div>
             </div>
           </div>
 
-          <!-- 3 Ana Tüketim & Fatura Kartı -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <!-- Makarna Trafo -->
-            <div class="bg-white rounded-2xl border-2 border-blue-200 custom-shadow p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-[#1E3A8A]">⚡ MAKARNA TRAFO SARFİYAT</span>
-                <span class="px-2 py-0.5 rounded-md bg-blue-50 text-[#1E3A8A] text-[10px] font-extrabold">kWh</span>
+          <!-- BÖLÜM 1: ELEKTRİK — GÜNLÜK SAYAÇ TABLOSU (T1, T2, T3, Ri, Rc) -->
+          <div class="bg-white rounded-2xl border-2 border-blue-200 custom-shadow p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-extrabold text-[#1E3A8A]">⚡ ELEKTRİK — GÜNLÜK SAYAÇ TABLOSU (T1 / T2 / T3 / Ri / Rc)</h4>
+                <p class="text-[11px] text-slate-500">T1 (Gündüz), T2 (Puant), T3 (Gece) aktif kWh ile Ri (Endüktif, sınır %${window.formatTrNum(riLim, 0)}) ve Rc (Kapasitif, sınır %${window.formatTrNum(rcLim, 0)}) değerlerini günlük girebilirsiniz.</p>
               </div>
-              <input type="number" step="any" min="0" value="${Number(rec.makarnaTrafoKwh || 0)}" ${disabledAttr}
-                oninput="onBoilerBillInputChange('makarnaTrafoKwh', this.value)" class="${inputCls}">
-              <div class="bg-blue-50/70 rounded-xl p-3 border border-blue-100">
-                <div class="text-[10px] font-bold text-slate-500 uppercase">Otomatik Fatura Tutarı (KDV Dahil)</div>
-                <div id="bbMakarnaTotalTl" class="text-lg font-black text-[#1E3A8A] tabular-nums">${window.formatTrTl(calc.makarnaElectric.grandTotalTl)}</div>
-                <div id="bbMakarnaSubMeta" class="text-[10px] text-slate-600 mt-1 leading-relaxed">
-                  Aktif: ${window.formatTrTl(calc.makarnaElectric.activeTl)} • Dağıtım: ${window.formatTrTl(calc.makarnaElectric.distributionTl)} • ETV: ${window.formatTrTl(calc.makarnaElectric.etvTl)} • KDV: ${window.formatTrTl(calc.makarnaElectric.vatTl)}
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                  <button type="button" onclick="setBoilerElectricTrafoTab('MAKARNA')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${selectedTrafo === 'MAKARNA' ? 'bg-[#1E3A8A] text-amber-300 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                    ⚡ Makarna Trafo (${makCount} gün)
+                  </button>
+                  <button type="button" onclick="setBoilerElectricTrafoTab('DEGIRMEN')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${selectedTrafo === 'DEGIRMEN' ? 'bg-[#1E3A8A] text-amber-300 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                    ⚡ Değirmen Trafo (${degCount} gün)
+                  </button>
                 </div>
+                ${canEdit ? `
+                  <button type="button" onclick="addBoilerDailyElectricRow()" class="px-3.5 py-1.5 rounded-xl bg-[#1E3A8A] hover:bg-blue-900 text-amber-300 text-xs font-extrabold shadow-sm transition">
+                    + Gün Ekle
+                  </button>
+                ` : ""}
               </div>
             </div>
 
-            <!-- Değirmen Trafo -->
-            <div class="bg-white rounded-2xl border-2 border-indigo-200 custom-shadow p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-indigo-900">⚡ DEĞİRMEN TRAFO SARFİYAT</span>
-                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 text-[10px] font-extrabold">kWh</span>
-              </div>
-              <input type="number" step="any" min="0" value="${Number(rec.degirmenTrafoKwh || 0)}" ${disabledAttr}
-                oninput="onBoilerBillInputChange('degirmenTrafoKwh', this.value)" class="${inputCls}">
-              <div class="bg-indigo-50/70 rounded-xl p-3 border border-indigo-100">
-                <div class="text-[10px] font-bold text-slate-500 uppercase">Otomatik Fatura Tutarı (KDV Dahil)</div>
-                <div id="bbDegirmenTotalTl" class="text-lg font-black text-indigo-900 tabular-nums">${window.formatTrTl(calc.degirmenElectric.grandTotalTl)}</div>
-                <div id="bbDegirmenSubMeta" class="text-[10px] text-slate-600 mt-1 leading-relaxed">
-                  Aktif: ${window.formatTrTl(calc.degirmenElectric.activeTl)} • Dağıtım: ${window.formatTrTl(calc.degirmenElectric.distributionTl)} • ETV: ${window.formatTrTl(calc.degirmenElectric.etvTl)} • KDV: ${window.formatTrTl(calc.degirmenElectric.vatTl)}
+            ${trafoRows.length === 0 ? `
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs text-slate-600">
+                    <b>${selectedTrafo === "DEGIRMEN" ? "Değirmen Trafo" : "Makarna Trafo"}</b> için henüz günlük satır eklenmedi. Günlük T1/T2/T3/Ri/Rc takibi başlatmak için <b>+ Gün Ekle</b> butonuna basın veya geçici olarak dönem toplam kWh değerini kullanın:
+                  </div>
                 </div>
+                <div class="max-w-sm">
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">${selectedTrafo === "DEGIRMEN" ? "Değirmen Trafo Aylık Toplam (kWh)" : "Makarna Trafo Aylık Toplam (kWh)"}</label>
+                  <input type="number" step="any" min="0" value="${Number(selectedTrafo === 'DEGIRMEN' ? rec.degirmenTrafoKwh : rec.makarnaTrafoKwh) || 0}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('${selectedTrafo === 'DEGIRMEN' ? 'degirmenTrafoKwh' : 'makarnaTrafoKwh'}', this.value)" class="${inputCls}">
+                </div>
+              </div>
+            ` : `
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-[#1E3A8A] text-amber-300 text-[11px] uppercase">
+                      <th class="px-2 py-2.5 text-center">#</th>
+                      <th class="px-2 py-2.5">Tarih</th>
+                      <th class="px-2 py-2.5 text-right">T1 Gündüz (kWh)</th>
+                      <th class="px-2 py-2.5 text-right">T2 Puant (kWh)</th>
+                      <th class="px-2 py-2.5 text-right">T3 Gece (kWh)</th>
+                      <th class="px-2 py-2.5 text-right">Toplam Aktif</th>
+                      <th class="px-2 py-2.5 text-right">Ri Endüktif (kVArh)</th>
+                      <th class="px-2 py-2.5 text-right">Rc Kapasitif (kVArh)</th>
+                      <th class="px-2 py-2.5 text-right">Tahmini TL</th>
+                      ${canEdit ? `<th class="px-2 py-2.5 text-center">İşlem</th>` : ""}
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white">
+                    ${dailyTableRowsHtml}
+                  </tbody>
+                  <tfoot>
+                    <tr class="bg-blue-50 font-extrabold text-xs text-[#1E3A8A] border-t-2 border-blue-200">
+                      <td colspan="2" class="px-2 py-2.5">${selectedTrafo === "DEGIRMEN" ? "DEĞİRMEN TRAFO TOPLAM" : "MAKARNA TRAFO TOPLAM"}</td>
+                      <td class="px-2 py-2.5 text-right tabular-nums" id="bbFootT1">${window.formatTrNum(selCalc.t1Kwh, 0)}</td>
+                      <td class="px-2 py-2.5 text-right tabular-nums" id="bbFootT2">${window.formatTrNum(selCalc.t2Kwh, 0)}</td>
+                      <td class="px-2 py-2.5 text-right tabular-nums" id="bbFootT3">${window.formatTrNum(selCalc.t3Kwh, 0)}</td>
+                      <td class="px-2 py-2.5 text-right tabular-nums" id="bbFootActive">${window.formatTrNum(selCalc.kwh, 0)} kWh</td>
+                      <td class="px-2 py-2.5 text-right tabular-nums" id="bbFootRi">${window.formatTrNum(selCalc.riKvarh, 0)} (%${window.formatTrNum(selCalc.riRatioPct, 1)})</td>
+                      <td class="px-2 py-2.5 text-right tabular-nums" id="bbFootRc">${window.formatTrNum(selCalc.rcKvarh, 0)} (%${window.formatTrNum(selCalc.rcRatioPct, 1)})</td>
+                      <td class="px-2 py-2.5 text-right tabular-nums" id="bbFootTl">${window.formatTrTl(selCalc.grandTotalTl)}</td>
+                      ${canEdit ? `<td></td>` : ""}
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            `}
+          </div>
+
+          <!-- BÖLÜM 2: DOĞALGAZ (KARGAZ) — SADECE AY SONU FATURASI -->
+          <div class="bg-white rounded-2xl border-2 border-orange-200 custom-shadow p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-extrabold text-orange-900">🔥 DOĞALGAZ (KARGAZ) — AY SONU FATURASI</h4>
+                <p class="text-[11px] text-slate-500">Doğalgaz için günlük giriş yapılmaz; yalnızca ay sonlarında gelen fatura/sayaç toplamı tek seferde işlenir.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-orange-100 border border-orange-300 text-orange-900 text-[11px] font-black uppercase tracking-wide">
+                📅 Sadece Ay Sonu Girişi
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Ay Sonu Fatura Tarihi</label>
+                <input type="date" value="${escapeHtml(rec.gasInvoiceDateIso || "")}" ${disabledAttr}
+                  oninput="onBoilerBillInputChange('gasInvoiceDateIso', this.value, true)" class="${inputCls}">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Fatura / Sayaç No</label>
+                <input type="text" value="${escapeHtml(rec.gasInvoiceNo || "")}" placeholder="Opsiyonel" ${disabledAttr}
+                  oninput="onBoilerBillInputChange('gasInvoiceNo', this.value, true)" class="${inputCls}">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Ay Sonu Tüketim (m³)</label>
+                <input type="number" step="any" min="0" value="${Number(rec.kazanKargazM3 || 0)}" ${disabledAttr}
+                  oninput="onBoilerBillInputChange('kazanKargazM3', this.value)" class="${inputCls}">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Düzeltme Katsayısı (K)</label>
+                <input type="number" step="0.0001" min="0.1" value="${Number(rec.gasCorrectionFactor || 1.0)}" ${disabledAttr}
+                  oninput="onBoilerBillInputChange('gasCorrectionFactor', this.value)" class="${inputCls}">
               </div>
             </div>
 
-            <!-- Kazan Dairesi Kargaz -->
-            <div class="bg-white rounded-2xl border-2 border-orange-200 custom-shadow p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-orange-900">🔥 KAZAN DAİRESİ KARGAZ TÜKETİM</span>
-                <span class="px-2 py-0.5 rounded-md bg-orange-50 text-orange-800 text-[10px] font-extrabold">m³</span>
-              </div>
-              <input type="number" step="any" min="0" value="${Number(rec.kazanKargazM3 || 0)}" ${disabledAttr}
-                oninput="onBoilerBillInputChange('kazanKargazM3', this.value)" class="${inputCls}">
-              <div class="bg-orange-50/70 rounded-xl p-3 border border-orange-100">
-                <div class="text-[10px] font-bold text-slate-500 uppercase">Otomatik Fatura Tutarı (KDV Dahil)</div>
-                <div id="bbKazanGasTotalTl" class="text-lg font-black text-orange-800 tabular-nums">${window.formatTrTl(calc.kazanGas.grandTotalTl)}</div>
-                <div id="bbKazanGasSubMeta" class="text-[10px] text-slate-600 mt-1 leading-relaxed">
-                  Gaz Bedeli: ${window.formatTrTl(calc.kazanGas.baseGasTl)} • ÖTV: ${window.formatTrTl(calc.kazanGas.otvTl)} • KDV: ${window.formatTrTl(calc.kazanGas.vatTl)}
+            <div class="bg-orange-50/80 rounded-xl p-3.5 border border-orange-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="text-[11px] font-extrabold text-orange-900 uppercase">Ay Sonu Kargaz Fatura Özeti (KDV Dahil)</div>
+                <div class="text-xs font-bold text-orange-800">
+                  Düzeltilmiş Hacim: <span id="bbGasSm3">${window.formatTrNum(calc.kazanGas.correctedSm3, 0)} Sm³</span> • Enerji Eşdeğeri: <span id="bbGasKwh">${window.formatTrNum(calc.kazanGas.energyKwh, 0)} kWh</span>
+                </div>
+                <div id="bbKazanGasSubMeta" class="text-[11px] text-slate-600">
+                  Gaz Bedeli: ${window.formatTrTl(calc.kazanGas.baseGasTl)} • Dağıtım: ${window.formatTrTl(calc.kazanGas.distributionTl)} • ÖTV: ${window.formatTrTl(calc.kazanGas.otvTl)} • KDV: ${window.formatTrTl(calc.kazanGas.vatTl)} • Ort: ${window.formatTrNum(calc.kazanGas.avgUnitCostTl, 2)} ₺/m³
                 </div>
               </div>
+              <div id="bbKazanGasTotalTl" class="text-xl sm:text-2xl font-black text-orange-800 tabular-nums">${window.formatTrTl(calc.kazanGas.grandTotalTl)}</div>
             </div>
           </div>
 
-          <!-- Toplam Elektrik Şeridi -->
-          <div class="bg-blue-50 border border-blue-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="font-extrabold text-[#1E3A8A]">⚡ TOPLAM ELEKTRİK (Makarna + Değirmen Trafo): <span id="bbTotalElectricKwh" class="text-slate-900">${window.formatTrNum(calc.totalElectric.kwh, 0)} kWh</span></div>
-            <div id="bbTotalElectricTl" class="text-sm sm:text-base font-black text-[#1E3A8A] tabular-nums">${window.formatTrTl(calc.totalElectric.grandTotalTl)}</div>
-          </div>
-
-          <!-- Genişletilebilir Sanayi Birim Tarife Ayarları -->
+          <!-- BÖLÜM 3: DETAYLI TARİFE, REAKTİF & VERGİ AYARLARI -->
           ${showTariffs ? `
-            <div class="bg-white rounded-2xl border border-indigo-200 custom-shadow p-4 space-y-3">
-              <div class="font-extrabold text-xs sm:text-sm text-indigo-950">⚙️ SANAYİ ELEKTRİK &amp; KARGAZ BİRİM TARİFE AYARLARI (TL)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-white rounded-2xl border-2 border-indigo-200 custom-shadow p-4 space-y-3">
+              <div class="font-extrabold text-xs sm:text-sm text-indigo-950">⚙️ DETAYLI ÇOK ZAMANLI ELEKTRİK, REAKTİF &amp; DOĞALGAZ TARİFE AYARLARI (TL)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
                 <div>
-                  <label class="block font-bold text-slate-600 mb-1">Elektrik Aktif Birim (TL/kWh)</label>
-                  <input type="number" step="0.0001" min="0" value="${Number(rec.electricActiveRateTl || 0)}" ${disabledAttr}
-                    oninput="onBoilerBillInputChange('electricActiveRateTl', this.value)" class="${inputCls}">
+                  <label class="block font-bold text-slate-600 mb-1">T1 Gündüz (TL/kWh)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.electricT1RateTl ?? 3.45)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('electricT1RateTl', this.value)" class="${inputCls}">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-600 mb-1">Elektrik Dağıtım (TL/kWh)</label>
-                  <input type="number" step="0.0001" min="0" value="${Number(rec.electricDistributionRateTl || 0)}" ${disabledAttr}
+                  <label class="block font-bold text-slate-600 mb-1">T2 Puant (TL/kWh)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.electricT2RateTl ?? 5.15)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('electricT2RateTl', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">T3 Gece (TL/kWh)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.electricT3RateTl ?? 2.25)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('electricT3RateTl', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Dağıtım (TL/kWh)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.electricDistributionRateTl ?? 0.80)}" ${disabledAttr}
                     oninput="onBoilerBillInputChange('electricDistributionRateTl', this.value)" class="${inputCls}">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-600 mb-1">Belediye ETV (%)</label>
-                  <input type="number" step="0.1" min="0" value="${Number(rec.electricEtvPercent || 0)}" ${disabledAttr}
+                  <label class="block font-bold text-slate-600 mb-1">Reaktif Ceza (TL/kVArh)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.electricReactiveRateTl ?? 2.15)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('electricReactiveRateTl', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Ri / Rc Sınır (%)</label>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <input type="number" step="0.5" min="1" value="${Number(rec.electricInductiveLimitPct ?? 20)}" title="Ri Endüktif Sınırı %" ${disabledAttr}
+                      oninput="onBoilerBillInputChange('electricInductiveLimitPct', this.value)" class="${inputCls}">
+                    <input type="number" step="0.5" min="1" value="${Number(rec.electricCapacitiveLimitPct ?? 15)}" title="Rc Kapasitif Sınırı %" ${disabledAttr}
+                      oninput="onBoilerBillInputChange('electricCapacitiveLimitPct', this.value)" class="${inputCls}">
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Sözleşme Gücü (kW)</label>
+                  <input type="number" step="any" min="0" value="${Number(rec.electricPowerCapacityKw || 0)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('electricPowerCapacityKw', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Güç Bedeli (TL/kW)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.electricPowerRateTl || 0)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('electricPowerRateTl', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Sanayi ETV (%)</label>
+                  <input type="number" step="0.1" min="0" value="${Number(rec.electricEtvPercent ?? 1.0)}" ${disabledAttr}
                     oninput="onBoilerBillInputChange('electricEtvPercent', this.value)" class="${inputCls}">
                 </div>
                 <div>
                   <label class="block font-bold text-slate-600 mb-1">Elektrik KDV (%)</label>
-                  <input type="number" step="0.1" min="0" value="${Number(rec.electricVatPercent || 0)}" ${disabledAttr}
+                  <input type="number" step="0.1" min="0" value="${Number(rec.electricVatPercent ?? 20.0)}" ${disabledAttr}
                     oninput="onBoilerBillInputChange('electricVatPercent', this.value)" class="${inputCls}">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-600 mb-1">Kargaz Birim Fiyat (TL/m³)</label>
-                  <input type="number" step="0.0001" min="0" value="${Number(rec.gasUnitRateTl || 0)}" ${disabledAttr}
+                  <label class="block font-bold text-orange-800 mb-1">Kargaz Birim (TL/m³)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.gasUnitRateTl ?? 14.50)}" ${disabledAttr}
                     oninput="onBoilerBillInputChange('gasUnitRateTl', this.value)" class="${inputCls}">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-600 mb-1">Kargaz ÖTV (TL/m³)</label>
-                  <input type="number" step="0.0001" min="0" value="${Number(rec.gasOtvPerM3Tl || 0)}" ${disabledAttr}
+                  <label class="block font-bold text-orange-800 mb-1">Kargaz Dağıtım (TL/m³)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.gasDistributionRateTl || 0)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('gasDistributionRateTl', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-orange-800 mb-1">Kargaz ÖTV (TL/m³)</label>
+                  <input type="number" step="0.0001" min="0" value="${Number(rec.gasOtvPerM3Tl ?? 0.0747)}" ${disabledAttr}
                     oninput="onBoilerBillInputChange('gasOtvPerM3Tl', this.value)" class="${inputCls}">
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-600 mb-1">Kargaz KDV (%)</label>
-                  <input type="number" step="0.1" min="0" value="${Number(rec.gasVatPercent || 0)}" ${disabledAttr}
+                  <label class="block font-bold text-orange-800 mb-1">Kargaz KDV (%)</label>
+                  <input type="number" step="0.1" min="0" value="${Number(rec.gasVatPercent ?? 20.0)}" ${disabledAttr}
                     oninput="onBoilerBillInputChange('gasVatPercent', this.value)" class="${inputCls}">
+                </div>
+                <div>
+                  <label class="block font-bold text-orange-800 mb-1">Üst Isıl Değer (kWh/m³)</label>
+                  <input type="number" step="0.01" min="1" value="${Number(rec.gasCalorificKwhPerM3 ?? 10.64)}" ${disabledAttr}
+                    oninput="onBoilerBillInputChange('gasCalorificKwhPerM3', this.value)" class="${inputCls}">
                 </div>
               </div>
             </div>
           ` : ""}
+
+          <!-- BÖLÜM 4: DETAYLI FATURA HESAPLAMA DÖKÜM TABLOSU -->
+          <div class="bg-white rounded-2xl border border-slate-200 custom-shadow p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-extrabold text-[#1E3A8A]">🧾 DETAYLI FATURA HESAPLAMA DÖKÜMÜ</h4>
+              <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1E3A8A]">Makarna Trafo: <b id="bbMakarnaTotalTl">${window.formatTrTl(calc.makarnaElectric.grandTotalTl)}</b></span>
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-900">Değirmen Trafo: <b id="bbDegirmenTotalTl">${window.formatTrTl(calc.degirmenElectric.grandTotalTl)}</b></span>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-800 text-amber-300 text-[11px] uppercase">
+                    <th class="px-3 py-2 text-left">Fatura Kalemi</th>
+                    <th class="px-3 py-2 text-right">Tüketim / Oran</th>
+                    <th class="px-3 py-2 text-right">Tutar (TL)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="px-3 py-2 font-semibold text-slate-700">⚡ Elektrik — T1 Gündüz Aktif</td><td class="px-3 py-2 text-right tabular-nums" id="bbDetT1Qty">${window.formatTrNum(calc.totalElectric.t1Kwh, 0)} kWh</td><td class="px-3 py-2 text-right font-bold tabular-nums" id="bbDetT1Tl">${window.formatTrTl(calc.totalElectric.t1Tl)}</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold text-slate-700">⚡ Elektrik — T2 Puant Aktif</td><td class="px-3 py-2 text-right tabular-nums" id="bbDetT2Qty">${window.formatTrNum(calc.totalElectric.t2Kwh, 0)} kWh</td><td class="px-3 py-2 text-right font-bold tabular-nums" id="bbDetT2Tl">${window.formatTrTl(calc.totalElectric.t2Tl)}</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold text-slate-700">⚡ Elektrik — T3 Gece Aktif</td><td class="px-3 py-2 text-right tabular-nums" id="bbDetT3Qty">${window.formatTrNum(calc.totalElectric.t3Kwh, 0)} kWh</td><td class="px-3 py-2 text-right font-bold tabular-nums" id="bbDetT3Tl">${window.formatTrTl(calc.totalElectric.t3Tl)}</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold text-slate-700">Elektrik Dağıtım Bedeli</td><td class="px-3 py-2 text-right tabular-nums" id="bbDetDistQty">${window.formatTrNum(calc.totalElectric.kwh, 0)} kWh</td><td class="px-3 py-2 text-right font-bold tabular-nums" id="bbDetDistTl">${window.formatTrTl(calc.totalElectric.distributionTl)}</td></tr>
+                  <tr class="${calc.totalElectric.riPenaltyTl > 0 ? 'bg-rose-50 text-rose-800' : ''}"><td class="px-3 py-2 font-semibold">Endüktif Reaktif (Ri) — EPDK Sınır %${window.formatTrNum(riLim, 0)}</td><td class="px-3 py-2 text-right tabular-nums" id="bbDetRiQty">${window.formatTrNum(calc.totalElectric.riKvarh, 0)} kVArh (%${window.formatTrNum(calc.totalElectric.riRatioPct, 1)})</td><td class="px-3 py-2 text-right font-extrabold tabular-nums" id="bbDetRiTl">${calc.totalElectric.riPenaltyTl > 0 ? window.formatTrTl(calc.totalElectric.riPenaltyTl) : "Sınır İçi (0,00 ₺)"}</td></tr>
+                  <tr class="${calc.totalElectric.rcPenaltyTl > 0 ? 'bg-rose-50 text-rose-800' : ''}"><td class="px-3 py-2 font-semibold">Kapasitif Reaktif (Rc) — EPDK Sınır %${window.formatTrNum(rcLim, 0)}</td><td class="px-3 py-2 text-right tabular-nums" id="bbDetRcQty">${window.formatTrNum(calc.totalElectric.rcKvarh, 0)} kVArh (%${window.formatTrNum(calc.totalElectric.rcRatioPct, 1)})</td><td class="px-3 py-2 text-right font-extrabold tabular-nums" id="bbDetRcTl">${calc.totalElectric.rcPenaltyTl > 0 ? window.formatTrTl(calc.totalElectric.rcPenaltyTl) : "Sınır İçi (0,00 ₺)"}</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold text-slate-700">Güç Bedeli + Sanayi ETV (%${window.formatTrNum(rec.electricEtvPercent, 1)})</td><td class="px-3 py-2 text-right text-slate-500">Güç: <span id="bbDetPowerTl">${window.formatTrTl(calc.totalElectric.powerFeeTl)}</span></td><td class="px-3 py-2 text-right font-bold tabular-nums" id="bbDetEtvTl">${window.formatTrTl(calc.totalElectric.etvTl)}</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold text-slate-700">Elektrik KDV (%${window.formatTrNum(rec.electricVatPercent, 0)})</td><td class="px-3 py-2 text-right text-slate-500">Matrah: <span id="bbDetElecSubTl">${window.formatTrTl(calc.totalElectric.subTotalTl)}</span></td><td class="px-3 py-2 text-right font-bold tabular-nums" id="bbDetElecVatTl">${window.formatTrTl(calc.totalElectric.vatTl)}</td></tr>
+                  <tr class="bg-blue-50 font-extrabold text-[#1E3A8A]"><td class="px-3 py-2.5">🔌 TOPLAM ELEKTRİK FATURASI (KDV DAHİL)</td><td class="px-3 py-2.5 text-right" id="bbDetElecAvg">${window.formatTrNum(calc.totalElectric.avgUnitCostTl, 2)} ₺/kWh</td><td class="px-3 py-2.5 text-right text-sm tabular-nums" id="bbDetElecGrandTl">${window.formatTrTl(calc.totalElectric.grandTotalTl)}</td></tr>
+
+                  <tr><td class="px-3 py-2 font-semibold text-orange-900">🔥 Doğalgaz (Kargaz) Ay Sonu Tüketim Bedeli</td><td class="px-3 py-2 text-right tabular-nums" id="bbDetGasQty">${window.formatTrNum(calc.kazanGas.m3, 0)} m³ / ${window.formatTrNum(calc.kazanGas.correctedSm3, 0)} Sm³</td><td class="px-3 py-2 text-right font-bold tabular-nums" id="bbDetGasBaseTl">${window.formatTrTl(calc.kazanGas.baseGasTl)}</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold text-slate-700">Doğalgaz Sistem Kullanım / Dağıtım Bedeli</td><td class="px-3 py-2 text-right text-slate-500">Ay Sonu Fatura</td><td class="px-3 py-2 text-right font-bold tabular-nums" id="bbDetGasDistTl">${window.formatTrTl(calc.kazanGas.distributionTl)}</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold text-slate-700">Doğalgaz ÖTV</td><td class="px-3 py-2 text-right text-slate-500">${window.formatTrNum(rec.gasOtvPerM3Tl, 4)} ₺/m³</td><td class="px-3 py-2 text-right font-bold tabular-nums" id="bbDetGasOtvTl">${window.formatTrTl(calc.kazanGas.otvTl)}</td></tr>
+                  <tr><td class="px-3 py-2 font-semibold text-slate-700">Doğalgaz KDV (%${window.formatTrNum(rec.gasVatPercent, 0)})</td><td class="px-3 py-2 text-right text-slate-500">Matrah: <span id="bbDetGasSubTl">${window.formatTrTl(calc.kazanGas.subTotalTl)}</span></td><td class="px-3 py-2 text-right font-bold tabular-nums" id="bbDetGasVatTl">${window.formatTrTl(calc.kazanGas.vatTl)}</td></tr>
+                  <tr class="bg-orange-50 font-extrabold text-orange-900"><td class="px-3 py-2.5">🔥 TOPLAM AY SONU DOĞALGAZ FATURASI (KDV DAHİL)</td><td class="px-3 py-2.5 text-right" id="bbDetGasAvg">${window.formatTrNum(calc.kazanGas.avgUnitCostTl, 2)} ₺/m³</td><td class="px-3 py-2.5 text-right text-sm tabular-nums" id="bbDetGasGrandTl">${window.formatTrTl(calc.kazanGas.grandTotalTl)}</td></tr>
+
+                  <tr class="bg-[#0F172A] text-amber-300 font-black text-sm"><td colspan="2" class="px-3 py-3">GENEL ENERJİ FATURASI TOPLAMI (KDV DAHİL)</td><td class="px-3 py-3 text-right tabular-nums" id="bbDetGrandFinalTl">${window.formatTrTl(calc.grandTotalTl)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
 
           <!-- Açıklama / Not -->
           <div class="bg-white rounded-2xl border border-slate-200 custom-shadow p-4 space-y-2 text-xs">
             <label class="block font-extrabold text-slate-700">FATURA / DÖNEM AÇIKLAMA NOTU</label>
             <input type="text" value="${escapeHtml(rec.notes || "")}" ${disabledAttr}
               oninput="onBoilerBillInputChange('notes', this.value, true)"
-              placeholder="Örn: Kasım 2026 sanayi elektrik ve kargaz fatura verileri"
+              placeholder="Örn: Günlük T1/T2/T3/Ri/Rc elektrik ve ay sonu Kargaz fatura notları"
               class="${inputCls}">
           </div>
         </div>
@@ -20568,18 +21118,18 @@
 
     function renderAppVersionBadge() {
       const v = window.currentAppVersion || {
-        versionName: "1.7.8",
-        versionCode: 47,
-        releaseDate: "2026-11-30",
-        title: "Tekinak CMMS v1.7.8",
+        versionName: "1.7.9",
+        versionCode: 48,
+        releaseDate: "2026-12-01",
+        title: "Tekinak CMMS v1.7.9",
         changelog: [
-          "Sarf Malzeme tablolarında detay penceresi kaldırılarak hücre içine doğrudan anlık yazma özelliği eklendi ve başlık metinleri sadeleştirildi.",
-          "Paketleme Periyodik Bakım formunda Ekipman Grubu ve Makine/Hat Adı alanları tamamen elle manuel girişe çevrildi ve Kontrol Listesi bölümü kaldırıldı.",
-          "Paketleme Periyodik Bakım periyot seçeneklerine Özel Aralık (özel gün veya başlangıç-bitiş tarih aralığı) desteği eklendi (v1.7.8 - Kod: 47)."
+          "Yardımcı Tesisler / Kazan Dairesi Enerji & Fatura ekranına elektrik için günlük T1, T2, T3, Ri (Endüktif) ve Rc (Kapasitif) sayaç tablosu eklendi.",
+          "Doğalgaz (Kargaz) girişi sadece ay sonu fatura girişi olacak şekilde ayrı bölüme taşındı (Fatura tarihi, fatura no, m³/Sm³/kWh ve detaylı vergi hesabı).",
+          "Çok zamanlı T1/T2/T3 aktif enerji, dağıtım, EPDK reaktif ceza (%20 Ri / %15 Rc), güç bedeli, ETV, ÖTV ve KDV kalemleriyle detaylı fatura dökümü ve PDF çıktısı eklendi (v1.7.9 - Kod: 48)."
         ]
       };
-      const vName = v.versionName || "1.7.8";
-      const vCode = Number(v.versionCode || 47);
+      const vName = v.versionName || "1.7.9";
+      const vCode = Number(v.versionCode || 48);
       const localApkHref = `app-release.apk?v=${vCode}`;
 
       const badgeText = document.getElementById("topVersionBadgeText");
@@ -20638,7 +21188,7 @@
     };
 
     window.dismissWebUpdateBanner = function() {
-      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 47);
+      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 48);
       localStorage.setItem("tekinak_dismissed_ver_" + vCode, "1");
       const banner = document.getElementById("webAppUpdateBanner");
       if (banner) banner.classList.add("hidden");
@@ -20647,17 +21197,17 @@
     async function seedInitialAppVersionInFirebase() {
       try {
         const initialData = {
-          versionCode: 47,
-          versionName: "1.7.8",
-          releaseTag: "v1.7.8",
+          versionCode: 48,
+          versionName: "1.7.9",
+          releaseTag: "v1.7.9",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.8",
+          title: "Tekinak CMMS v1.7.9",
           changelog: [
-            "Sarf Malzeme tablolarında detay penceresi kaldırılarak hücre içine doğrudan anlık yazma özelliği eklendi ve başlık metinleri sadeleştirildi.",
-            "Paketleme Periyodik Bakım formunda Ekipman Grubu ve Makine/Hat Adı alanları tamamen elle manuel girişe çevrildi ve Kontrol Listesi bölümü kaldırıldı.",
-            "Paketleme Periyodik Bakım periyot seçeneklerine Özel Aralık (özel gün veya başlangıç-bitiş tarih aralığı) desteği eklendi (v1.7.8 - Kod: 47)."
+            "Yardımcı Tesisler / Kazan Dairesi Enerji & Fatura ekranına elektrik için günlük T1, T2, T3, Ri (Endüktif) ve Rc (Kapasitif) sayaç tablosu eklendi.",
+            "Doğalgaz (Kargaz) girişi sadece ay sonu fatura girişi olacak şekilde ayrı bölüme taşındı (Fatura tarihi, fatura no, m³/Sm³/kWh ve detaylı vergi hesabı).",
+            "Çok zamanlı T1/T2/T3 aktif enerji, dağıtım, EPDK reaktif ceza (%20 Ri / %15 Rc), güç bedeli, ETV, ÖTV ve KDV kalemleriyle detaylı fatura dökümü ve PDF çıktısı eklendi (v1.7.9 - Kod: 48)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -20676,10 +21226,10 @@
         alert("⛔ Yetkisiz İşlem: Mobil sürüm güncelleme yönetimi yalnızca usluozaykagan@gmail.com hesabına tanımlıdır.");
         return;
       }
-      const v = window.currentAppVersion || { versionCode: 47, versionName: "1.7.8", title: "Tekinak CMMS v1.7.8", apkUrl: "", changelog: [] };
-      document.getElementById("verFormCode").value = v.versionCode || 47;
-      document.getElementById("verFormName").value = v.versionName || "1.7.8";
-      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.8"})`;
+      const v = window.currentAppVersion || { versionCode: 48, versionName: "1.7.9", title: "Tekinak CMMS v1.7.9", apkUrl: "", changelog: [] };
+      document.getElementById("verFormCode").value = v.versionCode || 48;
+      document.getElementById("verFormName").value = v.versionName || "1.7.9";
+      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.7.9"})`;
       document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk";
       document.getElementById("verFormChangelog").value = (v.changelog && v.changelog.length) ? v.changelog.join("\n") : "Yeni bakım özellikleri ve performans iyileştirmeleri eklendi.";
       document.getElementById("modalAppVersion").classList.remove("hidden");
@@ -20704,7 +21254,7 @@
         return;
       }
       if (!name) {
-        alert("Lütfen sürüm adı giriniz (örn: 1.7.8).");
+        alert("Lütfen sürüm adı giriniz (örn: 1.7.9).");
         return;
       }
 
@@ -20764,17 +21314,17 @@
       }
       try {
         const payload = {
-          versionCode: 47,
-          versionName: "1.7.8",
-          releaseTag: "v1.7.8",
+          versionCode: 48,
+          versionName: "1.7.9",
+          releaseTag: "v1.7.9",
           releaseDate: new Date().toISOString().slice(0, 10),
           apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.7.8",
+          title: "Tekinak CMMS v1.7.9",
           changelog: [
-            "Sarf Malzeme tablolarında detay penceresi kaldırılarak hücre içine doğrudan anlık yazma özelliği eklendi ve başlık metinleri sadeleştirildi.",
-            "Paketleme Periyodik Bakım formunda Ekipman Grubu ve Makine/Hat Adı alanları tamamen elle manuel girişe çevrildi ve Kontrol Listesi bölümü kaldırıldı.",
-            "Paketleme Periyodik Bakım periyot seçeneklerine Özel Aralık (özel gün veya başlangıç-bitiş tarih aralığı) desteği eklendi (v1.7.8 - Kod: 47)."
+            "Yardımcı Tesisler / Kazan Dairesi Enerji & Fatura ekranına elektrik için günlük T1, T2, T3, Ri (Endüktif) ve Rc (Kapasitif) sayaç tablosu eklendi.",
+            "Doğalgaz (Kargaz) girişi sadece ay sonu fatura girişi olacak şekilde ayrı bölüme taşındı (Fatura tarihi, fatura no, m³/Sm³/kWh ve detaylı vergi hesabı).",
+            "Çok zamanlı T1/T2/T3 aktif enerji, dağıtım, EPDK reaktif ceza (%20 Ri / %15 Rc), güç bedeli, ETV, ÖTV ve KDV kalemleriyle detaylı fatura dökümü ve PDF çıktısı eklendi (v1.7.9 - Kod: 48)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -20783,7 +21333,7 @@
         window.currentAppVersion = payload;
         renderAppVersionBadge();
         closeModal("modalAppVersion");
-        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.8 (Kod: 47) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
+        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.7.9 (Kod: 48) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
       } catch (err) {
         alert("Eşitleme hatası: " + err.message);
       }
