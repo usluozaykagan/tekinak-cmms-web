@@ -1,14 +1,14 @@
 {
-  "versionCode": 54,
-  "versionName": "1.8.5",
-  "releaseTag": "v1.8.5",
-  "releaseDate": "2026-12-01",
+  "versionCode": 55,
+  "versionName": "1.8.6",
+  "releaseTag": "v1.8.6",
+  "releaseDate": "2026-12-02",
   "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.8.5)",
+  "title": "Yeni Sürüm Mevcut (v1.8.6)",
   "changelog": [
-    "İSG videoları artık sunucu/veritabanı kotasını hiç doldurmadan doğrudan Google Drive ('Tekinak ISG Videolari' klasörü) üzerine kaydedilir (maks. 100 MB / 3 dk).",
-    "PDF çıktılarında videolar kapak görseli ve doğrudan Google Drive izleme bağlantısıyla yer alır; uygulama içi ve Web oynatıcı doğrudan Drive üzerinden açar (v1.8.5 - Kod: 54)."
+    "Paketleme Birimi yetki sistemi yenilendi: Vardiya & KKN, Arıza FR-59, Periyodik Bakım ve Sarf Malzeme alt sekmeleri artık Personel & Yetki ekranından tek tek Gör/Düzenle olarak yönetilir.",
+    "Yetkisiz Paketleme alt sekmeleri otomatik gizlenir, çapraz sekme düzenleme sızıntıları giderildi ve Kontrol Eden E-İmza yetkisi ayrı koruma altına alındı (v1.8.6 - Kod: 55)."
   ],
   "forceUpdate": false
 }
