@@ -1,15 +1,14 @@
 {
-  "versionCode": 51,
-  "versionName": "1.8.2",
-  "releaseTag": "v1.8.2",
+  "versionCode": 54,
+  "versionName": "1.8.5",
+  "releaseTag": "v1.8.5",
   "releaseDate": "2026-12-01",
   "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.8.2)",
+  "title": "Yeni Sürüm Mevcut (v1.8.5)",
   "changelog": [
-    "İSG Uygunsuzluk Evrakı (FR-İSG-UYG) Faaliyet Sorumlusu alanına artık birden fazla personel atanabilir; atanan tüm sorumlular DÖF bölümünü görebilir ve güncelleyebilir.",
-    "Elektrik ve Doğalgaz Faturası ekranlarındaki Tarife paneli doğrudan Tarife butonunun hemen altında açılacak şekilde düzeltildi ve tüm kullanıcılar için görüntülenebilir hale getirildi.",
-    "Web portalı ve Android mobil uygulama tam senkronize edilerek kararlılık iyileştirmeleri tamamlandı (v1.8.2 - Kod: 51)."
+    "İSG videoları artık sunucu/veritabanı kotasını hiç doldurmadan doğrudan Google Drive ('Tekinak ISG Videolari' klasörü) üzerine kaydedilir (maks. 100 MB / 3 dk).",
+    "PDF çıktılarında videolar kapak görseli ve doğrudan Google Drive izleme bağlantısıyla yer alır; uygulama içi ve Web oynatıcı doğrudan Drive üzerinden açar (v1.8.5 - Kod: 54)."
   ],
   "forceUpdate": false
 }
