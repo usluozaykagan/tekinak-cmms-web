@@ -1,14 +1,15 @@
 {
-  "versionCode": 55,
+  "versionCode": 56,
   "versionName": "1.8.6",
   "releaseTag": "v1.8.6",
   "releaseDate": "2026-12-02",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/app-release.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.8.6.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
   "title": "Yeni Sürüm Mevcut (v1.8.6)",
   "changelog": [
     "Paketleme Birimi yetki sistemi yenilendi: Vardiya & KKN, Arıza FR-59, Periyodik Bakım ve Sarf Malzeme alt sekmeleri artık Personel & Yetki ekranından tek tek Gör/Düzenle olarak yönetilir.",
-    "Yetkisiz Paketleme alt sekmeleri otomatik gizlenir, çapraz sekme düzenleme sızıntıları giderildi ve Kontrol Eden E-İmza yetkisi ayrı koruma altına alındı (v1.8.6 - Kod: 55)."
+    "Yetkisiz Paketleme alt sekmeleri otomatik gizlenir, çapraz sekme düzenleme sızıntıları giderildi ve Kontrol Eden E-İmza yetkisi ayrı koruma altına alındı.",
+    "APK güncelleme bağlantısı önbellek çakışmasını önlemek için sürüm etiketli tekinak-bakim-v1.8.6.apk dosyasına taşındı (v1.8.6 - Kod: 56)."
   ],
   "forceUpdate": false
 }
