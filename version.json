@@ -1,13 +1,13 @@
 {
-  "versionCode": 57,
-  "versionName": "1.8.7",
-  "releaseTag": "v1.8.7",
-  "releaseDate": "2026-12-02",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.8.7.apk",
+  "versionCode": 58,
+  "versionName": "1.8.8",
+  "releaseTag": "v1.8.8",
+  "releaseDate": "2026-12-03",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.8.8.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.8.7)",
+  "title": "Yeni Sürüm Mevcut (v1.8.8)",
   "changelog": [
-    "Elektrik Faturası tablosu ve PDF çıktısında sütun sırası güncellendi: önce Ri, ardından Ri %, sonra Rc olacak şekilde düzenlendi (v1.8.7 - Kod: 57)."
+    "İSG Uygunsuzluk Bildirimi (FR-İSG-UYG) evrakına doğrudan 'Evrakı Kapat' butonu (sabit alt çubuk ve DÖF bölümü) ile kapanış onay penceresi eklendi; evraklar tek dokunuşla kapatılıp kaydedilebilir (v1.8.8 - Kod: 58)."
   ],
   "forceUpdate": false
 }
