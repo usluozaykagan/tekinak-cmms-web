@@ -6642,7 +6642,9 @@
       let isNewRegistration = false;
 
       if (existing) {
-        const targetDocId = (existing.userId || existing.id || fbUid).trim();
+        const legacyDocId = (existing.userId || existing.id || fbUid).trim();
+        const needsUidMigration = isVerified && legacyDocId && legacyDocId !== fbUid;
+        const targetDocId = needsUidMigration ? fbUid : legacyDocId;
         const resolvedUsername = isMaster
           ? "usluozaykagan"
           : ((existing.username && existing.username !== "personel") ? existing.username.trim().toLowerCase() : emailPrefix);
@@ -6655,16 +6657,69 @@
         const loginAt = Math.max(now, existingForceAfter + 1);
 
         try {
-          await setDoc(doc(db, "users", targetDocId), {
-            username: resolvedUsername,
-            displayName: resolvedName,
-            isOnline: true,
-            lastActiveMillis: now,
-            updatedAtMillis: now,
-            updatedAt: serverTimestamp()
-          }, { merge: true });
+          if (needsUidMigration) {
+            const migratedDoc = {
+              userId: fbUid,
+              migratedFromUserId: legacyDocId,
+              username: resolvedUsername,
+              displayName: resolvedName,
+              email: emailLower,
+              department: existing.department || "Üretim & Operasyon",
+              phoneNumber: existing.phoneNumber || "",
+              authProvider: isGoogleProvider ? "google" : "password",
+              role: existing.role || "OBSERVER",
+              allowedTabs: Array.isArray(existing.allowedTabs) ? existing.allowedTabs : [],
+              editableTabs: Array.isArray(existing.editableTabs) ? existing.editableTabs : [],
+              allowedSubPages: Array.isArray(existing.allowedSubPages) ? existing.allowedSubPages : [],
+              editableSubPages: Array.isArray(existing.editableSubPages) ? existing.editableSubPages : [],
+              allowedDashboardDepartments: Array.isArray(existing.allowedDashboardDepartments) ? existing.allowedDashboardDepartments : [],
+              allowedChatDepartments: Array.isArray(existing.allowedChatDepartments) ? existing.allowedChatDepartments : [],
+              hasExplicitPermissions: existing.hasExplicitPermissions !== false,
+              hasSubPagePermissions: existing.hasSubPagePermissions !== false,
+              permissionsUpdatedAtMillis: Number(existing.permissionsUpdatedAtMillis || now),
+              forceLogoutAfterMillis: existingForceAfter,
+              canCreateFault: Boolean(existing.canCreateFault),
+              canCreateWorkOrder: Boolean(existing.canCreateWorkOrder),
+              canExportExcel: Boolean(existing.canExportExcel),
+              canManageSchedules: Boolean(existing.canManageSchedules),
+              canEditUtilityReferences: Boolean(existing.canEditUtilityReferences),
+              canViewChat: Boolean(existing.canViewChat),
+              canSendChat: Boolean(existing.canSendChat),
+              canDeleteAnyMessage: Boolean(existing.canDeleteAnyMessage),
+              canReopenTickets: Boolean(existing.canReopenTickets),
+              canEditProfile: Boolean(existing.canEditProfile),
+              isBlocked: false,
+              isDeleted: false,
+              isHidden: false,
+              isOnline: true,
+              lastActiveMillis: now,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+              updatedAtMillis: now
+            };
+            await setDoc(doc(db, "users", fbUid), migratedDoc);
+            try {
+              await setDoc(doc(db, "users", legacyDocId), {
+                isHidden: true,
+                migratedToUid: fbUid,
+                updatedAtMillis: now,
+                updatedAt: serverTimestamp()
+              }, { merge: true });
+            } catch (hideErr) {
+              console.warn("Eski kullanıcı kaydı gizleme uyarısı:", hideErr);
+            }
+          } else {
+            await setDoc(doc(db, "users", targetDocId), {
+              username: resolvedUsername,
+              displayName: resolvedName,
+              isOnline: true,
+              lastActiveMillis: now,
+              updatedAtMillis: now,
+              updatedAt: serverTimestamp()
+            }, { merge: true });
+          }
         } catch (err) {
-          console.warn("Google mevcut kullanıcı güncelleme uyarısı:", err);
+          console.warn("Google mevcut kullanıcı güncelleme/taşıma uyarısı:", err);
         }
 
         profileToLogin = {
@@ -6674,6 +6729,7 @@
           email: emailLower,
           username: resolvedUsername,
           displayName: resolvedName,
+          isHidden: false,
           isOnline: true,
           lastActiveMillis: now,
           loginAtMillis: loginAt,
