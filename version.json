@@ -1,13 +1,13 @@
 {
-  "versionCode": 60,
-  "versionName": "1.9.0",
-  "releaseTag": "v1.9.0",
-  "releaseDate": "2026-12-03",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.0.apk",
+  "versionCode": 61,
+  "versionName": "1.9.1",
+  "releaseTag": "v1.9.1",
+  "releaseDate": "2026-12-04",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.1.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.9.0)",
+  "title": "Yeni Sürüm Mevcut (v1.9.1)",
   "changelog": [
-    "Web ve Android genelinde tüm ekranlar, Elektrik Faturası, Yardımcı Tesisler, Paketleme, Üretim, Enerji Yönetimi ve durum rozetleri için eksiksiz İngilizce (English) dil desteği tamamlandı (v1.9.0 - Kod: 60)."
+    "Personel & Yetki kartları, özel izin rozetleri, sekme/alt sayfa yetki matrisi, roller, modallar ve tüm ekranlarda eksik kalan İngilizce çeviriler tamamlandı (v1.9.1 - Kod: 61)."
   ],
   "forceUpdate": false
 }
