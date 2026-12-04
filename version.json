@@ -1,13 +1,13 @@
 {
-  "versionCode": 61,
-  "versionName": "1.9.1",
-  "releaseTag": "v1.9.1",
+  "versionCode": 62,
+  "versionName": "1.9.2",
+  "releaseTag": "v1.9.2",
   "releaseDate": "2026-12-04",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.1.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.2.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.9.1)",
+  "title": "Yeni Sürüm Mevcut (v1.9.2)",
   "changelog": [
-    "Personel & Yetki kartları, özel izin rozetleri, sekme/alt sayfa yetki matrisi, roller, modallar ve tüm ekranlarda eksik kalan İngilizce çeviriler tamamlandı (v1.9.1 - Kod: 61)."
+    "Elektrik Bakım altına 230 kalemlik Malzeme Takip Listesi, yetkili stok artırma/azaltma, referans uyarı eşiği ve uyarı onay kutusu, manuel ekleme, basılı tutarak silme ve sipariş/tüm liste PDF yazdırma eklendi (v1.9.2 - Kod: 62)."
   ],
   "forceUpdate": false
 }
