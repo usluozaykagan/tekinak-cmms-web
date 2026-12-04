@@ -1,13 +1,13 @@
 {
-  "versionCode": 63,
-  "versionName": "1.9.3",
-  "releaseTag": "v1.9.3",
+  "versionCode": 64,
+  "versionName": "2.0.0",
+  "releaseTag": "v2.0.0",
   "releaseDate": "2026-12-04",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.3.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.0.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.9.3)",
+  "title": "Yeni Sürüm Mevcut (v2.0.0)",
   "changelog": [
-    "Malzeme Takip Listesi iyileştirildi: stok +/- değişiminde ekran yukarı kayma sorunu giderildi, ara satır silindiğinde numaralar otomatik yeniden sıralanıyor ve basılı tutunca Düzenle / Sil menüsü açılıyor (v1.9.3 - Kod: 63)."
+    "Kapsamlı güvenlik güncellemesi: Firebase Auth zorunlu kimlik doğrulama, rol tabanlı Firestore erişim kuralları, doğrulanmış HTTPS APK güncelleme, XSS/CSV/Excel korumaları ve güvenli dosya paylaşımı (v2.0.0 - Kod: 64)."
   ],
   "forceUpdate": false
 }

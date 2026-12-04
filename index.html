@@ -203,20 +203,10 @@
       <!-- Giriş & Kayıt Form Kartı -->
       <div class="bg-white rounded-2xl p-6 shadow-2xl border border-slate-200 space-y-4">
         
-        <!-- Sekme Butonları (Giriş Yap / Yeni Kayıt) -->
-        <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl text-xs font-bold">
-          <button type="button" id="authTabLoginBtn" onclick="switchAuthMode('login')" class="py-2.5 rounded-lg bg-[#1E3A8A] text-white shadow transition flex items-center justify-center gap-1.5">
-            <i data-lucide="log-in" class="w-4 h-4"></i> Giriş Yap
-          </button>
-          <button type="button" id="authTabRegisterBtn" onclick="switchAuthMode('register')" class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
-            <i data-lucide="user-plus" class="w-4 h-4"></i> Yeni Personel Kaydı
-          </button>
-        </div>
-
         <!-- Hata Bildirimi (Kırmızı Banner) -->
         <div id="authErrorBanner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 p-3 rounded-xl text-xs flex items-start gap-2">
           <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 flex-shrink-0 mt-0.5"></i>
-          <span id="authErrorText" class="font-medium">Hatalı kullanıcı adı veya şifre!</span>
+          <span id="authErrorText" class="font-medium">Kimlik doğrulama hatası!</span>
         </div>
 
         <!-- Başarı Bildirimi (Yeşil Banner) -->
@@ -225,127 +215,39 @@
           <span id="authSuccessText" class="font-medium">İşlem başarılı!</span>
         </div>
 
-        <!-- 1. GİRİŞ YAP FORMU -->
-        <form id="authLoginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Kullanıcı Adı veya E-posta</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                <i data-lucide="user" class="w-4 h-4 text-[#1E3A8A]"></i>
-              </span>
-              <input type="text" id="authUsername" required placeholder="Kullanıcı adı veya e-posta" autocomplete="username"
-                class="w-full pl-9 pr-3 py-2.5 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] outline-none transition font-medium">
+        <!-- Doğrulanmış Firebase Google Kimlik Doğrulama Kartı -->
+        <div class="space-y-4">
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1.5">
+            <div class="font-extrabold text-[#1E3A8A] flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+              <span>Güvenli Personel Girişi (Firebase Auth)</span>
             </div>
+            <p class="text-[11px] leading-relaxed text-slate-600">
+              Tüm fabrika kayıtları doğrulanmış kimlik denetimi ile korunmaktadır. Google hesabınızla güvenle giriş yapabilir veya yeni personel kaydı oluşturabilirsiniz.
+            </p>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Şifre</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                <i data-lucide="lock" class="w-4 h-4 text-[#1E3A8A]"></i>
-              </span>
-              <input type="password" id="authPassword" required placeholder="••••••••" autocomplete="current-password"
-                class="w-full pl-9 pr-10 py-2.5 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#1E3A8A] focus:border-[#1E3A8A] outline-none transition font-medium">
-              <button type="button" onclick="togglePasswordVisibility('authPassword', 'authEyeIcon')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
-                <i id="authEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Beni Hatırla -->
-          <div class="flex items-center justify-between text-xs">
-            <label class="flex items-center gap-2 cursor-pointer select-none text-slate-600 font-medium">
-              <input type="checkbox" id="authRememberMe" class="w-4 h-4 text-[#1E3A8A] rounded border-slate-300 focus:ring-[#1E3A8A]">
-              <span>Beni Hatırla</span>
-            </label>
-            <span class="text-[11px] text-slate-400">Büyük/küçük harf duyarlıdır</span>
-          </div>
-
-          <!-- Giriş Butonu -->
-          <button type="submit" id="authLoginSubmitBtn" class="w-full py-3 bg-[#1E3A8A] hover:bg-[#1E40AF] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition active:scale-[0.99]">
-            <i data-lucide="log-in" class="w-4 h-4"></i>
-            <span id="authLoginBtnText">Giriş Yap</span>
+          <button type="button" id="authGoogleSignInBtn" onclick="handleGoogleSignIn()" class="w-full py-3 px-4 bg-[#1E3A8A] hover:bg-[#1E40AF] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2.5 shadow-lg transition active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed">
+            <span class="bg-white rounded-full p-1 flex items-center justify-center">
+              <svg id="authGoogleIcon" class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45c-.28 1.48-1.12 2.74-2.38 3.58v2.98h3.85c2.25-2.07 3.57-5.12 3.57-8.59z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.98c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.28v3.08C3.25 21.29 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.25 14.29A7.18 7.18 0 0 1 4.87 12c0-.8.14-1.57.38-2.29V6.63H1.28A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.28 5.37l3.97-3.08z"/>
+                <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.71 1.28 6.63l3.97 3.08C6.2 6.87 8.86 4.75 12 4.75z"/>
+              </svg>
+            </span>
+            <span id="authGoogleBtnText">Google ile Giriş Yap / Kaydol</span>
           </button>
-        </form>
 
-        <!-- 2. YENİ PERSONEL KAYIT FORMU -->
-        <form id="authRegisterForm" onsubmit="handleRegisterSubmit(event)" class="space-y-3 hidden">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Kullanıcı Adı <span class="text-rose-500">*</span></label>
-            <input type="text" id="regUsername" required placeholder="ornek: ahmet.usta" 
-              class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#1E3A8A] outline-none transition font-medium">
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Ad Soyad <span class="text-rose-500">*</span></label>
-            <input type="text" id="regDisplayName" required placeholder="ornek: Ahmet Yılmaz" 
-              class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#1E3A8A] outline-none transition font-medium">
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">E-posta Adresi <span class="text-rose-500">*</span></label>
-            <input type="email" id="regEmail" required placeholder="ahmet@tekinakgida.com" 
-              class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#1E3A8A] outline-none transition font-medium">
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Şifre <span class="text-rose-500">*</span></label>
-            <div class="relative">
-              <input type="password" id="regPassword" required minlength="4" placeholder="En az 4 karakter" 
-                class="w-full px-3 pr-10 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#1E3A8A] outline-none transition font-medium">
-              <button type="button" onclick="togglePasswordVisibility('regPassword', 'regEyeIcon')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
-                <i id="regEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Departman</label>
-              <select id="regDept" class="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1E3A8A] outline-none font-medium">
-                <option value="Üretim & Operasyon">Üretim & Operasyon</option>
-                <option value="Mekanik Bakım">Mekanik Bakım</option>
-                <option value="Elektrik & Otomasyon">Elektrik & Otomasyon</option>
-                <option value="Yardımcı Tesisler Teknisyeni">Yardımcı Tesisler Teknisyeni</option>
-                <option value="Kalite & İSG">Kalite & İSG</option>
-                <option value="Fabrika Yönetimi">Fabrika Yönetimi</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Telefon</label>
-              <input type="tel" id="regPhone" placeholder="053X XXX XX XX" 
-                class="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1E3A8A] outline-none font-medium">
-            </div>
-          </div>
-
-          <button type="submit" id="authRegisterSubmitBtn" class="w-full mt-2 py-3 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition">
-            <i data-lucide="user-plus" class="w-4 h-4"></i>
-            <span id="authRegisterBtnText">Personel Olarak Kaydol ve Giriş Yap</span>
-          </button>
-        </form>
-
-        <!-- VEYA Ayırıcı + Google ile Giriş Yap (Android Uygulama İle Birebir) -->
-        <div class="pt-1 space-y-3">
-          <div class="flex items-center gap-2">
-            <div class="flex-1 h-px bg-slate-200"></div>
-            <span class="text-[11px] font-bold text-slate-400 tracking-wide">VEYA</span>
-            <div class="flex-1 h-px bg-slate-200"></div>
-          </div>
-          <button type="button" id="authGoogleSignInBtn" onclick="handleGoogleSignIn()" class="w-full py-2.5 px-4 bg-slate-50 hover:bg-blue-50/70 text-[#1E3A8A] border-[1.5px] border-[#1E3A8A] font-bold rounded-xl text-xs flex items-center justify-center gap-2.5 shadow-sm transition active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed">
-            <svg id="authGoogleIcon" class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45c-.28 1.48-1.12 2.74-2.38 3.58v2.98h3.85c2.25-2.07 3.57-5.12 3.57-8.59z"/>
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.98c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.28v3.08C3.25 21.29 7.31 24 12 24z"/>
-              <path fill="#FBBC05" d="M5.25 14.29A7.18 7.18 0 0 1 4.87 12c0-.8.14-1.57.38-2.29V6.63H1.28A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.28 5.37l3.97-3.08z"/>
-              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.59 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.71 1.28 6.63l3.97 3.08C6.2 6.87 8.86 4.75 12 4.75z"/>
-            </svg>
-            <span id="authGoogleBtnText">Google ile Giriş Yap</span>
-          </button>
+          <p class="text-[11px] text-center text-slate-500">
+            Yeni kayıt olan hesaplar yönetici yetkilendirmesine kadar kısıtlı Gözlemci rolü ile açılır.
+          </p>
         </div>
 
         <div class="pt-3 text-center border-t border-slate-100 flex flex-col items-center justify-center gap-2">
-          <a href="tekinak-bakim-v1.9.3.apk?v=63" id="loginApkDownloadLink" download="tekinak-bakim-v1.9.3.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
+          <a href="tekinak-bakim-v2.0.0.apk?v=64" id="loginApkDownloadLink" download="tekinak-bakim-v2.0.0.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
             <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span id="loginApkBtnText">Android APK İndir (v1.9.3)</span>
+            <span id="loginApkBtnText">Android APK İndir (v2.0.0)</span>
           </a>
           <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -396,15 +298,15 @@
         </div>
 
         <!-- Android APK İndir Butonu (Tüm Kullanıcılar Görür) -->
-        <a href="tekinak-bakim-v1.9.3.apk?v=63" id="topApkDownloadLink" download="tekinak-bakim-v1.9.3.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
+        <a href="tekinak-bakim-v2.0.0.apk?v=64" id="topApkDownloadLink" download="tekinak-bakim-v2.0.0.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
           <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topApkBtnText">APK İndir (v1.9.3)</span>
+          <span id="topApkBtnText">APK İndir (v2.0.0)</span>
         </a>
 
         <!-- Mobil Sürüm Yönetimi Butonu (Sadece usluozaykagan@gmail.com için görünür) -->
         <button id="topAppVersionBtn" onclick="openAppVersionModal()" style="display: none;" class="hidden items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-600/70 hover:bg-emerald-600 text-white border border-emerald-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Firebase Mobil Sürüm Kontrolü ve Güncelleme">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topVersionBadgeText">Sürüm: v1.9.3</span>
+          <span id="topVersionBadgeText">Sürüm: v2.0.0</span>
         </button>
 
         <!-- Saha Chatbox Butonu (Badged) -->
@@ -495,11 +397,11 @@
         </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold text-blue-950">
-              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v1.9.3</span>
-              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v1.9.3 (Kod: 63)</span>
+              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v2.0.0</span>
+              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v2.0.0 (Kod: 64)</span>
             </div>
             <div id="webUpdateBannerSummary" class="text-[11px] text-slate-600 mt-0.5 break-words">
-              Malzeme Takip Listesi iyileştirildi: stok +/- değişiminde ekran yukarı kaymıyor, ara satır silinince numaralar otomatik yeniden sıralanıyor ve basılı tutunca Düzenle / Sil menüsü açılıyor!
+              Kapsamlı güvenlik güncellemesi: Firebase Auth zorunlu kimlik doğrulama, rol tabanlı Firestore erişim kuralları, doğrulanmış HTTPS APK güncelleme ve XSS/CSV/Excel korumaları!
             </div>
           </div>
         </div>
@@ -507,9 +409,9 @@
           <button type="button" onclick="toggleWebUpdateChangelog()" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-blue-800 border border-blue-200 rounded-lg font-bold text-[11px] transition">
             Yenilikler
           </button>
-          <a id="webUpdateBannerDownloadBtn" href="tekinak-bakim-v1.9.3.apk?v=63" download="tekinak-bakim-v1.9.3.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
+          <a id="webUpdateBannerDownloadBtn" href="tekinak-bakim-v2.0.0.apk?v=64" download="tekinak-bakim-v2.0.0.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span id="webUpdateBannerDownloadText">APK İndir (v1.9.3)</span>
+            <span id="webUpdateBannerDownloadText">APK İndir (v2.0.0)</span>
           </a>
         <button type="button" onclick="dismissWebUpdateBanner()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg" title="Bu sürüm için gizle">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -2201,7 +2103,7 @@
         <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
           <div class="flex items-center gap-1.5 font-semibold text-slate-700">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            <span id="profSystemVersionText">Sistem Sürümü: v1.9.3</span>
+            <span id="profSystemVersionText">Sistem Sürümü: v2.0.0</span>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Güncel ✓</span>
         </div>
@@ -2530,13 +2432,15 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Giriş Şifresi *</label>
-            <input type="text" id="adminNewPassword" placeholder="Şifre belirleyin" class="w-full border rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#1E3A8A] font-mono">
-            <span class="text-[10px] text-slate-400">Büyük/küçük harf duyarlıdır</span>
+            <label class="block font-semibold text-slate-700 mb-1">Google E-posta Adresi *</label>
+            <input type="email" id="adminNewEmail" placeholder="ahmet@gmail.com" class="w-full border rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#1E3A8A]">
+            <span class="text-[10px] text-slate-400">Personel bu Google hesabı ile giriş yapacaktır</span>
           </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">E-posta (İsteğe Bağlı)</label>
-            <input type="email" id="adminNewEmail" placeholder="ahmet@tekinak.com" class="w-full border rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#1E3A8A]">
+          <div class="hidden">
+            <input type="hidden" id="adminNewPassword" value="">
+          </div>
+          <div class="flex items-center bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 text-[11px] text-emerald-900 font-semibold">
+            🔒 Güvenlik gereği düz metin şifre tutulmaz; doğrulama Firebase Google Auth ile yapılır.
           </div>
         </div>
 
@@ -3007,8 +2911,8 @@
         <div>
           <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Aktif Firebase Sürümü</div>
           <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2" id="verModalCurrentBadge">
-            <span id="verModalVersionName">v1.9.3</span>
-            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 63</span>
+            <span id="verModalVersionName">v2.0.0</span>
+            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 64</span>
           </div>
         </div>
         <div class="text-right text-[11px] text-emerald-700">
@@ -3021,23 +2925,23 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Kodu (Build Code) *</label>
-            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 63" min="1">
+            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 64" min="1">
             <span class="text-[10px] text-slate-400">Yeni sürüm için kod mevcut koddan büyük olmalıdır</span>
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Adı (Version Name) *</label>
-            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 1.9.3">
+            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 2.0.0">
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Güncelleme Bildirim Başlığı *</label>
-          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v1.9.3)">
+          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v2.0.0)">
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">APK İndirme Doğrudan Linki</label>
-          <input type="url" id="verFormApkUrl" class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.3.apk">
+          <input type="url" id="verFormApkUrl" class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.0.apk">
         </div>
 
         <div>
@@ -3051,9 +2955,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t">
-          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v1.9.3 (Kod: 63) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
+          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v2.0.0 (Kod: 64) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>Mevcut APK ile Eşitle (v1.9.3 - Kod: 63)</span>
+            <span>Mevcut APK ile Eşitle (v2.0.0 - Kod: 64)</span>
           </button>
           <div class="flex gap-2">
             <button type="button" onclick="closeModal('modalAppVersion')" class="px-4 py-2 border rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Kapat</button>
@@ -6469,279 +6373,9 @@
       }
     }
 
-    // Giriş Doğrulama Motoru (Yalnızca Bulut Sunucusundan Canlı Doğrulama - Yerel Şifre Yok)
-    async function executeLogin(identifier, password, rememberMe) {
-      const btn = document.getElementById("authLoginSubmitBtn");
-      const btnText = document.getElementById("authLoginBtnText");
-      if (!identifier || !password) {
-        showAuthError("Lütfen kullanıcı adı veya e-posta ile şifrenizi eksiksiz giriniz.");
-        return;
-      }
-
-      if (btn) btn.disabled = true;
-      if (btnText) btnText.innerText = "Buluttan Doğrulanıyor...";
-
-      try {
-        const cleanId = identifier.trim();
-        const cleanIdLower = cleanId.toLowerCase();
-        const cleanPass = password.trim();
-
-        // 1. ADIM: Sunucudan DOĞRUDAN canlı users + blocked_accounts verilerini çek (SDK + HTTPS REST yedekli)
-        let freshRawList = [];
-        try {
-          freshRawList = await fetchCollectionFromCloud("users", { allowCacheFallback: true });
-        } catch (serverErr) {
-          console.error("Bulut sunucu bağlantı hatası:", serverErr);
-          const diag = serverErr?.diagnosticCode ? ` (${serverErr.diagnosticCode})` : "";
-          if (isFirestoreQuotaError(serverErr)) {
-            showAuthError("Firebase Firestore günlük ücretsiz okuma/yazma kotası dolmuştur (resource-exhausted / 429). Kota her gün Türkiye saati ile ~10:00–11:00 arasında otomatik sıfırlanır veya Firebase Console üzerinden Blaze planına geçilerek anında açılabilir. Yeni sürümle (v1.6.9) gereksiz kota tüketimi giderilmiştir.");
-          } else {
-            showAuthError(`Bulut sunucusuna bağlanılamadı. İnternet bağlantınızı, tarayıcı reklam engelleyicinizi veya kurumsal güvenlik duvarını kontrol edip tekrar deneyiniz.${diag}`);
-          }
-          return;
-        }
-
-        let blockedRawList = [];
-        try {
-          blockedRawList = await fetchCollectionFromCloud("blocked_accounts", { allowCacheFallback: true, sdkTimeoutMs: 4000, restTimeoutMs: 5000 });
-          window.blockedAccounts = blockedRawList;
-          window._blockedAccountsLoadedAt = Date.now();
-        } catch (_) {}
-
-        window.allUsers = deduplicateUsers(freshRawList);
-
-        // E-posta ve kullanıcı adı çözümleme (canlı sunucu kayıtlarından)
-        let emailToAuth = cleanId;
-        if (!cleanId.includes("@")) {
-          const matchedInDb = freshRawList.find(u => u.username && u.username.trim().toLowerCase() === cleanIdLower)
-            || (window.allUsers || []).find(u => u.username && u.username.trim().toLowerCase() === cleanIdLower);
-          if (matchedInDb && matchedInDb.email) {
-            emailToAuth = matchedInDb.email.trim();
-          } else {
-            emailToAuth = cleanIdLower + "@tekinakgida.com";
-          }
-        }
-        const emailLower = emailToAuth.trim().toLowerCase();
-        const isMaster = emailLower === "usluozaykagan@gmail.com" || cleanIdLower === "usluozaykagan";
-
-        function parseMillisAny(v) {
-          if (!v) return 0;
-          if (typeof v === 'number') return v;
-          if (typeof v.toMillis === 'function') return v.toMillis();
-          if (typeof v.toDate === 'function') return v.toDate().getTime();
-          if (typeof v.seconds === 'number') return v.seconds * 1000;
-          if (v instanceof Date) return v.getTime();
-          if (typeof v === 'string') {
-            const parsed = Date.parse(v);
-            if (!isNaN(parsed)) return parsed;
-          }
-          return 0;
-        }
-
-        function getDocTime(d) {
-          if (!d) return 0;
-          if (typeof d.updatedAtMillis === 'number' && d.updatedAtMillis > 0) return d.updatedAtMillis;
-          const uMs = parseMillisAny(d.updatedAt);
-          if (uMs > 0) return uMs;
-          const cMs = parseMillisAny(d.createdAt);
-          if (cMs > 0) return cMs;
-          if (typeof d.createdAtMillis === 'number' && d.createdAtMillis > 0) return d.createdAtMillis;
-          return 0;
-        }
-
-        function getPasswordAuthorityTime(d) {
-          if (!d) return 0;
-          if (typeof d.passwordUpdatedAtMillis === 'number' && d.passwordUpdatedAtMillis > 0) return d.passwordUpdatedAtMillis;
-          return getDocTime(d);
-        }
-
-        // İlk eşleşen kayıtları bul, sonra keşfedilen tüm e-posta/kullanıcı adlarıyla genişlet
-        const seedDocs = freshRawList.filter(u => {
-          const uEmail = (u.email || "").trim().toLowerCase();
-          const uName = (u.username || "").trim().toLowerCase();
-          const uUid = (u.userId || "").trim().toLowerCase();
-          const docId = (u.id || "").trim().toLowerCase();
-          return (uEmail && uEmail === emailLower) ||
-                 (uName && (uName === cleanIdLower || uName.replace(/\./g, "_") === cleanIdLower.replace(/\./g, "_"))) ||
-                 (isMaster && (docId === "admin_uslu" || docId === "master_admin" || docId === "admin_master_1")) ||
-                 (uUid && uUid === cleanIdLower) ||
-                 (docId === cleanIdLower);
-        });
-
-        const discoveredEmails = new Set(seedDocs.map(d => (d.email || "").trim().toLowerCase()).filter(Boolean));
-        if (emailLower) discoveredEmails.add(emailLower);
-        const discoveredUsernames = new Set(seedDocs.map(d => (d.username || "").trim().toLowerCase()).filter(Boolean));
-        if (cleanIdLower && !cleanIdLower.includes("@")) discoveredUsernames.add(cleanIdLower);
-
-        const matchingDocs = freshRawList.filter(u => {
-          const uEmail = (u.email || "").trim().toLowerCase();
-          const uName = (u.username || "").trim().toLowerCase();
-          const uUid = (u.userId || "").trim().toLowerCase();
-          const docId = (u.id || "").trim().toLowerCase();
-          return (uEmail && discoveredEmails.has(uEmail)) ||
-                 (uName && discoveredUsernames.has(uName)) ||
-                 (isMaster && (docId === "admin_uslu" || docId === "master_admin" || docId === "admin_master_1")) ||
-                 (uUid && uUid === cleanIdLower) ||
-                 (docId === cleanIdLower);
-        }).sort((a, b) => {
-          const passTimeDiff = getPasswordAuthorityTime(b) - getPasswordAuthorityTime(a);
-          if (passTimeDiff !== 0) return passTimeDiff;
-          return getDocTime(b) - getDocTime(a);
-        });
-
-        // Engelleme / Silme kontrolü (Master admin hariç)
-        if (!isMaster) {
-          const isBlocked = blockedRawList.some(b => {
-            const bEmail = (b.email || "").trim().toLowerCase();
-            const bUser = (b.username || "").trim().toLowerCase();
-            const bId = (b.id || "").trim().toLowerCase();
-            const bUid = (b.userId || "").trim().toLowerCase();
-            return (bEmail && discoveredEmails.has(bEmail)) ||
-                   (bUser && discoveredUsernames.has(bUser)) ||
-                   discoveredEmails.has(bId) ||
-                   discoveredUsernames.has(bId) ||
-                   (bUid && bUid === cleanIdLower);
-          });
-          if (isBlocked) {
-            showAuthError("Bu kullanıcı hesabı engellenmiştir veya silinmiştir. Giriş yetkiniz bulunmamaktadır.");
-            return;
-          }
-        }
-
-        if (matchingDocs.length === 0 && !isMaster) {
-          showAuthError("Bu kullanıcı adı veya e-posta ile kayıtlı hesap bulunamadı.");
-          return;
-        }
-
-        // En yeni şifre güncelleme zamanına sahip belgeden yetkili bulut şifresini al
-        const topPassDoc = matchingDocs.find(d => (d.password || "").trim().length > 0);
-        const authoritativePass = topPassDoc ? (topPassDoc.password || "").trim() : "";
-        const authoritativePassTs = topPassDoc ? getPasswordAuthorityTime(topPassDoc) : 0;
-
-        // 2. ADIM: Yalnızca buluttaki yetkili şifre ile katı doğrulama
-        let isPassValid = false;
-        if (authoritativePass) {
-          isPassValid = (cleanPass === authoritativePass);
-        } else if (isMaster && freshRawList.length === 0) {
-          // Yalnızca veritabanı tamamen boşsa ilk kurulum için master girişine izin ver
-          isPassValid = (cleanPass === "tekinak123");
-        }
-
-        if (!isPassValid) {
-          showAuthError("Hatalı kullanıcı adı veya şifre!");
-          return;
-        }
-
-        // Başarılı girişte eski şifreye sahip kopya dokümanları tek yetkili bulut şifresine eşitle
-        const nowSyncMillis = Date.now();
-        try {
-          const syncPromises = [];
-          for (const d of matchingDocs) {
-            if ((d.password || "").trim() !== cleanPass) {
-              syncPromises.push(setDoc(doc(db, "users", d.id), {
-                password: cleanPass,
-                passwordUpdatedAtMillis: authoritativePassTs || nowSyncMillis,
-                updatedAtMillis: nowSyncMillis,
-                updatedAt: serverTimestamp()
-              }, { merge: true }));
-            }
-          }
-          if (syncPromises.length > 0) {
-            await Promise.all(syncPromises.map(p => p.catch(() => {})));
-          }
-        } catch (_) {}
-
-        const resolvedUser = (window.allUsers || []).find(u => {
-          const uEmail = (u.email || "").trim().toLowerCase();
-          const uName = (u.username || "").trim().toLowerCase();
-          return (uEmail && discoveredEmails.has(uEmail)) || (uName && discoveredUsernames.has(uName));
-        }) || matchingDocs[0];
-
-        if (resolvedUser && !isMaster) {
-          if (resolvedUser.isBlocked) {
-            showAuthError("Bu kullanıcı hesabı engellenmiştir. Giriş yetkiniz bulunmamaktadır.");
-            return;
-          }
-          if (resolvedUser.isDeleted) {
-            showAuthError("Bu kullanıcı hesabı sistemden silinmiştir.");
-            return;
-          }
-        }
-
-        // 3. ADIM: Oturumu Başlat (Oturum objesinde ASLA password tutulmaz!)
-        const isMasterTargetUser = isMaster || window.isMasterUser(resolvedUser);
-        const nowLoginMillis = Date.now();
-        const existingForceAfter = Math.max(
-          Number(resolvedUser?.forceLogoutAfterMillis || 0),
-          ...matchingDocs.map(d => Number(d.forceLogoutAfterMillis || 0))
-        );
-        const safeLoginAt = Math.max(nowLoginMillis, existingForceAfter + 1);
-        const authenticatedUser = {
-          userId: resolvedUser?.userId || resolvedUser?.id || (isMaster ? "master_admin" : "user_" + nowLoginMillis),
-          email: resolvedUser?.email || emailToAuth,
-          username: resolvedUser?.username || cleanIdLower,
-          displayName: resolvedUser?.displayName || (isMaster ? "Özay Kağan USLU" : (cleanId.split('@')[0])),
-          role: isMaster ? "ADMIN" : (resolvedUser?.role || "OBSERVER"),
-          department: isMaster ? "Fabrika Yönetimi" : (resolvedUser?.department || "Mekanik Bakım"),
-          phoneNumber: resolvedUser?.phoneNumber || "",
-          hasExplicitPermissions: isMasterTargetUser ? true : (resolvedUser?.hasExplicitPermissions === true),
-          hasSubPagePermissions: isMasterTargetUser ? true : (resolvedUser?.hasSubPagePermissions === true),
-          permissionsUpdatedAtMillis: Number(resolvedUser?.permissionsUpdatedAtMillis || 0),
-          forceLogoutAfterMillis: existingForceAfter,
-          initialForceLogoutAt: existingForceAfter,
-          loginAtMillis: safeLoginAt,
-          allowedTabs: isMasterTargetUser
-            ? [...window.MASTER_ALL_TABS]
-            : window.normalizeTabList(resolvedUser?.allowedTabs, false),
-          editableTabs: isMasterTargetUser
-            ? [...window.MASTER_ALL_TABS]
-            : window.normalizeTabList(resolvedUser?.editableTabs, false),
-          allowedSubPages: isMasterTargetUser
-            ? [...window.ALL_SUB_PAGE_IDS]
-            : window.normalizeSubPageList(resolvedUser?.allowedSubPages),
-          editableSubPages: isMasterTargetUser
-            ? [...window.ALL_SUB_PAGE_IDS]
-            : window.normalizeSubPageList(resolvedUser?.editableSubPages),
-          allowedDashboardDepartments: isMasterTargetUser
-            ? [window.ALL_FACTORY_LABEL]
-            : (Array.isArray(resolvedUser?.allowedDashboardDepartments) ? resolvedUser.allowedDashboardDepartments : []),
-          allowedChatDepartments: isMasterTargetUser
-            ? [window.ALL_FACTORY_LABEL]
-            : (Array.isArray(resolvedUser?.allowedChatDepartments) ? resolvedUser.allowedChatDepartments : []),
-          canCreateFault: isMaster || (resolvedUser?.canCreateFault === true),
-          canCreateWorkOrder: isMaster || (resolvedUser?.canCreateWorkOrder === true),
-          canExportExcel: isMaster || (resolvedUser?.canExportExcel === true),
-          canManageSchedules: isMaster || (resolvedUser?.canManageSchedules === true),
-          canEditUtilityReferences: isMaster || (resolvedUser?.canEditUtilityReferences === true),
-          canViewChat: isMaster || (resolvedUser?.canViewChat === true),
-          canSendChat: isMaster || (resolvedUser?.canSendChat === true),
-          canReopenTickets: isMaster || (resolvedUser?.canReopenTickets === true),
-          canDeleteAnyMessage: isMaster || (resolvedUser?.canDeleteAnyMessage === true),
-          canEditProfile: isMaster || (resolvedUser?.canEditProfile === true)
-        };
-
-        completeSuccessfulLogin(authenticatedUser, rememberMe, identifier, false);
-
-        // 4. ADIM: Arka Planda Firebase Authentication ile Senkronize Et (Sessiz)
-        try {
-          await signInWithEmailAndPassword(auth, emailToAuth, cleanPass);
-        } catch (authErr) {
-          if (authErr.code === "auth/user-not-found" || authErr.code === "auth/invalid-credential" || authErr.code === "auth/invalid-login-credentials") {
-            try {
-              await createUserWithEmailAndPassword(auth, emailToAuth, cleanPass);
-            } catch (_) {}
-          } else {
-            console.log("Firebase Auth arka plan durumu:", authErr.code || authErr.message);
-          }
-        }
-
-      } catch (err) {
-        console.error("Giriş hatası:", err);
-        showAuthError("Giriş yapılırken bir hata oluştu: " + (err.message || err));
-      } finally {
-        if (btn) btn.disabled = false;
-        if (btnText) btnText.innerText = "Giriş Yap";
-      }
+    // Güvenlik: Düz metin şifre doğrulaması kaldırıldı; tüm oturumlar Firebase Google Auth ile açılır.
+    async function executeLogin() {
+      showAuthError("Güvenlik politikası gereği lütfen 'Google ile Giriş Yap / Kaydol' butonunu kullanınız.");
     }
 
     // ================= GOOGLE İLE GİRİŞ YAP / KAYDOL (ANDROID UYGULAMA İLE BİREBİR) =================
@@ -6845,14 +6479,11 @@
 
         try {
           await setDoc(doc(db, "users", targetDocId), {
-            userId: targetDocId,
-            email: emailLower,
             username: resolvedUsername,
             displayName: resolvedName,
             isOnline: true,
             lastActiveMillis: now,
-            isDeleted: false,
-            isBlocked: false,
+            updatedAtMillis: now,
             updatedAt: serverTimestamp()
           }, { merge: true });
         } catch (err) {
@@ -6984,242 +6615,10 @@
       }
     };
 
-    // Yeni Personel Kaydı Gönderimi (Firebase Authentication)
+    // Güvenlik: Açık kayıt formu üzerinden mevcut hesapları ezme/engel kaldırma kapatıldı; tüm kayıtlar Google Sign-In üzerinden doğrulanır.
     window.handleRegisterSubmit = async function(e) {
-      e.preventDefault();
-      const uName = document.getElementById("regUsername").value.trim().toLowerCase();
-      const dName = document.getElementById("regDisplayName").value.trim();
-      const emailVal = document.getElementById("regEmail").value.trim().toLowerCase();
-      const passVal = document.getElementById("regPassword").value.trim();
-      const deptVal = document.getElementById("regDept").value;
-      const phoneVal = document.getElementById("regPhone").value.trim();
-
-      if (!uName || !dName || !emailVal || !passVal) {
-        showAuthError("Lütfen yıldızlı (*) tüm alanları eksiksiz doldurunuz.");
-        return;
-      }
-      if (passVal.length < 6) {
-        showAuthError("Şifreniz en az 6 karakter olmalıdır (Firebase Güvenlik Kuralı).");
-        return;
-      }
-
-      const regBtn = document.getElementById("authRegisterSubmitBtn");
-      const regBtnText = document.getElementById("authRegisterBtnText");
-      if (regBtn) regBtn.disabled = true;
-      if (regBtnText) regBtnText.innerText = "Kayıt Oluşturuluyor...";
-
-      try {
-        let uid = null;
-        let isFallback = false;
-
-        try {
-          const userCredential = await createUserWithEmailAndPassword(auth, emailVal, passVal);
-          uid = userCredential.user.uid;
-        } catch (authErr) {
-          const errCode = (authErr && (authErr.code || "")) || "";
-          const errMsg = (authErr && (authErr.message || "")) || "";
-          const isEmailInUse = errCode === "auth/email-already-in-use" ||
-                               errMsg.includes("email-already-in-use") ||
-                               String(authErr).includes("email-already-in-use");
-
-          console.log("Firebase Auth yanıtı:", errCode || errMsg);
-
-          if (isEmailInUse) {
-            console.log("E-posta Auth havuzunda mevcut, hesap aktifleştirilip şifre eşitleniyor:", emailVal);
-            try {
-              const signCred = await signInWithEmailAndPassword(auth, emailVal, passVal);
-              uid = signCred.user.uid;
-            } catch (signErr) {
-              // Kullanıcı yeni veya farklı bir şifre girmişse deterministic UID ile devam et
-              console.log("Yeni şifre girilmiş, Firestore profili üzerinden devam ediliyor:", signErr?.code);
-              uid = "user_" + emailVal.replace(/[@.]/g, "_");
-            }
-          } else if (errCode === "auth/operation-not-allowed" || errMsg.includes("operation-not-allowed")) {
-            isFallback = true;
-            const newDocRef = doc(collection(db, "users"));
-            uid = newDocRef.id;
-          } else {
-            // Bilinmeyen durumlarda bile personeli kilitleme, güvenli deterministik UID ile devam et
-            console.warn("Auth uyarısı, Firestore profili oluşturuluyor:", authErr);
-            uid = "user_" + emailVal.replace(/[@.]/g, "_");
-          }
-        }
-
-        if (!uid) {
-          uid = "user_" + emailVal.replace(/[@.]/g, "_");
-        }
-
-        // Eğer kullanıcı daha önce silinmiş veya engellenmişse, blocked_accounts ve deleted koleksiyonlarındaki kayıtları temizle
-        try {
-          const cleanPromises = [
-            deleteDoc(doc(db, "blocked_accounts", emailVal)),
-            deleteDoc(doc(db, "blocked_accounts", emailVal.replace(/\./g, "_"))),
-            deleteDoc(doc(db, "blocked_accounts", uName)),
-            deleteDoc(doc(db, "blocked_accounts", uName.replace(/\./g, "_"))),
-            deleteDoc(doc(db, "blocked_accounts", uid)),
-            deleteDoc(doc(db, "blocked_accounts", uid.replace(/\./g, "_"))),
-            deleteDoc(doc(db, "deleted_accounts", emailVal)),
-            deleteDoc(doc(db, "deleted_users", emailVal))
-          ];
-          await Promise.all(cleanPromises.map(p => p.catch(() => {})));
-        } catch (_) {}
-
-        // Varsa Firestore'daki eski kopyaları da yeni şifre ve sıfır yetki ile aktif hale getir
-        const regNow = Date.now();
-        try {
-          const existingUsers = await fetchCollectionFromCloud("users", { allowCacheFallback: true, sdkTimeoutMs: 5000, restTimeoutMs: 6000 });
-          const restorePromises = [];
-          existingUsers.forEach(d => {
-            const dEmail = (d.email || "").toLowerCase();
-            const dUser = (d.username || "").toLowerCase();
-            if ((dEmail && dEmail === emailVal) || (dUser && dUser === uName) || d.id === uid) {
-              restorePromises.push(setDoc(doc(db, "users", d.id), {
-                isBlocked: false,
-                isDeleted: false,
-                isHidden: false,
-                password: passVal,
-                passwordUpdatedAtMillis: regNow,
-                department: deptVal,
-                displayName: dName,
-                phoneNumber: phoneVal,
-                role: "OBSERVER",
-                allowedTabs: [],
-                editableTabs: [],
-                allowedSubPages: [],
-                editableSubPages: [],
-                allowedDashboardDepartments: [],
-                hasExplicitPermissions: true,
-                hasSubPagePermissions: true,
-                permissionsUpdatedAtMillis: regNow,
-                canCreateFault: false,
-                canCreateWorkOrder: false,
-                canExportExcel: false,
-                canManageSchedules: false,
-                canEditUtilityReferences: false,
-                canViewChat: false,
-                canSendChat: false,
-                canReopenTickets: false,
-                canDeleteAnyMessage: false,
-                canEditProfile: false,
-                updatedAt: serverTimestamp(),
-                updatedAtMillis: regNow
-              }, { merge: true }));
-            }
-          });
-          if (restorePromises.length > 0) {
-            await Promise.all(restorePromises.map(p => p.catch(() => {})));
-          }
-        } catch (_) {}
-
-        const newUserDoc = {
-          userId: uid,
-          username: uName,
-          displayName: dName,
-          email: emailVal,
-          department: deptVal,
-          phoneNumber: phoneVal,
-          password: passVal,
-          passwordUpdatedAtMillis: regNow,
-          role: "OBSERVER",
-          allowedTabs: [],
-          editableTabs: [],
-          allowedSubPages: [],
-          editableSubPages: [],
-          allowedDashboardDepartments: [],
-          allowedChatDepartments: [],
-          hasExplicitPermissions: true,
-          hasSubPagePermissions: true,
-          permissionsUpdatedAtMillis: regNow,
-          forceLogoutAfterMillis: 0,
-          canCreateFault: false,
-          canCreateWorkOrder: false,
-          canExportExcel: false,
-          canManageSchedules: false,
-          canEditUtilityReferences: false,
-          canViewChat: false,
-          canSendChat: false,
-          canReopenTickets: false,
-          canDeleteAnyMessage: false,
-          canEditProfile: false,
-          isBlocked: false,
-          isDeleted: false,
-          isHidden: false,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-          updatedAtMillis: regNow
-        };
-
-        await setDoc(doc(db, "users", uid), newUserDoc, { merge: true });
-        newUserDoc.id = uid;
-        newUserDoc.loginAtMillis = regNow;
-        newUserDoc.initialForceLogoutAt = 0;
-
-        showAuthSuccess("Kaydınız başarıyla tamamlandı! Yönetici yetkilendirmesi bekleniyor...");
-        completeSuccessfulLogin(window.buildSessionPayload(newUserDoc), true, uName, isFallback);
-
-      } catch (err) {
-        console.error("Kayıt yakalama:", err);
-        const errStr = (err ? (err.message || err.code || String(err)) : "");
-
-        if (errStr.includes("email-already-in-use")) {
-          // İkincil güvenlik: Eğer hata dışarı sızarsa kullanıcıya hata göstermeden doğrudan aktifleştir ve sıfır yetkiyle aç
-          try {
-            const recNow = Date.now();
-            const fallbackUid = "user_" + emailVal.replace(/[@.]/g, "_");
-            const recoveredDoc = {
-              userId: fallbackUid,
-              username: uName,
-              displayName: dName,
-              email: emailVal,
-              department: deptVal,
-              phoneNumber: phoneVal,
-              password: passVal,
-              passwordUpdatedAtMillis: recNow,
-              role: "OBSERVER",
-              allowedTabs: [],
-              editableTabs: [],
-              allowedSubPages: [],
-              editableSubPages: [],
-              allowedDashboardDepartments: [],
-              allowedChatDepartments: [],
-              hasExplicitPermissions: true,
-              hasSubPagePermissions: true,
-              permissionsUpdatedAtMillis: recNow,
-              forceLogoutAfterMillis: 0,
-              canCreateFault: false,
-              canCreateWorkOrder: false,
-              canExportExcel: false,
-              canManageSchedules: false,
-              canEditUtilityReferences: false,
-              canViewChat: false,
-              canSendChat: false,
-              canReopenTickets: false,
-              canDeleteAnyMessage: false,
-              canEditProfile: false,
-              isBlocked: false,
-              isDeleted: false,
-              isHidden: false,
-              updatedAt: serverTimestamp(),
-              updatedAtMillis: recNow
-            };
-            await setDoc(doc(db, "users", fallbackUid), recoveredDoc, { merge: true });
-            recoveredDoc.loginAtMillis = recNow;
-            recoveredDoc.initialForceLogoutAt = 0;
-            try {
-              await deleteDoc(doc(db, "blocked_accounts", emailVal));
-              await deleteDoc(doc(db, "blocked_accounts", uName));
-            } catch (_) {}
-            showAuthSuccess("Kayıtlı hesabınız yeni şifrenizle aktifleştirildi! Giriş yapılıyor...");
-            completeSuccessfulLogin(window.buildSessionPayload(recoveredDoc), true, uName, false);
-            return;
-          } catch (_) {}
-        }
-
-        showAuthError("Kayıt sırasında hata oluştu: " + (err.message || err));
-      } finally {
-        if (regBtn) regBtn.disabled = false;
-        if (regBtnText) regBtnText.innerText = "Personel Olarak Kaydol ve Giriş Yap";
-      }
+      if (e && typeof e.preventDefault === "function") e.preventDefault();
+      showAuthError("Yeni personel kaydı yalnızca 'Google ile Giriş Yap / Kaydol' üzerinden doğrulanarak yapılmaktadır.");
     };
 
     // Hafıza veri havuzları
@@ -7462,8 +6861,8 @@
           window.currentAppVersion = data;
           renderAppVersionBadge();
           const verCodeNum = Number(data.versionCode || 0);
-          const expectedApkUrl = "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.3.apk";
-          if (isMasterNow && (verCodeNum < 63 || data.apkUrl !== expectedApkUrl)) {
+          const expectedApkUrl = "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.0.apk";
+          if (isMasterNow && (verCodeNum < 64 || data.apkUrl !== expectedApkUrl)) {
             seedInitialAppVersionInFirebase();
           }
         } else if (isMasterNow) {
@@ -10357,22 +9756,14 @@
                 </div>
               </div>
 
-              <!-- 2. Satır: Şifre Görüntüleme & Değiştirme Kutusu -->
-              <div class="mt-3 bg-amber-50/70 p-3 rounded-xl border border-amber-200 flex items-center justify-between gap-2">
+              <!-- 2. Satır: Güvenli Kimlik Doğrulama Durumu (Düz metin şifre DOM içinde tutulmaz) -->
+              <div class="mt-3 bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <i data-lucide="key" class="w-4 h-4 text-amber-700 flex-shrink-0"></i>
+                  <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700 flex-shrink-0"></i>
                   <div class="min-w-0">
-                    <div class="text-[10px] font-bold text-amber-800 uppercase tracking-wide">Giriş Şifresi:</div>
-                    <span id="${cardPassId}" class="font-mono text-xs font-black text-slate-800 tracking-wider">••••••••</span>
+                    <div class="text-[10px] font-bold text-emerald-800 uppercase tracking-wide">Kimlik Doğrulama</div>
+                    <span class="text-xs font-semibold text-slate-700 truncate block">Firebase Google Auth • ${escapeHtml(u.email || 'E-posta tanımlı değil')}</span>
                   </div>
-                </div>
-                <div class="flex items-center gap-1.5 flex-shrink-0">
-                  <button onclick="toggleCardPassword('${escapeJsSingle(u.id)}', '${escapeJsSingle(pass)}')" class="px-2 py-1 bg-white hover:bg-amber-100 text-amber-900 text-[11px] font-bold rounded-lg border border-amber-300 shadow-sm transition flex items-center gap-1">
-                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Göster
-                  </button>
-                  <button onclick="changeUserPassword('${escapeJsSingle(u.id)}', '${escapeJsSingle(cleanName)}', '${escapeJsSingle(pass)}')" class="px-2 py-1 bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold rounded-lg shadow-sm transition">
-                    Şifre Değiştir
-                  </button>
                 </div>
               </div>
 
@@ -10570,73 +9961,10 @@
       }
     };
 
-    // Şifre Göster / Gizle (Kart İçinde)
-    window.toggleCardPassword = function(userId, realPass) {
-      const el = document.getElementById(`cardPass_${userId}`);
-      if (!el) return;
-      if (el.innerText === "••••••••") {
-        el.innerText = realPass || "(Tanımlı değil)";
-        el.classList.add("text-blue-900");
-      } else {
-        el.innerText = "••••••••";
-        el.classList.remove("text-blue-900");
-      }
-    };
-
-    // Şifre Değiştir (Tüm kopya belgelerde passwordUpdatedAtMillis ile eşitler)
-    window.changeUserPassword = async function(userId, name, currentPass) {
-      const newPass = prompt(`'${name}' personeli için yeni giriş şifresini yazınız (büyük/küçük harf duyarlıdır):`, currentPass || "");
-      if (!newPass || !newPass.trim()) return;
-      const trimmedPass = newPass.trim();
-
-      try {
-        const nowTs = Date.now();
-        const targetUser = (window.allUsers || []).find(u => u.id === userId || u.userId === userId);
-        const targetEmail = (targetUser?.email || "").trim().toLowerCase();
-        const targetUsername = (targetUser?.username || "").trim().toLowerCase();
-        const targetUid = (targetUser?.userId || targetUser?.id || userId || "").trim().toLowerCase();
-        const isTargetMaster = window.isMasterUser(targetUser) || targetEmail === "usluozaykagan@gmail.com" || targetUsername === "usluozaykagan";
-
-        const passPayload = {
-          password: trimmedPass,
-          passwordUpdatedAtMillis: nowTs,
-          updatedAtMillis: nowTs,
-          updatedAt: serverTimestamp()
-        };
-
-        const syncPromises = [
-          setDoc(doc(db, "users", userId), passPayload, { merge: true })
-        ];
-
-        const snap = await getDocsFromServer(collection(db, "users"));
-        snap.forEach(d => {
-          const dData = d.data() || {};
-          const dEmail = (dData.email || "").trim().toLowerCase();
-          const dUname = (dData.username || "").trim().toLowerCase();
-          const dUid = (dData.userId || "").trim().toLowerCase();
-          const dId = d.id.trim().toLowerCase();
-          const isMatch = (d.id === userId) ||
-                          (targetUid && (dId === targetUid || dUid === targetUid)) ||
-                          (targetEmail && (dEmail === targetEmail || dEmail.replace(/\./g, "_") === targetEmail.replace(/\./g, "_"))) ||
-                          (targetUsername && (dUname === targetUsername || dUname.replace(/\./g, "_") === targetUsername.replace(/\./g, "_"))) ||
-                          (isTargetMaster && (d.id === "admin_uslu" || d.id === "master_admin" || d.id === "admin_master_1"));
-          if (isMatch) {
-            syncPromises.push(setDoc(doc(db, "users", d.id), passPayload, { merge: true }));
-          }
-        });
-
-        await Promise.all(syncPromises);
-        if (targetUser) {
-          targetUser.password = trimmedPass;
-          targetUser.passwordUpdatedAtMillis = nowTs;
-          targetUser.updatedAtMillis = nowTs;
-        }
-        renderTeam();
-        alert(`✅ '${name}' adlı personelin şifresi bulutta tüm cihazlar için güncellendi.`);
-      } catch (err) {
-        console.error("Şifre güncelleme hatası:", err);
-        alert("Şifre güncellenirken hata oluştu: " + err.message);
-      }
+    // Güvenlik: Düz metin şifre gösterme ve yazma işlemleri kaldırılmıştır.
+    window.toggleCardPassword = function() {};
+    window.changeUserPassword = async function() {
+      alert("🔒 Güvenlik politikası gereği düz metin şifreler kaldırılmıştır. Personeller Google hesapları ile güvenli giriş yapmaktadır.");
     };
 
     // Hesabı Engelle / Engeli Kaldır (Hem Web Hem Telefondan Anında Oturum Kapatır)
@@ -11596,36 +10924,42 @@
         ? [window.ALL_FACTORY_LABEL]
         : window.getChatDeptVisibilityResult("adminNew", dept);
 
-      if (!name || !username || !password) {
-        alert("Lütfen Ad Soyad, Kullanıcı Adı ve Şifre alanlarını doldurunuz.");
+      const cleanEmailLower = email.trim().toLowerCase();
+      const cleanUserLower = username.trim().toLowerCase();
+      if (!name || !cleanUserLower || !cleanEmailLower) {
+        alert("Lütfen Ad Soyad, Kullanıcı Adı ve Google E-posta alanlarını doldurunuz.");
+        return;
+      }
+      if (cleanEmailLower === "usluozaykagan@gmail.com" || cleanUserLower === "usluozaykagan") {
+        alert("⛔ Ana yönetici hesabı bu ekrandan yeniden oluşturulamaz.");
+        return;
+      }
+      const duplicateUser = (window.allUsers || []).find(u =>
+        !u.isDeleted && (
+          ((u.email || "").trim().toLowerCase() === cleanEmailLower) ||
+          ((u.username || "").trim().toLowerCase() === cleanUserLower)
+        )
+      );
+      if (duplicateUser) {
+        alert("⛔ Bu e-posta veya kullanıcı adı sistemde zaten kayıtlıdır.");
         return;
       }
 
       const now = Date.now();
       const newUserId = "user_" + now;
-      const finalCanCreateFault = isMasterTarget || newEditableSubs.includes("elec_faults");
-      const finalCanCreateWo = isMasterTarget || newEditableSubs.includes("elec_work_orders");
-      const finalCanManageSched = isMasterTarget || newEditableSubs.includes("elec_schedules") || canSchedulesPerm;
-      const finalCanUtilRefs = isMasterTarget || newEditableSubs.includes("util_references") || canUtilRefs;
+      const finalCanCreateFault = newEditableSubs.includes("elec_faults");
+      const finalCanCreateWo = newEditableSubs.includes("elec_work_orders");
+      const finalCanManageSched = newEditableSubs.includes("elec_schedules") || canSchedulesPerm;
+      const finalCanUtilRefs = newEditableSubs.includes("util_references") || canUtilRefs;
 
       try {
-        if (email) {
-          try { await deleteDoc(doc(db, "blocked_accounts", email.toLowerCase())); } catch (_) {}
-          try { await deleteDoc(doc(db, "blocked_accounts", email.toLowerCase().replace(/\./g, "_"))); } catch (_) {}
-        }
-        if (username) {
-          try { await deleteDoc(doc(db, "blocked_accounts", username.toLowerCase())); } catch (_) {}
-          try { await deleteDoc(doc(db, "blocked_accounts", username.toLowerCase().replace(/\./g, "_"))); } catch (_) {}
-        }
-
         await setDoc(doc(db, "users", newUserId), {
           id: newUserId,
           userId: newUserId,
           displayName: name,
-          username: username.toLowerCase(),
-          password: password,
-          passwordUpdatedAtMillis: now,
-          email: email,
+          username: cleanUserLower,
+          email: cleanEmailLower,
+          authProvider: "google",
           department: dept,
           role: role,
           phoneNumber: phone,
@@ -11661,7 +10995,7 @@
         closeModal('modalAddUserAdmin');
         document.getElementById("adminNewName").value = "";
         document.getElementById("adminNewUsername").value = "";
-        document.getElementById("adminNewPassword").value = "";
+        if (document.getElementById("adminNewPassword")) document.getElementById("adminNewPassword").value = "";
         document.getElementById("adminNewEmail").value = "";
         document.getElementById("adminNewPhone").value = "";
         alert(`✅ '${name}' personeli (${newAllowedTabs.length} sekme • ${newAllowedSubs.length} alt sayfa gör / ${newEditableSubs.length} düzenle) kaydedildi.`);
@@ -11842,11 +11176,7 @@
         updatedAt: serverTimestamp(),
         updatedAtMillis: now
       };
-      const isPasswordChanged = newPassword.length > 0 && newPassword !== origPass;
-      if (isPasswordChanged) {
-        updateData.password = newPassword;
-        updateData.passwordUpdatedAtMillis = now;
-      }
+      // Güvenlik: Firestore'da düz metin şifre saklanmaz.
 
       try {
         await setDoc(doc(db, "users", docId), updateData, { merge: true });
@@ -13270,10 +12600,7 @@
           updatedAtMillis: nowTs,
           updatedAt: serverTimestamp()
         };
-        if (newPass) {
-          updatePayload.password = newPass;
-          updatePayload.passwordUpdatedAtMillis = nowTs;
-        }
+        // Güvenlik: Firestore'da düz metin şifre saklanmaz.
 
         // Firestore üzerindeki TÜM eşleşen kullanıcı belgelerini CANLI sunucudan bul ve güncelle (Yetkileri ASLA ezme!)
         let updatedCount = 0;
@@ -13634,8 +12961,13 @@
 
     // YARDIMCI VE BİÇİMLENDİRME FONKSİYONLARI
     function escapeCsv(str) {
-      if (!str) return "";
-      return String(str).replace(/"/g, '""');
+      if (str === null || str === undefined) return "";
+      let s = String(str);
+      // CSV / Excel Formül Enjeksiyon Koruması (OWASP)
+      if (/^[=+\-@\t\r]/.test(s)) {
+        s = "'" + s;
+      }
+      return s.replace(/"/g, '""');
     }
 
     function escapeHtml(str) {
@@ -13650,10 +12982,18 @@
 
     function escapeJsSingle(str) {
       if (str === null || str === undefined) return "";
+      // HTML öznitelik kaçışına (çift tırnak/XSS) karşı güvenli JS hex/unicode kaçışı
       return String(str)
         .replace(/\\/g, "\\\\")
-        .replace(/'/g, "\\'")
-        .replace(/\r?\n/g, " ");
+        .replace(/'/g, "\\x27")
+        .replace(/"/g, "\\x22")
+        .replace(/</g, "\\x3c")
+        .replace(/>/g, "\\x3e")
+        .replace(/&/g, "\\x26")
+        .replace(/`/g, "\\x60")
+        .replace(/\r?\n/g, " ")
+        .replace(/\u2028/g, "\\u2028")
+        .replace(/\u2029/g, "\\u2029");
     }
 
     function formatIntervened(item) {
@@ -22925,17 +22265,17 @@
 
     function renderAppVersionBadge() {
       const v = window.currentAppVersion || {
-        versionName: "1.9.3",
-        versionCode: 63,
+        versionName: "2.0.0",
+        versionCode: 64,
         releaseDate: "2026-12-04",
-        title: "Tekinak CMMS v1.9.3",
+        title: "Tekinak CMMS v2.0.0",
         changelog: [
-          "Malzeme Takip Listesi iyileştirildi: stok +/- değişiminde ekran yukarı kayma sorunu giderildi, ara satır silindiğinde numaralar otomatik yeniden sıralanıyor ve basılı tutunca Düzenle / Sil menüsü açılıyor (v1.9.3 - Kod: 63)."
+          "Kapsamlı güvenlik güncellemesi: Firebase Auth zorunlu kimlik doğrulama, rol tabanlı Firestore erişim kuralları, doğrulanmış HTTPS APK güncelleme, XSS/CSV/Excel korumaları ve güvenli dosya paylaşımı (v2.0.0 - Kod: 64)."
         ]
       };
-      const vName = v.versionName || "1.9.3";
-      const vCode = Number(v.versionCode || 63);
-      const localApkHref = `tekinak-bakim-v1.9.3.apk?v=${vCode}`;
+      const vName = v.versionName || "2.0.0";
+      const vCode = Number(v.versionCode || 64);
+      const localApkHref = `tekinak-bakim-v2.0.0.apk?v=${vCode}`;
       const localApkFileName = `tekinak-bakim-v${vName}.apk`;
 
       const badgeText = document.getElementById("topVersionBadgeText");
@@ -23003,7 +22343,7 @@
     };
 
     window.dismissWebUpdateBanner = function() {
-      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 63);
+      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 64);
       localStorage.setItem("tekinak_dismissed_ver_" + vCode, "1");
       const banner = document.getElementById("webAppUpdateBanner");
       if (banner) banner.classList.add("hidden");
@@ -23012,15 +22352,15 @@
     async function seedInitialAppVersionInFirebase() {
       try {
         const initialData = {
-          versionCode: 63,
-          versionName: "1.9.3",
-          releaseTag: "v1.9.3",
+          versionCode: 64,
+          versionName: "2.0.0",
+          releaseTag: "v2.0.0",
           releaseDate: new Date().toISOString().slice(0, 10),
-          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.3.apk",
+          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.0.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.9.3",
+          title: "Tekinak CMMS v2.0.0",
           changelog: [
-            "Malzeme Takip Listesi iyileştirildi: stok +/- değişiminde ekran yukarı kayma sorunu giderildi, ara satır silindiğinde numaralar otomatik yeniden sıralanıyor ve basılı tutunca Düzenle / Sil menüsü açılıyor (v1.9.3 - Kod: 63)."
+            "Kapsamlı güvenlik güncellemesi: Firebase Auth zorunlu kimlik doğrulama, rol tabanlı Firestore erişim kuralları, doğrulanmış HTTPS APK güncelleme, XSS/CSV/Excel korumaları ve güvenli dosya paylaşımı (v2.0.0 - Kod: 64)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -23039,11 +22379,11 @@
         alert("⛔ Yetkisiz İşlem: Mobil sürüm güncelleme yönetimi yalnızca usluozaykagan@gmail.com hesabına tanımlıdır.");
         return;
       }
-      const v = window.currentAppVersion || { versionCode: 63, versionName: "1.9.3", title: "Tekinak CMMS v1.9.3", apkUrl: "", changelog: [] };
-      document.getElementById("verFormCode").value = v.versionCode || 63;
-      document.getElementById("verFormName").value = v.versionName || "1.9.3";
-      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "1.9.3"})`;
-      document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.3.apk";
+      const v = window.currentAppVersion || { versionCode: 64, versionName: "2.0.0", title: "Tekinak CMMS v2.0.0", apkUrl: "", changelog: [] };
+      document.getElementById("verFormCode").value = v.versionCode || 64;
+      document.getElementById("verFormName").value = v.versionName || "2.0.0";
+      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "2.0.0"})`;
+      document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.0.apk";
       document.getElementById("verFormChangelog").value = (v.changelog && v.changelog.length) ? v.changelog.join("\n") : "Yeni bakım özellikleri ve performans iyileştirmeleri eklendi.";
       document.getElementById("modalAppVersion").classList.remove("hidden");
     };
@@ -23058,7 +22398,7 @@
       const code = parseInt(document.getElementById("verFormCode").value.trim(), 10);
       const name = document.getElementById("verFormName").value.trim();
       const title = document.getElementById("verFormTitle").value.trim();
-      const apkUrl = document.getElementById("verFormApkUrl").value.trim() || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.3.apk";
+      const apkUrl = document.getElementById("verFormApkUrl").value.trim() || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.0.apk";
       const changelogRaw = document.getElementById("verFormChangelog").value.trim();
       const changelog = changelogRaw.split("\n").map(s => s.trim()).filter(s => s.length > 0);
 
@@ -23067,7 +22407,16 @@
         return;
       }
       if (!name) {
-        alert("Lütfen sürüm adı giriniz (örn: 1.9.3).");
+        alert("Lütfen sürüm adı giriniz (örn: 2.0.0).");
+        return;
+      }
+      const isTrustedApkUrl = (u) => typeof u === "string" && (
+        u.startsWith("https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/") ||
+        u.startsWith("https://github.com/usluozaykagan/tekinak-cmms-web/releases/") ||
+        u.startsWith("https://usluozaykagan.github.io/tekinak-cmms-web/")
+      );
+      if (!isTrustedApkUrl(apkUrl)) {
+        alert("⛔ Güvenlik Engeli: APK bağlantısı yalnızca resmi HTTPS GitHub deposu adreslerinden biri olabilir.");
         return;
       }
 
@@ -23127,15 +22476,15 @@
       }
       try {
         const payload = {
-          versionCode: 63,
-          versionName: "1.9.3",
-          releaseTag: "v1.9.3",
+          versionCode: 64,
+          versionName: "2.0.0",
+          releaseTag: "v2.0.0",
           releaseDate: new Date().toISOString().slice(0, 10),
-          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.3.apk",
+          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.0.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v1.9.3",
+          title: "Tekinak CMMS v2.0.0",
           changelog: [
-            "Malzeme Takip Listesi iyileştirildi: stok +/- değişiminde ekran yukarı kayma sorunu giderildi, ara satır silindiğinde numaralar otomatik yeniden sıralanıyor ve basılı tutunca Düzenle / Sil menüsü açılıyor (v1.9.3 - Kod: 63)."
+            "Kapsamlı güvenlik güncellemesi: Firebase Auth zorunlu kimlik doğrulama, rol tabanlı Firestore erişim kuralları, doğrulanmış HTTPS APK güncelleme, XSS/CSV/Excel korumaları ve güvenli dosya paylaşımı (v2.0.0 - Kod: 64)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -23144,7 +22493,7 @@
         window.currentAppVersion = payload;
         renderAppVersionBadge();
         closeModal("modalAppVersion");
-        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v1.9.3 (Kod: 63) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
+        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v2.0.0 (Kod: 64) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
       } catch (err) {
         alert("Eşitleme hatası: " + err.message);
       }
@@ -23728,7 +23077,7 @@
       }
     }, 2500);
 
-    // Oturum Kontrolü ve Başlatma (Sayfa Açıldığında)
+    // Oturum Kontrolü ve Başlatma (Fail-Closed: yalnızca doğrulanmış Firebase Auth oturumu kabul edilir)
     async function initAuthSession() {
       // Tarayıcı yerel hafızasında kalmış olabilecek eski şifre alanlarını derhal temizle
       window.scrubStoredPasswords();
@@ -23747,50 +23096,36 @@
         console.warn("Google redirect kontrol uyarısı:", redirErr);
       }
 
-      // Oturum hafızasını kontrol et (şifresiz oturum bilgisi)
-      const savedSession = sessionStorage.getItem("tekinak_session") || localStorage.getItem("tekinak_session");
-      if (savedSession) {
-        try {
-          const user = JSON.parse(savedSession);
-          if (user && (user.email || user.username)) {
-            delete user.password;
-            if (!user.loginAtMillis) {
-              user.loginAtMillis = Date.now();
-            }
-            if (user.initialForceLogoutAt === undefined) {
-              user.initialForceLogoutAt = Number(user.forceLogoutAfterMillis || 0);
-            }
-            // Not: Engelli/silinmiş hesap kontrolü startRealtimeSync() içindeki blocked_accounts & users onSnapshot dinleyicileriyle anlık yapılır (sayfa yenilemede ekstra getDocs okuması yapılmaz).
-            window.currentUser = user;
-            window.saveSafeSession(user);
-            startRealtimeSync();
-            updateTopBarUser(user);
-            if (typeof window.applyUserAccessibilitySettings === "function") {
-              window.applyUserAccessibilitySettings(user);
-            }
-            document.getElementById("authContainer").classList.add("hidden");
-            document.getElementById("mainApp").classList.remove("hidden");
-            window.switchToFirstAllowedTab();
-            lucide.createIcons();
-            return;
+      // Firebase Auth canlı kimlik doğrulama durumunu bekle (yerel localStorage verisine körü körüne güvenilmez!)
+      const fbUser = await new Promise((resolve) => {
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            resolve(auth.currentUser || null);
           }
-        } catch (_) {}
+        }, 4000);
+        const unsub = onAuthStateChanged(auth, (u) => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            try { unsub(); } catch (_) {}
+            resolve(u || null);
+          }
+        });
+      });
+
+      if (fbUser && (fbUser.email || (fbUser.providerData || []).some(p => p && p.email))) {
+        const ok = await completeGoogleAuthUser(fbUser);
+        if (ok) return;
       }
 
-      // Aktif oturum yoksa: Kesinlikle Giriş Ekranını göster, Ana Paneli gizli tut
-      // (Giriş öncesi 20+ onSnapshot açarak WebChannel bağlantısını boğmuyoruz; giriş anında başlatılır)
+      // Fail-closed: Doğrulanmış Firebase Auth oturumu yoksa yerel depoyu temizle ve giriş ekranını aç
+      localStorage.removeItem("tekinak_session");
+      sessionStorage.removeItem("tekinak_session");
       window.currentUser = null;
       document.getElementById("authContainer").classList.remove("hidden");
       document.getElementById("mainApp").classList.add("hidden");
-
-      // Eğer daha önce kaydedilmiş kullanıcı adı varsa formda hazırla
-      const savedUsername = localStorage.getItem("tekinak_saved_username");
-      if (savedUsername) {
-        const uInput = document.getElementById("authUsername");
-        const remCheck = document.getElementById("authRememberMe");
-        if (uInput) uInput.value = savedUsername;
-        if (remCheck) remCheck.checked = true;
-      }
       lucide.createIcons();
     }
 
