@@ -1,13 +1,13 @@
 {
-  "versionCode": 59,
-  "versionName": "1.8.9",
-  "releaseTag": "v1.8.9",
+  "versionCode": 60,
+  "versionName": "1.9.0",
+  "releaseTag": "v1.9.0",
   "releaseDate": "2026-12-03",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.8.9.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.9.0.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.8.9)",
+  "title": "Yeni Sürüm Mevcut (v1.9.0)",
   "changelog": [
-    "Kazan Dairesi ve Yardımcı Tesisler için tüm kayıtlı tarihler arşivi (limitsiz geçmiş, ay filtresi, arama ve tarih seçici) ile Ayarlar bölümüne İngilizce (English) dil seçeneği eklendi (v1.8.9 - Kod: 59)."
+    "Web ve Android genelinde tüm ekranlar, Elektrik Faturası, Yardımcı Tesisler, Paketleme, Üretim, Enerji Yönetimi ve durum rozetleri için eksiksiz İngilizce (English) dil desteği tamamlandı (v1.9.0 - Kod: 60)."
   ],
   "forceUpdate": false
 }
