@@ -1,13 +1,13 @@
 {
-  "versionCode": 58,
-  "versionName": "1.8.8",
-  "releaseTag": "v1.8.8",
+  "versionCode": 59,
+  "versionName": "1.8.9",
+  "releaseTag": "v1.8.9",
   "releaseDate": "2026-12-03",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.8.8.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v1.8.9.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v1.8.8)",
+  "title": "Yeni Sürüm Mevcut (v1.8.9)",
   "changelog": [
-    "İSG Uygunsuzluk Bildirimi (FR-İSG-UYG) evrakına doğrudan 'Evrakı Kapat' butonu (sabit alt çubuk ve DÖF bölümü) ile kapanış onay penceresi eklendi; evraklar tek dokunuşla kapatılıp kaydedilebilir (v1.8.8 - Kod: 58)."
+    "Kazan Dairesi ve Yardımcı Tesisler için tüm kayıtlı tarihler arşivi (limitsiz geçmiş, ay filtresi, arama ve tarih seçici) ile Ayarlar bölümüne İngilizce (English) dil seçeneği eklendi (v1.8.9 - Kod: 59)."
   ],
   "forceUpdate": false
 }
