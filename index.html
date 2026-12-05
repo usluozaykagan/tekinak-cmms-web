@@ -4007,11 +4007,14 @@
     import { 
       getAuth, 
       GoogleAuthProvider,
+      EmailAuthProvider,
       signInWithPopup,
       signInWithRedirect,
       getRedirectResult,
       signInWithEmailAndPassword, 
       createUserWithEmailAndPassword, 
+      linkWithCredential,
+      reauthenticateWithPopup,
       sendPasswordResetEmail,
       updatePassword,
       signOut, 
@@ -6412,7 +6415,20 @@
       if (!clean) return "";
       if (clean.includes("@")) return clean;
       const slug = normalizeUsernameSlug(clean);
+      if (slug === "usluozaykagan") return "usluozaykagan@gmail.com";
       return slug ? `${slug}@${INTERNAL_AUTH_DOMAIN}` : "";
+    }
+
+    function resolveLoginEmailCandidates(rawIdentifier) {
+      const clean = String(rawIdentifier || "").trim().toLowerCase();
+      if (!clean) return [];
+      if (clean.includes("@")) return [clean];
+      const slug = normalizeUsernameSlug(clean);
+      if (!slug) return [];
+      if (slug === "usluozaykagan") {
+        return ["usluozaykagan@gmail.com", `usluozaykagan@${INTERNAL_AUTH_DOMAIN}`];
+      }
+      return [`${slug}@${INTERNAL_AUTH_DOMAIN}`, `${slug}@gmail.com`];
     }
 
     window.switchAuthTab = function(tab) {
@@ -6498,10 +6514,10 @@
       }
     }
 
-    // Güvenli Firebase Authentication Şifreli Giriş (Kullanıcı adı -> @tekinak.local veya doğrudan E-posta)
+    // Güvenli Firebase Authentication Şifreli Giriş (Kullanıcı adı -> @tekinak.local / @gmail.com veya doğrudan E-posta)
     async function executeLogin(uVal, pVal, remember = true) {
-      const loginEmail = resolveAuthEmail(uVal);
-      if (!loginEmail || !pVal) {
+      const candidates = resolveLoginEmailCandidates(uVal);
+      if (!candidates.length || !pVal) {
         showAuthError("Lütfen kullanıcı adı/e-posta ve şifre alanlarını doldurunuz.");
         return;
       }
@@ -6513,7 +6529,22 @@
       if (errBanner) errBanner.classList.add("hidden");
 
       try {
-        const cred = await signInWithEmailAndPassword(auth, loginEmail, pVal);
+        let cred = null;
+        let lastErr = null;
+        for (let i = 0; i < candidates.length; i++) {
+          try {
+            cred = await signInWithEmailAndPassword(auth, candidates[i], pVal);
+            break;
+          } catch (attemptErr) {
+            lastErr = attemptErr;
+            const c = (attemptErr && attemptErr.code) || "";
+            const retryable = (c === "auth/invalid-credential" || c === "auth/user-not-found" || c === "auth/wrong-password");
+            if (!retryable || i === candidates.length - 1) {
+              throw attemptErr;
+            }
+          }
+        }
+        if (!cred) throw (lastErr || new Error("Giriş başarısız"));
         if (remember && uVal) {
           localStorage.setItem("tekinak_saved_username", uVal);
         }
@@ -6522,7 +6553,7 @@
         const code = (err && err.code) || "";
         console.warn("Firebase password login error:", code);
         if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-          showAuthError("Kullanıcı adı/e-posta veya şifre hatalı. (Hesabınız henüz şifreli girişe tanımlı değilse 'Yeni Kayıt' sekmesinden hesap oluşturabilir veya Google ile giriş yapabilirsiniz.)");
+          showAuthError("Kullanıcı adı/e-posta veya şifre hatalı. (Google hesabınıza şifre tanımlamak için önce 'Google ile Giriş Yap' deyip Profil ekranından yeni şifre belirleyebilirsiniz.)");
         } else if (code === "auth/invalid-email") {
           showAuthError("Geçerli bir kullanıcı adı veya e-posta adresi giriniz.");
         } else if (code === "auth/user-disabled") {
@@ -6541,14 +6572,15 @@
     }
 
     window.handlePasswordReset = async function() {
-      const uVal = (document.getElementById("authUsername")?.value || "").trim();
-      if (!uVal || !uVal.includes("@") || uVal.toLowerCase().endsWith("@" + INTERNAL_AUTH_DOMAIN)) {
+      const raw = (document.getElementById("authUsername")?.value || "").trim();
+      const resolved = resolveAuthEmail(raw);
+      if (!resolved || !resolved.includes("@") || resolved.toLowerCase().endsWith("@" + INTERNAL_AUTH_DOMAIN)) {
         showAuthError("Şifre sıfırlama bağlantısı yalnızca gerçek e-posta adreslerine gönderilebilir. Dahili kullanıcı adınız için yöneticinizle iletişime geçiniz.");
         return;
       }
       try {
-        await sendPasswordResetEmail(auth, uVal.toLowerCase());
-        showAuthSuccess(`Şifre sıfırlama bağlantısı '${uVal.toLowerCase()}' adresine gönderildi.`);
+        await sendPasswordResetEmail(auth, resolved.toLowerCase());
+        showAuthSuccess(`Şifre sıfırlama bağlantısı '${resolved.toLowerCase()}' adresine gönderildi. (Spam/Gereksiz klasörünü de kontrol ediniz.)`);
       } catch (err) {
         showAuthError("Şifre sıfırlama isteği gönderilemedi: " + (err?.message || err?.code || "Hata"));
       }
@@ -12893,6 +12925,10 @@
         alert("Lütfen ad soyad ve kullanıcı adını boş bırakmayınız.");
         return;
       }
+      if (newPass && newPass.length < 6) {
+        alert("Yeni şifre en az 6 karakter olmalıdır.");
+        return;
+      }
 
       if (btn) {
         btn.disabled = true;
@@ -12986,11 +13022,50 @@
         // Tüm güncellemelerin Firestore'a tam yazılmasını bekle
         await Promise.all(updatePromises);
 
-        // Firebase Auth şifresi
+        // Firebase Auth şifresi (Google hesabına şifre bağlama + mevcut şifreyi güncelleme)
+        let passwordUpdatedInAuth = false;
         if (auth.currentUser && newPass) {
+          const authEmail = (auth.currentUser.email || uEmail || "").trim().toLowerCase();
+          const hasPasswordProvider = (auth.currentUser.providerData || []).some(p => p && p.providerId === "password");
+          const hasGoogleProvider = (auth.currentUser.providerData || []).some(p => p && p.providerId === "google.com");
+
+          const applyAuthPassword = async () => {
+            if (!hasPasswordProvider && authEmail) {
+              try {
+                const emailCred = EmailAuthProvider.credential(authEmail, newPass);
+                await linkWithCredential(auth.currentUser, emailCred);
+              } catch (linkErr) {
+                if (linkErr?.code === "auth/provider-already-linked") {
+                  await updatePassword(auth.currentUser, newPass);
+                } else {
+                  throw linkErr;
+                }
+              }
+            } else {
+              await updatePassword(auth.currentUser, newPass);
+            }
+          };
+
           try {
-            await updatePassword(auth.currentUser, newPass);
-          } catch (_) {}
+            await applyAuthPassword();
+            passwordUpdatedInAuth = true;
+          } catch (pwErr) {
+            if (pwErr?.code === "auth/requires-recent-login" && hasGoogleProvider) {
+              try {
+                await reauthenticateWithPopup(auth.currentUser, new GoogleAuthProvider());
+                await applyAuthPassword();
+                passwordUpdatedInAuth = true;
+              } catch (reauthErr) {
+                throw new Error("Şifre güncellenemedi (yeniden Google doğrulaması gerekli): " + (reauthErr?.message || reauthErr?.code || "Hata"));
+              }
+            } else if (pwErr?.code === "auth/requires-recent-login") {
+              throw new Error("Güvenlik gereği şifre değiştirmek için oturumu kapatıp tekrar giriş yaptıktan hemen sonra deneyiniz.");
+            } else if (pwErr?.code === "auth/weak-password") {
+              throw new Error("Şifre çok zayıf. Lütfen en az 6 karakterli daha güçlü bir şifre belirleyiniz.");
+            } else {
+              throw new Error("Firebase Authentication şifresi kaydedilemedi: " + (pwErr?.message || pwErr?.code || "Hata"));
+            }
+          }
         }
 
         // Oturum listesini güncelle (Şifre yerel oturumda ASLA saklanmaz)
@@ -13008,10 +13083,6 @@
             u.department = newDept;
             u.phoneNumber = newPhone;
             u.updatedAtMillis = nowTs;
-            if (newPass) {
-              u.password = newPass;
-              u.passwordUpdatedAtMillis = nowTs;
-            }
           }
         });
 
@@ -13022,7 +13093,7 @@
 
         closeModal('modalEditProfile');
         document.getElementById("profPassword").value = "";
-        alert(newPass ? "Profil bilgileriniz ve yeni şifreniz bulutta başarıyla güncellendi! (Tüm cihazlarda geçerlidir)" : "Profil bilgileriniz başarıyla güncellendi.");
+        alert(passwordUpdatedInAuth ? "Profil bilgileriniz ve yeni giriş şifreniz Firebase Authentication üzerinde başarıyla kaydedildi! Artık kullanıcı adınız veya e-postanız ve yeni şifrenizle giriş yapabilirsiniz." : "Profil bilgileriniz başarıyla güncellendi.");
       } catch (err) {
         console.error("Profil Firestore güncelleme hatası:", err);
         alert("Güncelleme sırasında hata oluştu: " + (err.message || err));
