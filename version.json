@@ -1,13 +1,13 @@
 {
-  "versionCode": 65,
-  "versionName": "2.0.1",
-  "releaseTag": "v2.0.1",
+  "versionCode": 66,
+  "versionName": "2.0.2",
+  "releaseTag": "v2.0.2",
   "releaseDate": "2026-12-04",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.1.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.2.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.0.1)",
+  "title": "Yeni Sürüm Mevcut (v2.0.2)",
   "changelog": [
-    "Mevcut personel profilleri için otomatik Firebase Auth UID taşıma, güvenli Firestore rol denetimi, eski sürümler için güncelleme bildirimi ve kararlılık iyileştirmeleri (v2.0.1 - Kod: 65)."
+    "Yeni sürüm güncellemesi: Firebase Auth kimlik doğrulama, otomatik profil UID taşıma, güncel güvenlik kuralları ve kararlılık iyileştirmeleri (v2.0.2 - Kod: 66)."
   ],
   "forceUpdate": false
 }
