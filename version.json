@@ -1,13 +1,13 @@
 {
-  "versionCode": 67,
-  "versionName": "2.0.3",
-  "releaseTag": "v2.0.3",
+  "versionCode": 68,
+  "versionName": "2.0.4",
+  "releaseTag": "v2.0.4",
   "releaseDate": "2026-12-05",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.3.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.4.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.0.3)",
+  "title": "Yeni Sürüm Mevcut (v2.0.4)",
   "changelog": [
-    "Şifreli giriş ve profil şifre bağlama iyileştirmeleri, otomatik profil UID taşıma, güncel APK dağıtım paketi ve kararlılık iyileştirmeleri (v2.0.3 - Kod: 67)."
+    "Android uygulamasına kullanıcı adı/e-posta + şifre ile giriş, yeni kayıt, şifre sıfırlama ve profil üzerinden şifre bağlama eklendi (v2.0.4 - Kod: 68)."
   ],
   "forceUpdate": false
 }
