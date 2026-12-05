@@ -1,13 +1,13 @@
 {
-  "versionCode": 68,
-  "versionName": "2.0.4",
-  "releaseTag": "v2.0.4",
+  "versionCode": 69,
+  "versionName": "2.0.5",
+  "releaseTag": "v2.0.5",
   "releaseDate": "2026-12-05",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.4.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.5.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.0.4)",
+  "title": "Yeni Sürüm Mevcut (v2.0.5)",
   "changelog": [
-    "Android uygulamasına kullanıcı adı/e-posta + şifre ile giriş, yeni kayıt, şifre sıfırlama ve profil üzerinden şifre bağlama eklendi (v2.0.4 - Kod: 68)."
+    "Tüm personel için kullanıcı adı eşleştirme indeksi (username_index) ve yönetici panelinden şifreli Firebase Auth hesabı aktifleştirme eklendi (v2.0.5 - Kod: 69)."
   ],
   "forceUpdate": false
 }
