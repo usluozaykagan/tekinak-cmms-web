@@ -11606,9 +11606,10 @@
         canEditProfile: canEditProf,
         permissionsUpdatedAtMillis: now,
         updatedAt: serverTimestamp(),
-        updatedAtMillis: now
+        updatedAtMillis: now,
+        password: deleteField()
       };
-      // Güvenlik: Firestore'da düz metin şifre saklanmaz.
+      // Güvenlik: Firestore'da düz metin şifre saklanmaz; eski kayıtlardaki şifre alanı da temizlenir.
 
       try {
         await setDoc(doc(db, "users", docId), updateData, { merge: true });
@@ -11677,6 +11678,7 @@
                     await setDoc(doc(db, "users", oldId), {
                       isHidden: true,
                       migratedToUid: newAuthUid,
+                      password: deleteField(),
                       updatedAtMillis: now,
                       updatedAt: serverTimestamp()
                     }, { merge: true });
@@ -11715,6 +11717,7 @@
 
         if (targetUser) {
           Object.assign(targetUser, updateData);
+          delete targetUser.password;
           targetUser.updatedAtMillis = now;
         }
 
