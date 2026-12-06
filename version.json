@@ -1,13 +1,13 @@
 {
-  "versionCode": 69,
-  "versionName": "2.0.5",
-  "releaseTag": "v2.0.5",
-  "releaseDate": "2026-12-05",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.5.apk",
+  "versionCode": 70,
+  "versionName": "2.0.6",
+  "releaseTag": "v2.0.6",
+  "releaseDate": "2026-12-06",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.6.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.0.5)",
+  "title": "Yeni Sürüm Mevcut (v2.0.6)",
   "changelog": [
-    "Tüm personel için kullanıcı adı eşleştirme indeksi (username_index) ve yönetici panelinden şifreli Firebase Auth hesabı aktifleştirme eklendi (v2.0.5 - Kod: 69)."
+    "Elektrik faturası modülü OG Çift Terimli + SKTT ((PTF + YEKDEM) × KBK), kümülatif sayaç endeks modu, Makarna (×6.300) ve Değirmen (×4.725) çarpanları, otomatik Ri %/Rc % ve 30 günlük tahmin ile güncellendi (v2.0.6 - Kod: 70)."
   ],
   "forceUpdate": false
 }
