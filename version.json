@@ -1,13 +1,13 @@
 {
-  "versionCode": 75,
-  "versionName": "2.1.1",
-  "releaseTag": "v2.1.1",
+  "versionCode": 76,
+  "versionName": "2.1.2",
+  "releaseTag": "v2.1.2",
   "releaseDate": "2026-12-07",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.1.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.2.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.1.1)",
+  "title": "Yeni Sürüm Mevcut (v2.1.2)",
   "changelog": [
-    "Elektrik faturasında Günlük Tüketim ve Sabit T1/T2/T3 modları kaldırıldı; sistem yalnızca Kümülatif Sayaç Endeksi ((Son − İlk) × Çarpan) ve Enerjisa OG Çift Terim formülüyle çalışacak şekilde sadeleştirildi, sayaç verileri tamamen manuel girişe bırakıldı (v2.1.1 - Kod: 75)."
+    "Tüm sayaç verileri için 3 ondalıklı manuel giriş, trafo bazlı opsiyonel PTF ve Enerjisa Diğer Bedeller girişi, Enerjisa ÖZET BİLGİLER dökümü ve Gerçek Fatura ile yan yana karşılaştırma (Fark ₺ / Sapma %) eklendi (v2.1.2 - Kod: 76)."
   ],
   "forceUpdate": false
 }
