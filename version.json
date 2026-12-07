@@ -1,13 +1,13 @@
 {
-  "versionCode": 73,
-  "versionName": "2.0.9",
-  "releaseTag": "v2.0.9",
-  "releaseDate": "2026-12-06",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.0.9.apk",
+  "versionCode": 74,
+  "versionName": "2.1.0",
+  "releaseTag": "v2.1.0",
+  "releaseDate": "2026-12-07",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.0.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.0.9)",
+  "title": "Yeni Sürüm Mevcut (v2.1.0)",
   "changelog": [
-    "OG Çift Terimli elektrik faturasında Makarna (2.500 kVA / 2.400 kW) ve Değirmen (3.600 kVA / 2.100 kW) trafoları için müstakil e-fatura hesabı, 1.6.0 Max Demand aşım cezası, T=T1+T2+T3 hata denetimi, EPDK 2026 otomatik tarife güncellemesi ve kararlılık iyileştirmeleri yayınlandı (v2.0.9 - Kod: 73)."
+    "Enerjisa Kasım 2026 OG Çift Terimli gerçek e-Faturalarına birebir kalibrasyon: Sabit Maliyet/İndirim (-0,148 TL/kWh), trafo bazlı Diğer Bedeller (YEKDEM mahsup, Ön Ödeme Farkı, Dengesizlik), gerçek Enerjisa ETV matrahı, 6 ondalıklı resmi tarife katsayıları ve tek tıkla Kasım 2026 e-Fatura veri yükleme eklendi (v2.1.0 - Kod: 74)."
   ],
   "forceUpdate": false
 }
