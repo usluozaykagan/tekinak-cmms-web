@@ -1,13 +1,13 @@
 {
-  "versionCode": 76,
-  "versionName": "2.1.2",
-  "releaseTag": "v2.1.2",
-  "releaseDate": "2026-12-07",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.2.apk",
+  "versionCode": 78,
+  "versionName": "2.1.4",
+  "releaseTag": "v2.1.4",
+  "releaseDate": "2026-12-17",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.4.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.1.2)",
+  "title": "Yeni Sürüm Mevcut (v2.1.4)",
   "changelog": [
-    "Tüm sayaç verileri için 3 ondalıklı manuel giriş, trafo bazlı opsiyonel PTF ve Enerjisa Diğer Bedeller girişi, Enerjisa ÖZET BİLGİLER dökümü ve Gerçek Fatura ile yan yana karşılaştırma (Fark ₺ / Sapma %) eklendi (v2.1.2 - Kod: 76)."
+    "Elektrik Bakım arıza kayıtları PDF/yazdırma çıktısı Paketleme FR-59 formatına uyarlandı: tüm arıza verileri eksiksiz şekilde ve her arıza ayrı çerçeveli tabloda basılıyor (v2.1.4 - Kod: 78)."
   ],
   "forceUpdate": false
 }
