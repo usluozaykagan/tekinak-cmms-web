@@ -1,13 +1,13 @@
 {
-  "versionCode": 78,
-  "versionName": "2.1.4",
-  "releaseTag": "v2.1.4",
-  "releaseDate": "2026-12-17",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.4.apk",
+  "versionCode": 79,
+  "versionName": "2.1.5",
+  "releaseTag": "v2.1.5",
+  "releaseDate": "2026-12-30",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.5.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.1.4)",
+  "title": "Yeni Sürüm Mevcut (v2.1.5)",
   "changelog": [
-    "Elektrik Bakım arıza kayıtları PDF/yazdırma çıktısı Paketleme FR-59 formatına uyarlandı: tüm arıza verileri eksiksiz şekilde ve her arıza ayrı çerçeveli tabloda basılıyor (v2.1.4 - Kod: 78)."
+    "İş emirlerinden 'Kullanılan Yedek Parçalar' bölümü ve 'Telefona Bildirim Gider' bilgilendirmeleri kaldırıldı (v2.1.5 - Kod: 79)."
   ],
   "forceUpdate": false
 }
