@@ -1,13 +1,13 @@
 {
-  "versionCode": 79,
-  "versionName": "2.1.5",
-  "releaseTag": "v2.1.5",
+  "versionCode": 80,
+  "versionName": "2.1.6",
+  "releaseTag": "v2.1.6",
   "releaseDate": "2026-12-30",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.5.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.6.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.1.5)",
+  "title": "Yeni Sürüm Mevcut (v2.1.6)",
   "changelog": [
-    "İş emirlerinden 'Kullanılan Yedek Parçalar' bölümü ve 'Telefona Bildirim Gider' bilgilendirmeleri kaldırıldı (v2.1.5 - Kod: 79)."
+    "Elektrik faturasına resmi Aralık 2026 EPİAŞ/EPDK tarifeleri eklendi ve her ayın tarifesi ayrı ayarlanabilir hale getirildi (v2.1.6 - Kod: 80)."
   ],
   "forceUpdate": false
 }
