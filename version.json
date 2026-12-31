@@ -1,13 +1,13 @@
 {
-  "versionCode": 80,
-  "versionName": "2.1.6",
-  "releaseTag": "v2.1.6",
+  "versionCode": 81,
+  "versionName": "2.1.7",
+  "releaseTag": "v2.1.7",
   "releaseDate": "2026-12-30",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.6.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.7.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.1.6)",
+  "title": "Yeni Sürüm Mevcut (v2.1.7)",
   "changelog": [
-    "Elektrik faturasına resmi Aralık 2026 EPİAŞ/EPDK tarifeleri eklendi ve her ayın tarifesi ayrı ayarlanabilir hale getirildi (v2.1.6 - Kod: 80)."
+    "Paketleme sarf malzemelerine Sipariş sütunu, otomatik kaydetme ve Kontrol Eden imzalayan hesap adı gösterimi eklendi (v2.1.7 - Kod: 81)."
   ],
   "forceUpdate": false
 }
