@@ -35,6 +35,8 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- SheetJS for authentic Microsoft Excel (.xlsx) Generation -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <!-- html2pdf.js for client-side A4 PDF file download (used by Mail Gönder flow) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <!-- 10 İSG Kontrol Listesi Şablonu (136 Konu Başlığı, 1.347 Madde) -->
   <script src="isg_checklist_templates.js?v=49"></script>
   <style>
@@ -320,9 +322,9 @@
         </button>
 
         <div class="pt-3 text-center border-t border-slate-100 flex flex-col items-center justify-center gap-2">
-          <a href="tekinak-bakim-v2.1.7.apk?v=81" id="loginApkDownloadLink" download="tekinak-bakim-v2.1.7.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
+          <a href="tekinak-bakim-v2.1.8.apk?v=82" id="loginApkDownloadLink" download="tekinak-bakim-v2.1.8.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
             <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span id="loginApkBtnText">Android APK İndir (v2.1.7)</span>
+            <span id="loginApkBtnText">Android APK İndir (v2.1.8)</span>
           </a>
           <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -373,15 +375,15 @@
         </div>
 
         <!-- Android APK İndir Butonu (Tüm Kullanıcılar Görür) -->
-        <a href="tekinak-bakim-v2.1.7.apk?v=81" id="topApkDownloadLink" download="tekinak-bakim-v2.1.7.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
+        <a href="tekinak-bakim-v2.1.8.apk?v=82" id="topApkDownloadLink" download="tekinak-bakim-v2.1.8.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
           <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topApkBtnText">APK İndir (v2.1.7)</span>
+          <span id="topApkBtnText">APK İndir (v2.1.8)</span>
         </a>
 
         <!-- Mobil Sürüm Yönetimi Butonu (Sadece usluozaykagan@gmail.com için görünür) -->
         <button id="topAppVersionBtn" onclick="openAppVersionModal()" style="display: none;" class="hidden items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-600/70 hover:bg-emerald-600 text-white border border-emerald-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Firebase Mobil Sürüm Kontrolü ve Güncelleme">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topVersionBadgeText">Sürüm: v2.1.7</span>
+          <span id="topVersionBadgeText">Sürüm: v2.1.8</span>
         </button>
 
         <!-- Saha Chatbox Butonu (Badged) -->
@@ -458,6 +460,9 @@
           <button id="btnHeaderExcel" onclick="openExcelDialog()" class="btn-excel-export px-2.5 sm:px-3 py-1.5 my-1 text-xs font-bold bg-[#1E3A8A] hover:bg-blue-700 text-white border border-blue-400/40 rounded-lg flex items-center gap-1 shadow transition whitespace-nowrap" title="PDF / Yazdır Rapor Merkezi">
             <i data-lucide="printer" class="w-4 h-4"></i> <span class="hidden md:inline">Yazdır / PDF</span>
           </button>
+          <button id="btnHeaderMail" onclick="openExcelModalForEmail('ALL')" class="btn-excel-export px-2.5 sm:px-3 py-1.5 my-1 text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-300/40 rounded-lg flex items-center gap-1 shadow transition whitespace-nowrap" title="PDF Raporunu Mail Olarak Gönder">
+            <i data-lucide="mail" class="w-4 h-4"></i> <span class="hidden lg:inline">Mail Gönder</span>
+          </button>
         </div>
       </div>
     </nav>
@@ -472,11 +477,11 @@
         </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold text-blue-950">
-              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v2.1.7</span>
-              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v2.1.7 (Kod: 81)</span>
+              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v2.1.8</span>
+              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v2.1.8 (Kod: 82)</span>
             </div>
             <div id="webUpdateBannerSummary" class="text-[11px] text-slate-600 mt-0.5 break-words">
-              Paketleme sarf malzemelerine Sipariş sütunu, otomatik kaydetme ve Kontrol Eden imzalayan hesap adı gösterimi eklendi.
+              Tüm PDF çıktıları (arıza, bakım, sarf, fatura, İSG) için Mail Gönder butonu eklendi.
             </div>
           </div>
         </div>
@@ -484,9 +489,9 @@
           <button type="button" onclick="toggleWebUpdateChangelog()" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-blue-800 border border-blue-200 rounded-lg font-bold text-[11px] transition">
             Yenilikler
           </button>
-          <a id="webUpdateBannerDownloadBtn" href="tekinak-bakim-v2.1.7.apk?v=81" download="tekinak-bakim-v2.1.7.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
+          <a id="webUpdateBannerDownloadBtn" href="tekinak-bakim-v2.1.8.apk?v=82" download="tekinak-bakim-v2.1.8.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span id="webUpdateBannerDownloadText">APK İndir (v2.1.7)</span>
+            <span id="webUpdateBannerDownloadText">APK İndir (v2.1.8)</span>
           </a>
         <button type="button" onclick="dismissWebUpdateBanner()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg" title="Bu sürüm için gizle">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -746,9 +751,12 @@
                 <option value="Çözüldü">Çözüldü</option>
               </select>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="btnFaultsPrint" onclick="printFilteredElectricalFaults()" class="btn-excel-export px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition whitespace-nowrap">
                 <i data-lucide="printer" class="w-4 h-4"></i> Yazdır / PDF
+              </button>
+              <button type="button" id="btnFaultsMail" onclick="emailFilteredElectricalFaults()" class="btn-excel-export px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+                <i data-lucide="mail" class="w-4 h-4"></i> Mail Gönder
               </button>
               <button onclick="openNewFaultModal()" class="btn-create-fault px-4 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 shadow transition whitespace-nowrap">
                 <i data-lucide="plus" class="w-4 h-4"></i> Yeni Arıza Bildir
@@ -797,9 +805,17 @@
                 <option value="Tamamlandı">Tamamlandı</option>
               </select>
             </div>
-            <button onclick="openNewWoModal()" class="btn-create-wo px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 shadow transition">
-              <i data-lucide="plus" class="w-4 h-4"></i> Yeni İş Emri Aç
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btnWoPrint" onclick="openExcelDialog('WO')" class="btn-excel-export px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+                <i data-lucide="printer" class="w-4 h-4"></i> Yazdır / PDF
+              </button>
+              <button type="button" id="btnWoMail" onclick="openExcelModalForEmail('WO')" class="btn-excel-export px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+                <i data-lucide="mail" class="w-4 h-4"></i> Mail Gönder
+              </button>
+              <button onclick="openNewWoModal()" class="btn-create-wo px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 shadow transition whitespace-nowrap">
+                <i data-lucide="plus" class="w-4 h-4"></i> Yeni İş Emri Aç
+              </button>
+            </div>
           </div>
           <div id="woQuickFiltersBar" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 text-[11px]">
             <span class="text-slate-400 font-bold mr-1">Hızlı Filtre:</span>
@@ -830,8 +846,11 @@
             <button type="button" id="btnSchedCalendarToggle" onclick="toggleScheduleCalendar()" class="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 text-xs font-bold rounded-lg flex items-center gap-1.5 transition">
               <i data-lucide="calendar-days" class="w-4 h-4 text-indigo-700"></i> Takvim Görünümü
             </button>
-            <button id="btnScheduleExcel" onclick="openExcelDialog()" class="btn-excel-export px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 text-xs font-bold rounded-lg flex items-center gap-1.5 transition">
+            <button id="btnScheduleExcel" onclick="openExcelDialog('SCHEDULES')" class="btn-excel-export px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 text-xs font-bold rounded-lg flex items-center gap-1.5 transition">
               <i data-lucide="printer" class="w-4 h-4 text-[#1E3A8A]"></i> Yazdır / PDF
+            </button>
+            <button id="btnScheduleMail" onclick="openExcelModalForEmail('SCHEDULES')" class="btn-excel-export px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs font-bold rounded-lg flex items-center gap-1.5 transition">
+              <i data-lucide="mail" class="w-4 h-4 text-indigo-700"></i> Mail Gönder
             </button>
             <button id="btnSchedNewPlan" onclick="openNewScheduleModal()" class="px-3.5 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 shadow transition">
               <i data-lucide="plus" class="w-4 h-4"></i> Yeni Bakım Planı Ekle
@@ -900,9 +919,14 @@
               <h3 class="font-bold text-base text-slate-800">Fabrika Bakım KPI &amp; Performans Analizi</h3>
               <p id="analyticsSubHint" class="text-xs text-slate-500">Detayları incelemek için KPI kartlarına tıklayabilirsiniz • Canlı MTTR, Kök Neden ve Darboğaz Raporu</p>
             </div>
-            <button id="btnAnalyticsExcel" onclick="openExcelDialog()" class="btn-excel-export px-4 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition">
-              <i data-lucide="printer" class="w-4 h-4"></i> Yazdır / PDF
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnAnalyticsExcel" onclick="openExcelDialog('ALL')" class="btn-excel-export px-4 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition">
+                <i data-lucide="printer" class="w-4 h-4"></i> Yazdır / PDF
+              </button>
+              <button id="btnAnalyticsMail" onclick="openExcelModalForEmail('ALL')" class="btn-excel-export px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-2 transition">
+                <i data-lucide="mail" class="w-4 h-4"></i> Mail Gönder
+              </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="analyticsCards"></div>
@@ -964,6 +988,9 @@
             <button type="button" id="btnPackagingExcel" onclick="exportPackagingExcel()" class="btn-excel-export px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i> Yazdır / PDF
             </button>
+            <button type="button" id="btnPackagingMail" onclick="emailFilteredPackagingLogs()" class="btn-excel-export px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Mail Gönder
+            </button>
             <button type="button" id="btnAddPackagingLog" onclick="openPackagingLogModal()" class="px-4 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
               <i data-lucide="plus" class="w-4 h-4"></i> + Vardiya / Hat Kaydı Ekle
             </button>
@@ -971,6 +998,9 @@
           <div id="pkgFr59Actions" class="hidden flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <button type="button" onclick="openPackagingFr59PrintModal()" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i> Yazdır / PDF (FR-59)
+            </button>
+            <button type="button" onclick="openPackagingFr59PrintModal()" class="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Mail Gönder
             </button>
             <button type="button" id="btnAddPackagingFr59" onclick="openPackagingFaultFormModal()" class="px-4 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
               <i data-lucide="plus" class="w-4 h-4"></i> + Yeni FR-59 Tablo Kaydı
@@ -980,6 +1010,9 @@
             <button type="button" onclick="printPackagingPeriodicList()" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i> Yazdır / PDF
             </button>
+            <button type="button" onclick="emailPackagingPeriodicList()" class="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Mail Gönder
+            </button>
             <button type="button" id="btnAddPackagingPeriodic" onclick="openPackagingPeriodicModal()" class="px-4 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
               <i data-lucide="plus" class="w-4 h-4"></i> + Yeni Periyodik Bakım
             </button>
@@ -987,6 +1020,9 @@
           <div id="pkgConsumablesActions" class="hidden flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <button type="button" onclick="printPackagingConsumablesSheet()" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i> Yazdır / PDF
+            </button>
+            <button type="button" onclick="emailPackagingConsumablesSheet()" class="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Mail Gönder
             </button>
             <button type="button" id="btnAddPkgConsRow" onclick="addPkgConsumableRowInline()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i> + Satır Ekle
@@ -1313,8 +1349,14 @@
             <button type="button" id="btnUtilityExcelAll" onclick="exportAllUtilitiesDayExcel()" class="btn-excel-export px-3 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5 transition" title="Seçili gündeki tüm yardımcı tesisleri (saatlik özet, notlar ve tüm birimler) yazdırılabilir PDF raporu olarak aç">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i> Tüm Tesisler PDF / Yazdır
             </button>
+            <button type="button" id="btnUtilityMailAll" onclick="emailAllUtilitiesDayPdf()" class="btn-excel-export px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition" title="Seçili gündeki tüm yardımcı tesisler PDF raporunu mail olarak gönder">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Tüm Tesisler Mail
+            </button>
             <button type="button" id="btnUtilityExcel" onclick="exportUtilityFormExcel()" class="btn-excel-export hidden px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 rounded-xl text-xs font-bold flex items-center gap-1 transition">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i> Aktif Form PDF / Yazdır
+            </button>
+            <button type="button" id="btnUtilityMail" onclick="emailUtilityFormPdf()" class="btn-excel-export hidden px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-1 transition">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Aktif Form Mail
             </button>
             <button type="button" id="btnUtilitySaveTop" onclick="saveUtilityControlForm()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
               <i data-lucide="save" class="w-3.5 h-3.5"></i> Formu Kaydet
@@ -1465,6 +1507,9 @@
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <button type="button" id="btnProdFaultExcel" onclick="exportProductionFaultsExcel()" class="btn-excel-export px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i> Yazdır / PDF
+            </button>
+            <button type="button" id="btnProdFaultMail" onclick="emailProductionFaultsPdf()" class="btn-excel-export px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Mail Gönder
             </button>
             <button type="button" id="btnNewProdFault" onclick="openNewProdFaultModal()" class="px-4 py-2 bg-[#1E3A8A] hover:bg-blue-900 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
               <i data-lucide="plus" class="w-4 h-4"></i> + Yeni Üretim Arızası
@@ -2187,7 +2232,7 @@
         <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
           <div class="flex items-center gap-1.5 font-semibold text-slate-700">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            <span id="profSystemVersionText">Sistem Sürümü: v2.1.7</span>
+            <span id="profSystemVersionText">Sistem Sürümü: v2.1.8</span>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Güncel ✓</span>
         </div>
@@ -2405,8 +2450,11 @@
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 pt-3 border-t">
+      <div class="flex flex-wrap justify-end gap-2 pt-3 border-t">
         <button onclick="closeModal('modalExcel')" class="px-4 py-2 border rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50">İptal</button>
+        <button type="button" onclick="executeExcelEmail()" class="px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
+          <i data-lucide="mail" class="w-4 h-4"></i> Mail Gönder
+        </button>
         <button onclick="executeExcelDownload()" class="px-5 py-2.5 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow flex items-center gap-2 transition">
           <i data-lucide="printer" class="w-4 h-4"></i> Yazdır / PDF Oluştur
         </button>
@@ -2451,10 +2499,80 @@
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 pt-3 border-t">
+      <div class="flex flex-wrap justify-end gap-2 pt-3 border-t">
         <button onclick="closeModal('modalPkgFr59Print')" class="px-4 py-2 border rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50">İptal</button>
+        <button type="button" id="btnPkgFr59ConfirmMail" onclick="executePackagingFr59Email()" class="px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
+          <i data-lucide="mail" class="w-4 h-4"></i> Mail Gönder
+        </button>
         <button type="button" id="btnPkgFr59ConfirmPrint" onclick="executePackagingFr59Print()" class="px-5 py-2.5 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow flex items-center gap-2 transition">
           <i data-lucide="printer" class="w-4 h-4"></i> Yazdır / PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PDF E-POSTA GÖNDERİMİ (PDF İNDİR + GMAIL TASLAĞI) -->
+  <div id="modalPdfEmailCompose" class="fixed inset-0 bg-black/60 z-[95] hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 max-h-[92vh] flex flex-col">
+      <div class="bg-[#1E3A8A] text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="mail" class="w-5 h-5 text-amber-300"></i>
+          <div>
+            <h3 class="font-extrabold text-sm leading-tight">PDF Raporu Mail Gönder</h3>
+            <p id="pdfEmailModalSubtitle" class="text-[11px] text-blue-100 leading-tight mt-0.5">Tekinak Gıda CMMS</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('modalPdfEmailCompose')" class="text-white/80 hover:text-white p-1 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3.5 text-xs overflow-y-auto">
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-sky-950 flex items-start gap-2.5">
+          <i data-lucide="file-down" class="w-4 h-4 text-sky-700 shrink-0 mt-0.5"></i>
+          <div class="space-y-1">
+            <div class="font-extrabold text-[11.5px]" id="pdfEmailFileNameBadge">rapor.pdf</div>
+            <p class="text-[11px] text-sky-900 leading-relaxed">
+              <strong>Gönder</strong> butonuna bastığınızda A4 PDF dosyası bilgisayarınıza otomatik indirilir ve alıcı/konu/mesaj dolu <strong>Gmail taslağı</strong> yeni sekmede açılır. İndirilen PDF dosyasını açılan Gmail penceresine sürükleyip ekleyebilirsiniz.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <label for="pdfEmailTo" class="block font-extrabold text-slate-700 mb-1">Alıcı E-posta Adresi / Adresleri *</label>
+          <input type="text" id="pdfEmailTo" autocomplete="off" placeholder="ornek@firma.com, yonetici@firma.com" oninput="document.getElementById('pdfEmailError').classList.add('hidden')" class="w-full border border-slate-300 focus:border-[#1E3A8A] focus:ring-2 focus:ring-blue-100 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-900 outline-none">
+          <p class="text-[10.5px] text-slate-500 mt-1">Birden fazla alıcı için virgül (,) veya noktalı virgül (;) ile ayırabilirsiniz.</p>
+        </div>
+
+        <div>
+          <label for="pdfEmailSubject" class="block font-extrabold text-slate-700 mb-1">Konu</label>
+          <input type="text" id="pdfEmailSubject" class="w-full border border-slate-300 focus:border-[#1E3A8A] focus:ring-2 focus:ring-blue-100 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 outline-none">
+        </div>
+
+        <div>
+          <label for="pdfEmailBody" class="block font-extrabold text-slate-700 mb-1">Mesaj İçeriği</label>
+          <textarea id="pdfEmailBody" rows="4" class="w-full border border-slate-300 focus:border-[#1E3A8A] focus:ring-2 focus:ring-blue-100 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none"></textarea>
+        </div>
+
+        <div id="pdfEmailError" class="hidden bg-rose-50 border border-rose-300 text-rose-800 rounded-xl px-3 py-2 text-[11px] font-bold"></div>
+
+        <div id="pdfEmailFallbackBox" class="hidden bg-emerald-50 border border-emerald-300 rounded-xl p-3 space-y-2">
+          <div id="pdfEmailFallbackMsg" class="text-[11px] font-bold text-emerald-900">PDF dosyası indirildi. Gmail penceresi otomatik açılmadıysa aşağıdaki butondan açabilirsiniz:</div>
+          <div class="flex flex-wrap gap-2">
+            <a id="pdfEmailGmailLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-sm">
+              ✉️ Gmail Taslağını Aç
+            </a>
+            <button type="button" onclick="redownloadLastWebPdf()" class="px-3 py-2 rounded-lg bg-white border border-emerald-400 text-emerald-800 hover:bg-emerald-100 text-xs font-bold">
+              ⬇️ PDF'i Tekrar İndir
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2 shrink-0">
+        <button type="button" onclick="closeModal('modalPdfEmailCompose')" class="px-4 py-2 border border-slate-300 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Kapat</button>
+        <button type="button" id="btnPdfEmailSubmit" onclick="submitWebPdfEmailModal()" class="px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-extrabold shadow flex items-center gap-2 transition">
+          <i data-lucide="send" class="w-4 h-4"></i> PDF İndir &amp; Gmail Aç
         </button>
       </div>
     </div>
@@ -2994,12 +3112,12 @@
         <div>
           <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Aktif Firebase Sürümü</div>
           <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2" id="verModalCurrentBadge">
-            <span id="verModalVersionName">v2.1.7</span>
-            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 81</span>
+            <span id="verModalVersionName">v2.1.8</span>
+            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 82</span>
           </div>
         </div>
         <div class="text-right text-[11px] text-emerald-700">
-          <div>Son Yayın: <span id="verModalReleaseDate" class="font-semibold">2026-12-30</span></div>
+          <div>Son Yayın: <span id="verModalReleaseDate" class="font-semibold">2026-12-31</span></div>
           <div class="text-emerald-600 font-medium flex items-center justify-end gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Anlık Dinlemede</div>
         </div>
       </div>
@@ -3008,23 +3126,23 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Kodu (Build Code) *</label>
-            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 81" min="1">
+            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 82" min="1">
             <span class="text-[10px] text-slate-400">Yeni sürüm için kod mevcut koddan büyük olmalıdır</span>
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Adı (Version Name) *</label>
-            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 2.1.7">
+            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 2.1.8">
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Güncelleme Bildirim Başlığı *</label>
-          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v2.1.7)">
+          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v2.1.8)">
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">APK İndirme Doğrudan Linki</label>
-          <input type="url" id="verFormApkUrl" class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.7.apk">
+          <input type="url" id="verFormApkUrl" class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.8.apk">
         </div>
 
         <div>
@@ -3038,9 +3156,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t">
-          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v2.1.7 (Kod: 81) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
+          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v2.1.8 (Kod: 82) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>Mevcut APK ile Eşitle (v2.1.7 - Kod: 81)</span>
+            <span>Mevcut APK ile Eşitle (v2.1.8 - Kod: 82)</span>
           </button>
           <div class="flex gap-2">
             <button type="button" onclick="closeModal('modalAppVersion')" class="px-4 py-2 border rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Kapat</button>
@@ -3300,6 +3418,9 @@
         <button type="button" onclick="printCurrentIsgForm()" class="px-3 py-1.5 bg-white text-[#1E3A8A] hover:bg-blue-50 rounded-lg text-xs font-extrabold flex items-center gap-1 shadow">
           <i data-lucide="printer" class="w-3.5 h-3.5"></i> Birebir A4 Yazdır / PDF
         </button>
+        <button type="button" onclick="emailActiveIsgForm()" class="px-3 py-1.5 bg-indigo-100 text-indigo-900 hover:bg-indigo-200 rounded-lg text-xs font-extrabold flex items-center gap-1 shadow">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i> Mail Gönder
+        </button>
         <button type="button" onclick="closeModal('modalIsgSheetEditor')" class="p-1.5 bg-blue-900/80 hover:bg-blue-800 text-white rounded-lg">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -3349,6 +3470,9 @@
         <button type="button" onclick="printIsgNonconformityPdf()" class="px-3 py-1.5 rounded-lg bg-white text-[#1E3A8A] hover:bg-blue-50 font-extrabold text-xs flex items-center gap-1.5 shadow">
           <i data-lucide="printer" class="w-4 h-4"></i> Yazdır / PDF
         </button>
+        <button type="button" onclick="emailActiveIsgNonconformity()" class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-900 hover:bg-indigo-200 font-extrabold text-xs flex items-center gap-1.5 shadow">
+          <i data-lucide="mail" class="w-4 h-4"></i> Mail Gönder
+        </button>
         <button type="button" id="btnSaveIsgUygDoc" onclick="saveIsgNonconformityDoc()" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-xs flex items-center gap-1.5 shadow">
           <i data-lucide="save" class="w-4 h-4"></i> Evrakı Kaydet
         </button>
@@ -3366,6 +3490,9 @@
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" onclick="printIsgNonconformityPdf()" class="px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-xs flex items-center gap-1.5">
           <i data-lucide="printer" class="w-4 h-4"></i> Yazdır / PDF
+        </button>
+        <button type="button" onclick="emailActiveIsgNonconformity()" class="px-3 py-2 rounded-lg border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs flex items-center gap-1.5">
+          <i data-lucide="mail" class="w-4 h-4"></i> Mail Gönder
         </button>
         <button type="button" id="btnSaveIsgUygDocFooter" onclick="saveIsgNonconformityDoc()" class="px-4 py-2 rounded-lg bg-[#1E3A8A] hover:bg-blue-900 text-white font-extrabold text-xs flex items-center gap-1.5 shadow">
           <i data-lucide="save" class="w-4 h-4"></i> Evrakı Kaydet
@@ -3760,6 +3887,9 @@
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="tdBtnPrintFault" onclick="printSingleFaultFromDetail()" class="hidden px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 rounded-xl text-xs font-bold flex items-center gap-1.5">
             <i data-lucide="printer" class="w-4 h-4"></i> Yazdır / PDF
+          </button>
+          <button type="button" id="tdBtnMailFault" onclick="emailSingleFaultFromDetail()" class="hidden px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="mail" class="w-4 h-4"></i> Mail Gönder
           </button>
           <button type="button" id="tdBtnAddSchedule" onclick="scheduleMaintenanceFromFault()" class="hidden px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-xl text-xs font-bold flex items-center gap-1.5">
             <i data-lucide="calendar-plus" class="w-4 h-4"></i> Periyodik Bakıma Ekle
@@ -6310,11 +6440,11 @@
       // 📊 Özel Excel İndirme Yetkisi Kontrolü
       const canExcel = window.canUserExportExcel(u);
       document.querySelectorAll(".btn-excel-export").forEach(btn => {
-        if (btn.id === "btnAnalyticsExcel") {
+        if (btn.id === "btnAnalyticsExcel" || btn.id === "btnAnalyticsMail") {
           btn.classList.toggle("hidden", !(canExcel && canAnalyticsEdit));
-        } else if (btn.id === "btnPackagingExcel") {
+        } else if (btn.id === "btnPackagingExcel" || btn.id === "btnPackagingMail") {
           btn.classList.toggle("hidden", !(canExcel && (canPkgLogsView || window.canUserViewSubPage("pkg_kpis", u))));
-        } else if (btn.id === "btnUtilityExcel") {
+        } else if (btn.id === "btnUtilityExcel" || btn.id === "btnUtilityMail") {
           btn.classList.toggle("hidden", !(canExcel && canUtilFormView));
         } else {
           btn.classList.toggle("hidden", !canExcel);
@@ -7261,8 +7391,8 @@
           window.currentAppVersion = data;
           renderAppVersionBadge();
           const verCodeNum = Number(data.versionCode || 0);
-          const expectedApkUrl = "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.7.apk";
-          if (isMasterNow && (verCodeNum < 81 || data.apkUrl !== expectedApkUrl)) {
+          const expectedApkUrl = "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.8.apk";
+          if (isMasterNow && (verCodeNum < 82 || data.apkUrl !== expectedApkUrl)) {
             seedInitialAppVersionInFirebase();
           }
         } else if (isMasterNow) {
@@ -8628,6 +8758,7 @@
       const canEditFaults = window.canUserEditSubPage("elec_faults", window.currentUser);
       const canCreateWo = window.canUserEditSubPage("elec_work_orders", window.currentUser) && window.canUserCreateWorkOrder(window.currentUser);
       const canReopen = canEditFaults && window.canUserReopenTickets(window.currentUser);
+      const canExportFaults = window.canUserExportExcel(window.currentUser);
       const isMaster = window.isMasterUser(window.currentUser);
       container.innerHTML = filtered.map(f => {
         const isResolved = f.status === "Çözüldü";
@@ -8652,6 +8783,14 @@
                   ${f.workOrderId ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">🔗 İş Emrine Bağlı</span>` : ""}
                 </div>
                 <div class="flex items-center gap-1">
+                  ${canExportFaults ? `
+                    <button type="button" onclick="printSingleFaultById('${safeId}')" title="Arıza Kaydını Yazdır / PDF" class="p-1 text-slate-500 hover:text-[#1E3A8A] hover:bg-blue-50 rounded transition">
+                      <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" onclick="emailSingleFaultById('${safeId}')" title="Arıza PDF'ini Mail Gönder" class="p-1 text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded transition">
+                      <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    </button>
+                  ` : ""}
                   <button type="button" onclick="openTicketDetailModal('fault_reports', '${safeId}')" title="Detay / Müdahale Ekibi" class="p-1 text-slate-500 hover:text-blue-700 hover:bg-blue-50 rounded transition">
                     <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                   </button>
@@ -8750,6 +8889,7 @@
 
       const canEditWo = window.canUserEditSubPage("elec_work_orders", window.currentUser);
       const canReopenWo = canEditWo && window.canUserReopenTickets(window.currentUser);
+      const canExportWo = window.canUserExportExcel(window.currentUser);
       const isMaster = window.isMasterUser(window.currentUser);
       container.innerHTML = filtered.map(w => {
         const isDone = w.status === "Tamamlandı";
@@ -8774,6 +8914,14 @@
                   ${w.sourceFaultId ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">🔗 Arızadan</span>` : ""}
                 </div>
                 <div class="flex items-center gap-1">
+                  ${canExportWo ? `
+                    <button type="button" onclick="printSingleWorkOrderById('${safeWoId}')" title="İş Emrini Yazdır / PDF" class="p-1 text-slate-500 hover:text-[#1E3A8A] hover:bg-blue-50 rounded transition">
+                      <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" onclick="emailSingleWorkOrderById('${safeWoId}')" title="İş Emri PDF'ini Mail Gönder" class="p-1 text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded transition">
+                      <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    </button>
+                  ` : ""}
                   <button type="button" onclick="openTicketDetailModal('work_orders', '${safeWoId}')" title="Detay / Müdahale Ekibi" class="p-1 text-slate-500 hover:text-blue-700 hover:bg-blue-50 rounded transition">
                     <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                   </button>
@@ -8892,8 +9040,11 @@
         }).join("") || `<div class="p-3 text-slate-400">Kayıtlı kullanıcı bulunamadı.</div>`;
       }
 
+      const canExportTicket = (collName === "fault_reports" || collName === "work_orders") && window.canUserExportExcel(window.currentUser);
       const printFaultBtn = document.getElementById("tdBtnPrintFault");
-      if (printFaultBtn) printFaultBtn.classList.toggle("hidden", !(collName === "fault_reports" && window.canUserExportExcel(window.currentUser)));
+      if (printFaultBtn) printFaultBtn.classList.toggle("hidden", !canExportTicket);
+      const mailFaultBtn = document.getElementById("tdBtnMailFault");
+      if (mailFaultBtn) mailFaultBtn.classList.toggle("hidden", !canExportTicket);
       const addSchedBtn = document.getElementById("tdBtnAddSchedule");
       if (addSchedBtn) addSchedBtn.classList.toggle("hidden", !(collName === "fault_reports" && window.canUserManageSchedules(window.currentUser)));
       const saveBtn = document.getElementById("tdBtnSaveIntervention");
@@ -9193,6 +9344,14 @@
               </div>
 
               <div class="flex items-center gap-1">
+                ${window.canUserExportExcel(window.currentUser) ? `
+                  <button type="button" onclick="printSingleScheduleById('${safeId}')" class="p-1.5 text-slate-500 hover:text-[#1E3A8A] rounded-lg hover:bg-blue-50 transition" title="Bakım Planını Yazdır / PDF">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" onclick="emailSingleScheduleById('${safeId}')" class="p-1.5 text-indigo-600 hover:text-indigo-800 rounded-lg hover:bg-indigo-50 transition" title="Bakım Planı PDF'ini Mail Gönder">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </button>
+                ` : ""}
                 ${!canEditSched ? `<span class="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-semibold border border-slate-200">🔒 Salt Okunur</span>` : `
                   ${isCompleted ? `
                     <button onclick="completeSchedule('${safeId}')" class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold rounded-lg text-xs border border-blue-200 transition flex items-center gap-1">
@@ -9468,9 +9627,14 @@
           ? "Detayları incelemek için KPI kartlarına tıklayabilirsiniz • Canlı MTTR, Kök Neden ve Darboğaz Raporu"
           : "Özet KPI görünümü (Detay analizi ve Excel dışa aktarma kilitli)";
       }
+      const canExportAnalytics = canEditAnalytics && window.canUserExportExcel(window.currentUser);
       const btnExcel = document.getElementById("btnAnalyticsExcel");
       if (btnExcel) {
-        btnExcel.classList.toggle("hidden", !(canEditAnalytics && window.canUserExportExcel(window.currentUser)));
+        btnExcel.classList.toggle("hidden", !canExportAnalytics);
+      }
+      const btnAnalyticsMail = document.getElementById("btnAnalyticsMail");
+      if (btnAnalyticsMail) {
+        btnAnalyticsMail.classList.toggle("hidden", !canExportAnalytics);
       }
       const cardAttr = (key) => canEditAnalytics ? `onclick="openAnalyticsDetailModal('${key}')"` : "disabled";
       const cardClsExtra = canEditAnalytics ? "cursor-pointer" : "cursor-default opacity-95";
@@ -13182,13 +13346,376 @@
       }
     };
 
-    // ================= PDF / YAZDIR RAPOR MOTORU =================
-    window.openHtmlPrintReport = function({ title, subtitle = "", landscape = true, summaryCards = [], sections = [], footerNote = "" }) {
-      const w = window.open("", "_blank");
+    // ================= WEB PDF İNDİRME + GMAIL TASLAĞI MOTORU =================
+    window._webPdfEmailCapture = null;
+    window._webPrintPreviewCache = new Map();
+    window._webPdfEmailState = null;
+
+    window.sanitizeWebPdfFileName = function(baseTitle) {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const raw = String(baseTitle || "rapor")
+        .replace(/ğ/g, "g").replace(/Ğ/g, "G")
+        .replace(/ü/g, "u").replace(/Ü/g, "U")
+        .replace(/ş/g, "s").replace(/Ş/g, "S")
+        .replace(/ı/g, "i").replace(/İ/g, "I")
+        .replace(/ö/g, "o").replace(/Ö/g, "O")
+        .replace(/ç/g, "c").replace(/Ç/g, "C")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .slice(0, 56) || "rapor";
+      return `tekinak_${raw}_${todayIso}.pdf`;
+    };
+
+    window.parseWebEmailRecipients = function(raw) {
+      const parts = String(raw || "")
+        .split(/[,;\n\r\s]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const valid = [];
+      const invalid = [];
+      parts.forEach(p => {
+        if (emailRe.test(p)) {
+          if (!valid.includes(p)) valid.push(p);
+        } else {
+          invalid.push(p);
+        }
+      });
+      return { valid, invalid };
+    };
+
+    window.deliverWebPrintableHtml = function({ html, title = "Tekinak Gıda Rapor", fileName = "", landscape = false, windowFeatures = "", autoPrintAfterMs = 0 }) {
+      const safeFileName = fileName || window.sanitizeWebPdfFileName(title);
+      if (window._webPdfEmailCapture && window._webPdfEmailCapture.active) {
+        window._webPdfEmailCapture.captured = {
+          html: String(html || ""),
+          title: String(title || "Tekinak Gıda Rapor"),
+          fileName: safeFileName,
+          landscape: !!landscape
+        };
+        return true;
+      }
+
+      const token = "pr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      window._webPrintPreviewCache.set(token, {
+        html: String(html || ""),
+        title: String(title || "Tekinak Gıda Rapor"),
+        fileName: safeFileName,
+        landscape: !!landscape
+      });
+      if (window._webPrintPreviewCache.size > 20) {
+        const firstKey = window._webPrintPreviewCache.keys().next().value;
+        if (firstKey) window._webPrintPreviewCache.delete(firstKey);
+      }
+
+      const mailBtnHtml = `<button type="button" onclick="try{if(window.opener&&window.opener.openWebPdfEmailModalFromPreviewToken){window.opener.openWebPdfEmailModalFromPreviewToken('${token}');window.opener.focus();}else{alert('Ana pencereye erişilemedi. Mail göndermek için ana ekrandaki Mail Gönder butonunu kullanın.');}}catch(e){alert('Mail penceresi açılamadı.');}" style="padding:8px 14px;background:#0284c7;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;margin-left:6px;">✉️ Mail Gönder</button>`;
+      let finalHtml = String(html || "");
+      if (finalHtml.includes('class="no-print"')) {
+        finalHtml = finalHtml.replace(/(<div[^>]*class="[^"]*no-print[^"]*"[^>]*>[\s\S]*?)(<\/div>)/i, `$1${mailBtnHtml}$2`);
+      } else if (finalHtml.includes("</body>")) {
+        finalHtml = finalHtml.replace("</body>", `<div class="no-print" style="text-align:right;margin:10px;">${mailBtnHtml}</div></body>`);
+      }
+
+      const w = windowFeatures ? window.open("", "_blank", windowFeatures) : window.open("", "_blank");
       if (!w) {
         alert("Yazdırma penceresi tarayıcı tarafından engellendi. Lütfen açılır pencere izni verin.");
+        return false;
+      }
+      w.document.open();
+      w.document.write(finalHtml);
+      w.document.close();
+      if (autoPrintAfterMs > 0) {
+        setTimeout(() => { try { w.focus(); w.print(); } catch (_) {} }, autoPrintAfterMs);
+      }
+      return true;
+    };
+
+    window.captureWebHtmlFromTrigger = async function(triggerFn) {
+      window._webPdfEmailCapture = { active: true, captured: null };
+      try {
+        await triggerFn();
+        return window._webPdfEmailCapture ? window._webPdfEmailCapture.captured : null;
+      } finally {
+        window._webPdfEmailCapture = null;
+      }
+    };
+
+    window.openWebPdfEmailModal = function({ title, summary = "", fileName = "", html = "", landscape = false, triggerFn = null }) {
+      const todayTr = new Date().toLocaleDateString("tr-TR");
+      const safeTitle = String(title || "Tekinak Gıda Raporu");
+      const safeFileName = fileName || window.sanitizeWebPdfFileName(safeTitle);
+      window._webPdfEmailState = {
+        title: safeTitle,
+        summary: String(summary || ""),
+        fileName: safeFileName,
+        html: String(html || ""),
+        landscape: !!landscape,
+        triggerFn: triggerFn || null
+      };
+
+      const subEl = document.getElementById("pdfEmailModalSubtitle");
+      const badgeEl = document.getElementById("pdfEmailFileNameBadge");
+      const toEl = document.getElementById("pdfEmailTo");
+      const subjEl = document.getElementById("pdfEmailSubject");
+      const bodyEl = document.getElementById("pdfEmailBody");
+      const errEl = document.getElementById("pdfEmailError");
+      const fbEl = document.getElementById("pdfEmailFallbackBox");
+      const btnEl = document.getElementById("btnPdfEmailSubmit");
+
+      if (subEl) subEl.textContent = summary ? `${safeTitle} • ${summary}` : safeTitle;
+      if (badgeEl) badgeEl.textContent = `📎 ${safeFileName}`;
+      if (toEl) toEl.value = "";
+      if (subjEl) subjEl.value = `Tekinak Gıda — ${safeTitle} (${todayTr})`;
+      if (bodyEl) {
+        bodyEl.value = [
+          "Merhaba,",
+          "",
+          `${safeTitle} raporu (${todayTr})${summary ? ` — ${summary}` : ""} ekte PDF olarak paylaşılmıştır.`,
+          `İndirilen dosya adı: ${safeFileName}`,
+          "",
+          "İyi çalışmalar,",
+          "Tekinak Gıda Bakım Yönetim Sistemi"
+        ].join("\n");
+      }
+      if (errEl) { errEl.textContent = ""; errEl.classList.add("hidden"); }
+      if (fbEl) fbEl.classList.add("hidden");
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> PDF İndir &amp; Gmail Aç`;
+      }
+
+      const modal = document.getElementById("modalPdfEmailCompose");
+      if (modal) modal.classList.remove("hidden");
+      if (typeof lucide !== "undefined") lucide.createIcons();
+      setTimeout(() => { if (toEl) toEl.focus(); }, 60);
+    };
+
+    window.openWebPdfEmailModalFromPreviewToken = function(token) {
+      const cached = window._webPrintPreviewCache && window._webPrintPreviewCache.get(token);
+      if (!cached) {
+        alert("Rapor önizleme verisi bulunamadı. Lütfen ana ekrandan Mail Gönder butonunu kullanın.");
         return;
       }
+      window.openWebPdfEmailModal({
+        title: cached.title,
+        fileName: cached.fileName,
+        html: cached.html,
+        landscape: cached.landscape
+      });
+    };
+
+    window.emailWebPdfViaTrigger = async function({ title, summary = "", fileName = "", landscape = false, triggerFn }) {
+      const captured = await window.captureWebHtmlFromTrigger(triggerFn);
+      if (!captured || !captured.html) return;
+      window.openWebPdfEmailModal({
+        title: title || captured.title,
+        summary,
+        fileName: fileName || captured.fileName,
+        html: captured.html,
+        landscape: captured.landscape !== undefined ? captured.landscape : landscape
+      });
+    };
+
+    window.generateAndDownloadPdfFromHtml = async function(htmlString, fileName, landscape = false) {
+      const safeName = fileName || "tekinak_rapor.pdf";
+      if (typeof window.html2pdf === "undefined") {
+        const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = safeName.replace(/\.pdf$/i, ".html");
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        return false;
+      }
+
+      const parser = new DOMParser();
+      const parsed = parser.parseFromString(String(htmlString || ""), "text/html");
+      parsed.querySelectorAll(".no-print, script").forEach(el => el.remove());
+
+      let stylesText = "";
+      parsed.querySelectorAll("style").forEach(st => {
+        stylesText += "\n" + (st.textContent || "");
+      });
+
+      const host = document.createElement("div");
+      host.setAttribute("data-pdf-render-host", "1");
+      host.style.position = "fixed";
+      host.style.left = "-99999px";
+      host.style.top = "0";
+      host.style.width = landscape ? "1060px" : "760px";
+      host.style.background = "#ffffff";
+      host.style.color = "#0f172a";
+      host.style.padding = "0";
+      host.style.zIndex = "-1";
+
+      const styleEl = document.createElement("style");
+      styleEl.textContent = stylesText.replace(/\bbody\b/g, "[data-pdf-render-host='1']");
+      host.appendChild(styleEl);
+
+      const inner = document.createElement("div");
+      inner.innerHTML = parsed.body ? parsed.body.innerHTML : String(htmlString || "");
+      host.appendChild(inner);
+      document.body.appendChild(host);
+
+      try {
+        const imgs = Array.from(host.querySelectorAll("img"));
+        if (imgs.length > 0) {
+          await Promise.race([
+            Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => { img.onload = res; img.onerror = res; }))),
+            new Promise(res => setTimeout(res, 1500))
+          ]);
+        }
+        await window.html2pdf()
+          .set({
+            margin: [8, 8, 8, 8],
+            filename: safeName,
+            image: { type: "jpeg", quality: 0.94 },
+            html2canvas: { scale: 2, useCORS: true, logging: false, backgroundColor: "#ffffff" },
+            jsPDF: { unit: "mm", format: "a4", orientation: landscape ? "landscape" : "portrait" },
+            pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+          })
+          .from(host)
+          .save();
+        return true;
+      } finally {
+        host.remove();
+      }
+    };
+
+    window.redownloadLastWebPdf = async function() {
+      const st = window._webPdfEmailState;
+      if (!st || !st.html) return;
+      try {
+        await window.generateAndDownloadPdfFromHtml(st.html, st.fileName, st.landscape);
+      } catch (e) {
+        alert("PDF indirilirken hata oluştu: " + (e && e.message ? e.message : e));
+      }
+    };
+
+    window.submitWebPdfEmailModal = async function() {
+      const st = window._webPdfEmailState;
+      if (!st) return;
+      const toRaw = document.getElementById("pdfEmailTo")?.value || "";
+      const subject = (document.getElementById("pdfEmailSubject")?.value || "").trim() || `Tekinak Gıda — ${st.title}`;
+      const body = (document.getElementById("pdfEmailBody")?.value || "").trim();
+      const errEl = document.getElementById("pdfEmailError");
+      const fbEl = document.getElementById("pdfEmailFallbackBox");
+      const fbMsgEl = document.getElementById("pdfEmailFallbackMsg");
+      const gmailLinkEl = document.getElementById("pdfEmailGmailLink");
+      const btnEl = document.getElementById("btnPdfEmailSubmit");
+
+      const { valid, invalid } = window.parseWebEmailRecipients(toRaw);
+      if (valid.length === 0) {
+        if (errEl) {
+          errEl.textContent = "Lütfen en az bir geçerli alıcı e-posta adresi giriniz.";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+      if (invalid.length > 0) {
+        if (errEl) {
+          errEl.textContent = "Geçersiz e-posta adresi: " + invalid.join(", ");
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+      if (errEl) errEl.classList.add("hidden");
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(valid.join(","))}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (gmailLinkEl) gmailLinkEl.href = gmailUrl;
+
+      // Popup engelleyiciyi aşmak için sekme kullanıcı tıklaması sırasında senkron açılır
+      let gmailWin = null;
+      try {
+        gmailWin = window.open("about:blank", "_blank");
+        if (gmailWin && gmailWin.document) {
+          gmailWin.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>PDF Hazırlanıyor...</title></head><body style="font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f8fafc;color:#1e3a8a;margin:0;"><div style="text-align:center;padding:24px;background:#fff;border:1px solid #cbd5e1;border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.08);"><div style="font-size:18px;font-weight:800;margin-bottom:8px;">📄 PDF İndiriliyor ve Gmail Taslağı Hazırlanıyor...</div><div style="font-size:13px;color:#475569;">Lütfen birkaç saniye bekleyiniz.</div></div></body></html>`);
+          gmailWin.document.close();
+        }
+      } catch (_) { gmailWin = null; }
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "⏳ PDF Hazırlanıyor...";
+      }
+
+      try {
+        if (!st.html && typeof st.triggerFn === "function") {
+          const captured = await window.captureWebHtmlFromTrigger(st.triggerFn);
+          if (captured && captured.html) {
+            st.html = captured.html;
+            st.landscape = !!captured.landscape;
+            if (!st.fileName) st.fileName = captured.fileName;
+          }
+        }
+        if (!st.html) {
+          if (gmailWin) try { gmailWin.close(); } catch (_) {}
+          if (errEl) {
+            errEl.textContent = "PDF içeriği oluşturulamadı.";
+            errEl.classList.remove("hidden");
+          }
+          return;
+        }
+        const pdfOk = await window.generateAndDownloadPdfFromHtml(st.html, st.fileName, st.landscape);
+        if (gmailWin && !gmailWin.closed) {
+          gmailWin.location.href = gmailUrl;
+        }
+        if (fbEl) {
+          if (fbMsgEl) {
+            fbMsgEl.textContent = pdfOk
+              ? `✅ "${st.fileName}" indirildi.${gmailWin ? " Gmail taslağı açıldı; indirilen PDF'i taslağa sürükleyip ekleyebilirsiniz." : " Açılır pencere engellendiyse aşağıdaki butondan Gmail taslağını açabilirsiniz:"}`
+              : `⚠️ PDF kütüphanesi çevrimdışı olduğu için rapor dosyası indirildi. Aşağıdaki butondan Gmail taslağını açabilirsiniz:`;
+          }
+          fbEl.classList.remove("hidden");
+        }
+      } catch (e) {
+        if (gmailWin) try { gmailWin.close(); } catch (_) {}
+        if (errEl) {
+          errEl.textContent = "PDF hazırlanırken hata oluştu: " + (e && e.message ? e.message : e);
+          errEl.classList.remove("hidden");
+        }
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> PDF İndir &amp; Gmail Aç`;
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        }
+      }
+    };
+
+    window.openExcelModalForEmail = function(defaultScope) {
+      if (typeof window.openExcelDialog === "function") {
+        window.openExcelDialog(defaultScope);
+      } else {
+        if (defaultScope) {
+          const sc = document.getElementById("excelScope");
+          if (sc) sc.value = defaultScope;
+        }
+        openModal("modalExcel");
+      }
+    };
+
+    window.executeExcelEmail = async function() {
+      const scope = document.getElementById("excelScope")?.value || "ALL";
+      const scopeLabels = {
+        ALL: "Tüm Bakım Verileri Raporu",
+        UTILITY: "Yardımcı Tesisler Kontrol Raporu",
+        FAULTS: "Elektrik Bakım Arıza Kayıtları",
+        WO: "İş Emirleri Raporu",
+        SCHEDULES: "Periyodik Bakım Takvimi Raporu"
+      };
+      await window.emailWebPdfViaTrigger({
+        title: scopeLabels[scope] || "Tekinak Bakım Raporu",
+        triggerFn: () => window.executeExcelDownload()
+      });
+    };
+
+    // ================= PDF / YAZDIR RAPOR MOTORU =================
+    window.openHtmlPrintReport = function({ title, subtitle = "", landscape = true, summaryCards = [], sections = [], footerNote = "" }) {
       const cardsHtml = (summaryCards && summaryCards.length) ? `
         <div class="cards">
           ${summaryCards.map(c => `
@@ -13272,8 +13799,11 @@
         ${sectionsHtml}
         ${footerNote ? `<div class="ftr">${escapeHtml(footerNote)}</div>` : ""}
       </body></html>`;
-      w.document.write(docHtml);
-      w.document.close();
+      window.deliverWebPrintableHtml({
+        html: docHtml,
+        title: title || "Tekinak CMMS Rapor",
+        landscape: !!landscape
+      });
     };
 
     window.selectedExcelPreset = 'ALL';
@@ -13604,12 +14134,7 @@
       const summaryLine = `${subtitleText ? subtitleText + " • " : ""}Toplam ${list.length} Kayıt (Açık: ${openCount} • Çözüldü: ${resolvedCount})`;
       const printDateStr = new Date().toLocaleString("tr-TR");
 
-      const w = window.open("", "_blank");
-      if (!w) {
-        alert("Yazdırma penceresi tarayıcı tarafından engellendi. Lütfen açılır pencere izni verin.");
-        return;
-      }
-      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Elektrik Bakım Arıza Kayıtları Formu</title>
+      const elecDocHtml = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Elektrik Bakım Arıza Kayıtları Formu</title>
       <style>
         @page { size: A4 portrait; margin: 8mm; }
         * { box-sizing: border-box; }
@@ -13653,8 +14178,12 @@
             <tr><td style="padding-top:4px;font-size:9px;color:#334155;">TEKİNAK GIDA SAN. VE TİC. A.Ş. • Elektrik Bakım Arıza Kayıtları • Yazdırma: ${escapeHtml(printDateStr)}</td></tr>
           </tfoot>
         </table>
-      </body></html>`);
-      w.document.close();
+      </body></html>`;
+      window.deliverWebPrintableHtml({
+        html: elecDocHtml,
+        title: subtitleText ? `Elektrik Bakım Arıza Kayıtları — ${subtitleText}` : "Elektrik Bakım Arıza Kayıtları Formu",
+        landscape: false
+      });
     };
 
     window.printFilteredElectricalFaults = function() {
@@ -13669,16 +14198,388 @@
       window.printElectricalFaultReports(list, parts.length ? parts.join(" • ") : "Tüm Filtrelenen Kayıtlar");
     };
 
+    window.emailFilteredElectricalFaults = function() {
+      const list = Array.isArray(window.lastFilteredFaults) ? window.lastFilteredFaults : (window.allFaults || []);
+      window.emailWebPdfViaTrigger({
+        title: "Elektrik Bakım Arıza Kayıtları Formu",
+        summary: `${list.length} arıza kaydı`,
+        landscape: false,
+        triggerFn: () => window.printFilteredElectricalFaults()
+      });
+    };
+
+    window.printSingleFaultById = function(docId) {
+      const f = (window.allFaults || []).find(x => x.docId === docId || x.id === docId);
+      if (!f) { alert("Arıza kaydı bulunamadı."); return; }
+      window.printElectricalFaultReports([f], `Tekil Arıza Kaydı (${f.machineName || f.location || f.id})`);
+    };
+
+    window.emailSingleFaultById = function(docId) {
+      const f = (window.allFaults || []).find(x => x.docId === docId || x.id === docId);
+      if (!f) { alert("Arıza kaydı bulunamadı."); return; }
+      window.emailWebPdfViaTrigger({
+        title: `Arıza Kaydı — ${f.machineName || f.location || "Ekipman"}`,
+        summary: `${f.department || "-"} • ${f.status || "-"}`,
+        landscape: false,
+        triggerFn: () => window.printSingleFaultById(docId)
+      });
+    };
+
     window.printSingleFaultFromDetail = function() {
       const collName = document.getElementById("tdCollName")?.value;
       const docId = document.getElementById("tdDocId")?.value;
-      if (collName !== "fault_reports" || !docId) return;
-      const f = (window.allFaults || []).find(x => x.docId === docId || x.id === docId);
-      if (!f) {
-        alert("Arıza kaydı bulunamadı.");
-        return;
-      }
-      window.printElectricalFaultReports([f], `Tekil Arıza Kaydı (${f.machineName || f.location || f.id})`);
+      if (!docId) return;
+      if (collName === "fault_reports") window.printSingleFaultById(docId);
+      else if (collName === "work_orders") window.printSingleWorkOrderById(docId);
+    };
+
+    window.emailSingleFaultFromDetail = function() {
+      const collName = document.getElementById("tdCollName")?.value;
+      const docId = document.getElementById("tdDocId")?.value;
+      if (!docId) return;
+      if (collName === "fault_reports") window.emailSingleFaultById(docId);
+      else if (collName === "work_orders") window.emailSingleWorkOrderById(docId);
+    };
+
+    window.printSingleWorkOrderById = function(docId) {
+      const w = (window.allWorkOrders || []).find(x => x.docId === docId || x.id === docId);
+      if (!w) { alert("İş emri bulunamadı."); return; }
+      const intervened = Array.isArray(w.intervenedByNames) && w.intervenedByNames.length ? w.intervenedByNames.join(", ") : "-";
+      window.openHtmlPrintReport({
+        title: `İŞ EMRİ RAPORU — ${w.title || w.machineName || w.id}`,
+        subtitle: `${w.department || "-"} • ${w.status || "-"} • Öncelik: ${w.priority || "-"}`,
+        landscape: false,
+        sections: [{
+          title: "İş Emri Detayları",
+          headers: ["Alan", "Bilgi"],
+          rows: [
+            ["Başlık", w.title || "-"],
+            ["Makine / Ekipman", w.machineName || "-"],
+            ["Bölüm", w.department || "-"],
+            ["Öncelik / Durum", `${w.priority || "-"} • ${w.status || "-"}`],
+            ["Sorumlu Personel", w.assignedToName || "Atanmadı"],
+            ["Müdahale Edenler", intervened],
+            ["Oluşturulma", typeof formatDate === "function" ? formatDate(w.createdAtMillis) : "-"],
+            ["Tamamlanma", w.completedAtMillis ? (typeof formatDate === "function" ? formatDate(w.completedAtMillis) : "-") : "-"],
+            ["Açıklama", w.description || "-"],
+            ["Çözüm / Yapılan İşlem", w.solutionNotes || "-"]
+          ]
+        }]
+      });
+    };
+
+    window.emailSingleWorkOrderById = function(docId) {
+      const w = (window.allWorkOrders || []).find(x => x.docId === docId || x.id === docId);
+      if (!w) { alert("İş emri bulunamadı."); return; }
+      window.emailWebPdfViaTrigger({
+        title: `İş Emri — ${w.title || w.machineName || w.id}`,
+        summary: `${w.department || "-"} • ${w.status || "-"}`,
+        landscape: false,
+        triggerFn: () => window.printSingleWorkOrderById(docId)
+      });
+    };
+
+    window.printSingleScheduleById = function(docId) {
+      const s = (window.allSchedules || []).find(x => x.docId === docId || x.id === docId);
+      if (!s) { alert("Periyodik bakım kaydı bulunamadı."); return; }
+      const checklistStr = Array.isArray(s.checklist) && s.checklist.length
+        ? s.checklist.map((c, idx) => `${idx + 1}. ${c.task || c.title || c} [${c.completed ? "✓" : "○"}]`).join("\n")
+        : "-";
+      const intervened = Array.isArray(s.intervenedByNames) && s.intervenedByNames.length ? s.intervenedByNames.join(", ") : (s.completedByName || "-");
+      window.openHtmlPrintReport({
+        title: `PERİYODİK BAKIM KAYDI — ${s.title || s.machineName || s.id}`,
+        subtitle: `${s.department || "-"} • Periyot: ${s.period || (s.repeatDays ? s.repeatDays + " Gün" : "-")}`,
+        landscape: false,
+        sections: [{
+          title: "Bakım Detayı",
+          headers: ["Alan", "Bilgi"],
+          rows: [
+            ["Bakım Adı", s.title || "-"],
+            ["Makine / Ekipman", s.machineName || "-"],
+            ["Bölüm", s.department || "-"],
+            ["Periyot", s.period || (s.repeatDays ? `${s.repeatDays} Gün` : "-")],
+            ["Planlanan Tarih", typeof formatDate === "function" ? formatDate(s.scheduledDateMillis) : "-"],
+            ["Sorumlu Personel", s.assignedToName || "Atanmadı"],
+            ["Durum", s.status || "-"],
+            ["Tamamlayan / Müdahale", intervened],
+            ["Tamamlanma Tarihi", s.completedAtMillis ? (typeof formatDate === "function" ? formatDate(s.completedAtMillis) : "-") : "-"],
+            ["Açıklama", s.description || "-"],
+            ["Kontrol Listesi", checklistStr]
+          ]
+        }]
+      });
+    };
+
+    window.emailSingleScheduleById = function(docId) {
+      const s = (window.allSchedules || []).find(x => x.docId === docId || x.id === docId);
+      if (!s) { alert("Periyodik bakım kaydı bulunamadı."); return; }
+      window.emailWebPdfViaTrigger({
+        title: `Periyodik Bakım — ${s.title || s.machineName || s.id}`,
+        summary: `${s.department || "-"} • ${s.status || "-"}`,
+        landscape: false,
+        triggerFn: () => window.printSingleScheduleById(docId)
+      });
+    };
+
+    window.printSingleProdFaultById = function(docId) {
+      const f = (window.allProductionFaults || []).find(x => x.docId === docId || x.id === docId);
+      if (!f) { alert("Üretim arıza kaydı bulunamadı."); return; }
+      const fmt = typeof formatProdDateTime === "function" ? formatProdDateTime : (ms => ms ? new Date(ms).toLocaleString("tr-TR") : "-");
+      const resolvers = Array.isArray(f.resolvedByNames) && f.resolvedByNames.length ? f.resolvedByNames.join(", ") : "-";
+      window.openHtmlPrintReport({
+        title: `ÜRETİM ARIZA KAYDI — ${f.lineName || f.id}`,
+        subtitle: `Durum: ${f.status || "-"} • Duruş: ${Number(f.downtimeMinutes || 0)} dk`,
+        landscape: false,
+        sections: [{
+          title: "Üretim Arıza Bilgileri",
+          headers: ["Alan", "Bilgi"],
+          rows: [
+            ["Üretim Hattı", f.lineName || "-"],
+            ["Durum", f.status || "-"],
+            ["Bildiren", f.reportedByName || "-"],
+            ["Arıza Zamanı", fmt(f.faultOccurredAtMillis)],
+            ["Çözüm Zamanı", f.resolvedAtMillis ? fmt(f.resolvedAtMillis) : "-"],
+            ["Toplam Duruş (dk)", `${Number(f.downtimeMinutes || 0)} dk`],
+            ["Müdahale Edenler", resolvers],
+            ["Arıza Açıklaması", f.description || "-"],
+            ["Çözüm Notu", f.resolutionNotes || "-"],
+            ["Kullanılan Parçalar", f.usedParts || "-"]
+          ]
+        }]
+      });
+    };
+
+    window.emailSingleProdFaultById = function(docId) {
+      const f = (window.allProductionFaults || []).find(x => x.docId === docId || x.id === docId);
+      if (!f) { alert("Üretim arıza kaydı bulunamadı."); return; }
+      window.emailWebPdfViaTrigger({
+        title: `Üretim Arıza Kaydı — ${f.lineName || f.id}`,
+        summary: `${f.status || "-"} • ${Number(f.downtimeMinutes || 0)} dk duruş`,
+        landscape: false,
+        triggerFn: () => window.printSingleProdFaultById(docId)
+      });
+    };
+
+    window.printSinglePkgShiftById = function(docId) {
+      const r = (window.allPackagingLogs || []).find(x => x.docId === docId || x.id === docId);
+      if (!r) { alert("Paketleme vardiya kaydı bulunamadı."); return; }
+      const target = Number(r.targetPacks || 0);
+      const prod = Number(r.producedPacks || 0);
+      const eff = target > 0 ? Math.round((prod / target) * 100) : 100;
+      const ccpText = [
+        `Metal: ${r.metalDetectorOk !== false ? "Uygun ✓" : "UYGUNSUZ ✗"}`,
+        `Gramaj: ${r.weightCheckOk !== false ? "Uygun ✓" : "UYGUNSUZ ✗"}`,
+        `Çene Isı: ${r.sealingCheckOk !== false ? "Uygun ✓" : "UYGUNSUZ ✗"}`,
+        `SKT/Lot: ${r.codingCheckOk !== false ? "Uygun ✓" : "UYGUNSUZ ✗"}`
+      ].join(" • ");
+      window.openHtmlPrintReport({
+        title: `PAKETLEME VARDİYA & KKN KAYDI — ${r.productName || r.lineName || r.id}`,
+        subtitle: `${r.lineName || "-"} • ${r.dateIso ? formatDisplayDateTr(r.dateIso) : "-"} • ${r.shift || "-"}`,
+        landscape: false,
+        sections: [{
+          title: "Vardiya Üretim & Kalite Bilgileri",
+          headers: ["Alan", "Bilgi"],
+          rows: [
+            ["Tarih / Vardiya", `${r.dateIso ? formatDisplayDateTr(r.dateIso) : "-"} • ${r.shift || "-"}`],
+            ["Hat", r.lineName || "-"],
+            ["Ürün", r.productName || "-"],
+            ["Operatör", r.operatorName || "-"],
+            ["Üretim / Hedef", `${prod.toLocaleString("tr-TR")} / ${target.toLocaleString("tr-TR")} paket (%${eff})`],
+            ["Fire (kg)", `${Number(r.scrapKg || 0).toFixed(1)} kg`],
+            ["Duruş", `${Number(r.downtimeMinutes || 0)} dk (${r.downtimeReason || "Duruş Yok"})`],
+            ["Lot No / Bobin Kodu", `${r.lotNumber || "-"} / ${r.filmCode || "-"}`],
+            ["KKN Kontrolleri", ccpText],
+            ["Notlar", r.notes || "-"]
+          ]
+        }]
+      });
+    };
+
+    window.emailSinglePkgShiftById = function(docId) {
+      const r = (window.allPackagingLogs || []).find(x => x.docId === docId || x.id === docId);
+      if (!r) { alert("Paketleme vardiya kaydı bulunamadı."); return; }
+      window.emailWebPdfViaTrigger({
+        title: `Paketleme Vardiya Kaydı — ${r.productName || r.lineName || r.id}`,
+        summary: `${r.lineName || "-"} • ${r.dateIso ? formatDisplayDateTr(r.dateIso) : "-"}`,
+        landscape: false,
+        triggerFn: () => window.printSinglePkgShiftById(docId)
+      });
+    };
+
+    window.emailFilteredPackagingLogs = function() {
+      const count = Array.isArray(window.lastFilteredPackagingLogs) ? window.lastFilteredPackagingLogs.length : (window.allPackagingLogs || []).length;
+      window.emailWebPdfViaTrigger({
+        title: "Paketleme Vardiya & KKN Raporu",
+        summary: `${count} vardiya kaydı`,
+        landscape: true,
+        triggerFn: () => window.exportPackagingExcel()
+      });
+    };
+
+    window.printSinglePkgFr59ById = function(recId) {
+      const rec = (window.allPackagingFaultForms || []).find(x => x.id === recId || x.docId === recId);
+      if (!rec) { alert("FR-59 kaydı bulunamadı."); return; }
+      window.printPackagingFaultForms("", true, [rec]);
+    };
+
+    window.emailSinglePkgFr59ById = function(recId) {
+      const rec = (window.allPackagingFaultForms || []).find(x => x.id === recId || x.docId === recId);
+      if (!rec) { alert("FR-59 kaydı bulunamadı."); return; }
+      window.emailWebPdfViaTrigger({
+        title: `Paketleme FR-59 Arıza Formu (No: ${rec.faultNo || "-"})`,
+        summary: `${rec.displayDate || formatDisplayDateTr(rec.dateIso || "")} • ${rec.location || "-"}`,
+        landscape: false,
+        triggerFn: () => window.printPackagingFaultForms("", true, [rec])
+      });
+    };
+
+    window.printSinglePkgPeriodicById = function(recId) {
+      const rec = (window.allPackagingPeriodic || []).find(x => x.id === recId || x.docId === recId);
+      if (!rec) { alert("Periyodik bakım kaydı bulunamadı."); return; }
+      window.printPackagingPeriodicList([rec]);
+    };
+
+    window.emailSinglePkgPeriodicById = function(recId) {
+      const rec = (window.allPackagingPeriodic || []).find(x => x.id === recId || x.docId === recId);
+      if (!rec) { alert("Periyodik bakım kaydı bulunamadı."); return; }
+      window.emailWebPdfViaTrigger({
+        title: `Paketleme Periyodik Bakım — ${rec.machineName || "Ekipman"}`,
+        summary: `${rec.periodType || "-"} • ${rec.displayDate || formatDisplayDateTr(rec.dateIso || "")}`,
+        landscape: false,
+        triggerFn: () => window.printPackagingPeriodicList([rec])
+      });
+    };
+
+    window.emailPackagingPeriodicList = function() {
+      const list = window.lastFilteredPkgPm || window.allPackagingPeriodic || [];
+      window.emailWebPdfViaTrigger({
+        title: "Paketleme Periyodik Bakım Raporu",
+        summary: `${list.length} bakım kaydı`,
+        landscape: false,
+        triggerFn: () => window.printPackagingPeriodicList()
+      });
+    };
+
+    window.emailPackagingConsumablesSheet = function() {
+      const sheet = window.getActivePkgConsSheet ? window.getActivePkgConsSheet() : {};
+      window.emailWebPdfViaTrigger({
+        title: `Paketleme Sarf Malzeme Sayımı (${sheet.countDateDisplay || sheet.periodKey || ""})`,
+        summary: `${(sheet.rows || []).length} malzeme kalemi`,
+        landscape: false,
+        triggerFn: () => window.printPackagingConsumablesSheet()
+      });
+    };
+
+    window.emailUtilityConsumablesList = function() {
+      const sheet = window.getActiveUtilConsSheet ? window.getActiveUtilConsSheet() : {};
+      window.emailWebPdfViaTrigger({
+        title: `Yardımcı Tesisler Sarf Sayımı (${sheet.countDateDisplay || sheet.periodKey || ""})`,
+        summary: `${(sheet.rows || []).length} kalem`,
+        landscape: false,
+        triggerFn: () => window.printUtilityConsumablesList()
+      });
+    };
+
+    window.emailElectricBillInvoice = function() {
+      const rec = window.getActiveBoilerBillRecord ? window.getActiveBoilerBillRecord() : {};
+      window.emailWebPdfViaTrigger({
+        title: `Elektrik Faturası (${rec.periodLabel || rec.periodKey || ""})`,
+        summary: "Enerjisa OG Çift Terim e-Fatura Raporu",
+        landscape: true,
+        triggerFn: () => window.printElectricBillInvoice()
+      });
+    };
+
+    window.emailGasBillInvoice = function() {
+      const rec = window.getActiveBoilerBillRecord ? window.getActiveBoilerBillRecord() : {};
+      window.emailWebPdfViaTrigger({
+        title: `Doğalgaz Faturası (${rec.periodLabel || rec.periodKey || ""})`,
+        summary: "Kargaz Ay Sonu Fatura Raporu",
+        landscape: false,
+        triggerFn: () => window.printGasBillInvoice()
+      });
+    };
+
+    window.emailElectricalMaterialsList = function(onlyOrderList = false) {
+      const allItems = (window.elecMaterialsState && window.elecMaterialsState.items) || [];
+      const count = onlyOrderList ? allItems.filter(elecMatIsLow).length : allItems.length;
+      window.emailWebPdfViaTrigger({
+        title: onlyOrderList ? "Elektrik Malzeme Sipariş Listesi" : "Elektrik Malzeme Takip Listesi",
+        summary: `${count} kalem`,
+        landscape: !!onlyOrderList,
+        triggerFn: () => window.printElectricalMaterialsList(onlyOrderList)
+      });
+    };
+
+    window.emailIsgFormById = async function(formId) {
+      const f = (window.allIsgForms || []).find(x => x.id === formId || x.docId === formId);
+      if (!f) { alert("İSG formu bulunamadı."); return; }
+      await window.emailWebPdfViaTrigger({
+        title: `${f.templateTitle || "İSG Kontrol Formu"} (Form No: ${f.formNo || "-"})`,
+        summary: `Durum: ${f.status || "-"}`,
+        landscape: false,
+        triggerFn: () => window.printIsgFormObject(f)
+      });
+    };
+
+    window.emailActiveIsgForm = async function() {
+      const f = window.isgUiState && window.isgUiState.activeForm;
+      if (!f) return;
+      await window.emailWebPdfViaTrigger({
+        title: `${f.templateTitle || "İSG Kontrol Formu"} (Form No: ${f.formNo || "-"})`,
+        summary: `Durum: ${f.status || "-"}`,
+        landscape: false,
+        triggerFn: () => window.printIsgFormObject(f)
+      });
+    };
+
+    window.emailIsgNonconformityById = async function(docId) {
+      const rec = docId
+        ? (window.allIsgNonconformities || []).find(x => x.id === docId || x.docId === docId)
+        : (window.isgUygState && window.isgUygState.activeDoc);
+      const label = rec ? `${rec.docNo || "FR-İSG-UYG"} — ${rec.title || rec.category || ""}` : "İSG Uygunsuzluk Bildirimi";
+      await window.emailWebPdfViaTrigger({
+        title: `İSG Uygunsuzluk Bildirimi (${label})`,
+        summary: rec ? (rec.department || "") : "",
+        landscape: false,
+        triggerFn: () => window.printIsgNonconformityPdf(docId)
+      });
+    };
+
+    window.emailActiveIsgNonconformity = async function() {
+      await window.emailIsgNonconformityById();
+    };
+
+    window.emailAllUtilitiesDayPdf = function() {
+      const dateIso = document.getElementById("utilityDateInput")?.value || (typeof getLocalTodayIso === "function" ? getLocalTodayIso() : "");
+      window.emailWebPdfViaTrigger({
+        title: `Yardımcı Tesisler Günlük Rapor (${dateIso ? formatDisplayDateTr(dateIso) : ""})`,
+        summary: "Kompresör, Chiller, Kazan ve Su Arıtma Günlük Raporu",
+        landscape: true,
+        triggerFn: () => window.exportAllUtilitiesDayExcel()
+      });
+    };
+
+    window.emailUtilityFormPdf = function() {
+      const dateIso = document.getElementById("utilityDateInput")?.value || (typeof getLocalTodayIso === "function" ? getLocalTodayIso() : "");
+      const mode = window.utilityUiState?.viewMode || "tables";
+      const formTitle = mode === "filter" ? "Su Arıtma Membran & Filtre Değişikliği" : (typeof utilityFormTabTitleWeb === "function" ? utilityFormTabTitleWeb(window.utilityUiState?.selectedForm || "COMPRESSOR") : "Yardımcı Tesisler Formu");
+      window.emailWebPdfViaTrigger({
+        title: `${formTitle} (${dateIso ? formatDisplayDateTr(dateIso) : ""})`,
+        summary: "Yardımcı Tesisler Resmi Kontrol Formu",
+        landscape: true,
+        triggerFn: () => window.exportUtilityFormExcel()
+      });
+    };
+
+    window.emailProductionFaultsPdf = function() {
+      const list = Array.isArray(window.lastFilteredProductionFaults) ? window.lastFilteredProductionFaults : (window.allProductionFaults || []);
+      window.emailWebPdfViaTrigger({
+        title: "Üretim Arızaları & Hat Duruş Raporu",
+        summary: `${list.length} üretim arıza kaydı`,
+        landscape: true,
+        triggerFn: () => window.exportProductionFaultsExcel()
+      });
     };
 
     // YARDIMCI VE BİÇİMLENDİRME FONKSİYONLARI
@@ -14545,11 +15446,11 @@
       if (pkgBanner) pkgBanner.classList.toggle("hidden", canOpenEdit || (!canViewKpis && !canViewLogs && !canViewCcp));
       const btnAddPkg = document.getElementById("btnAddPackagingLog");
       if (btnAddPkg) btnAddPkg.classList.toggle("hidden", !canEditLogs);
+      const allowPkgExcel = window.canUserExportExcel(u) && (canEditKpis || canEditLogs || canEditCcp || canViewLogs);
       const btnPkgExcel = document.getElementById("btnPackagingExcel");
-      if (btnPkgExcel) {
-        const allowExcel = window.canUserExportExcel(u) && (canEditKpis || canEditLogs || canEditCcp || canViewLogs);
-        btnPkgExcel.classList.toggle("hidden", !allowExcel);
-      }
+      if (btnPkgExcel) btnPkgExcel.classList.toggle("hidden", !allowPkgExcel);
+      const btnPkgMail = document.getElementById("btnPackagingMail");
+      if (btnPkgMail) btnPkgMail.classList.toggle("hidden", !allowPkgExcel);
 
       const noSubNotice = document.getElementById("pkgNoSubPagesNotice");
       if (noSubNotice) noSubNotice.classList.toggle("hidden", canViewKpis || canViewLogs);
@@ -14738,6 +15639,10 @@
                 <div class="text-[11px] font-semibold text-blue-800">${escapeHtml(p.lineName || "")}</div>
               </div>
               <div class="flex flex-wrap items-center justify-end gap-1">
+                ${allowPkgExcel ? `
+                  <button type="button" onclick="printSinglePkgShiftById('${safeId}')" title="Vardiya Kaydını Yazdır / PDF" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg text-[11px] font-bold">🖨️</button>
+                  <button type="button" onclick="emailSinglePkgShiftById('${safeId}')" title="Vardiya PDF'ini Mail Gönder" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-lg text-[11px] font-bold">✉️</button>
+                ` : ''}
                 ${canEditLogs ? `<button type="button" onclick="clonePackagingLog('${safeId}')" title="Sabit bilgilerle yeni vardiya başlat" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-lg text-[11px] font-bold">📋 Kopyala</button>` : ''}
                 ${canOpenEdit ? `<button type="button" onclick="openPackagingLogModal('${safeId}')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-[11px] font-bold">${canEditLogs ? 'Düzenle' : 'KKN Güncelle'}</button>` : `<span class="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-semibold">🔒 Salt Okunur</span>`}
                 ${canEditLogs ? `<button type="button" onclick="deletePackagingLog('${safeId}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-bold">Sil</button>` : ''}
@@ -15371,7 +16276,9 @@
                   : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">⏳ Kontrol İmzası Bekliyor</span>`
                 }
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="printSinglePkgFr59ById('${safeId}')" title="FR-59 Kaydını Yazdır / PDF" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg text-[11px] font-bold">🖨️ PDF</button>
+                <button type="button" onclick="emailSinglePkgFr59ById('${safeId}')" title="FR-59 PDF'ini Mail Gönder" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-lg text-[11px] font-bold">✉️ Mail</button>
                 ${canEdit ? `<button type="button" onclick="openPackagingFaultFormModal('${safeId}')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-[11px] font-bold">Düzenle</button>` : `<span class="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-semibold">🔒 Salt Okunur</span>`}
                 ${canEdit ? `<button type="button" onclick="deletePackagingFaultForm('${safeId}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-bold">Sil</button>` : ""}
               </div>
@@ -15735,12 +16642,26 @@
       window.printPackagingFaultForms(startIso, allChk);
     };
 
+    window.executePackagingFr59Email = async function() {
+      const allChk = document.getElementById("pkgFr59PrintAllDates")?.checked || false;
+      const startIso = document.getElementById("pkgFr59PrintStartDate")?.value || "";
+      closeModal("modalPkgFr59Print");
+      await window.emailWebPdfViaTrigger({
+        title: "Paketleme FR-59 Arıza ve Bakım Takip Formu",
+        summary: (!allChk && startIso) ? `${formatDisplayDateTr(startIso)} ve sonrası` : "Tüm Tarihler",
+        landscape: false,
+        triggerFn: () => window.printPackagingFaultForms(startIso, allChk)
+      });
+    };
+
     window.exportPackagingFaultFormsExcel = function() {
       window.openPackagingFr59PrintModal();
     };
 
-    window.printPackagingFaultForms = function(startDateIso = "", allDates = true) {
-      const list = window.filterFr59RecordsForPrint(window.getFr59PrintSourceList(), startDateIso, allDates);
+    window.printPackagingFaultForms = function(startDateIso = "", allDates = true, customRecords = null) {
+      const list = Array.isArray(customRecords)
+        ? customRecords
+        : window.filterFr59RecordsForPrint(window.getFr59PrintSourceList(), startDateIso, allDates);
       if (list.length === 0) {
         alert("Seçilen tarih aralığında yazdırılacak FR-59 kaydı bulunmuyor.");
         return;
@@ -15790,9 +16711,7 @@
       const rangeSubtitle = (!allDates && startDateIso)
         ? `Başlangıç Tarihi: ${formatDisplayDateTr(startDateIso)} ve sonrası • ${list.length} Kayıt`
         : `Tüm Tarihler • ${list.length} Kayıt`;
-      const w = window.open("", "_blank");
-      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
-      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>FR-59 Arıza ve Bakım Takip Formu</title>
+      const fr59Html = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>FR-59 Arıza ve Bakım Takip Formu</title>
       <style>
         @page { size: A4 portrait; margin: 8mm; }
         * { box-sizing: border-box; }
@@ -15835,8 +16754,12 @@
             <tr><td style="padding-top:4px;font-size:9.5px;">${PKG_FR59_FORM_CODE}</td></tr>
           </tfoot>
         </table>
-      </body></html>`);
-      w.document.close();
+      </body></html>`;
+      window.deliverWebPrintableHtml({
+        html: fr59Html,
+        title: "FR-59 Arıza ve Bakım Takip Formu",
+        landscape: false
+      });
     };
 
     // ================= PAKETLEME PERİYODİK BAKIMLAR =================
@@ -15927,7 +16850,9 @@
                 <div class="font-extrabold text-sm text-slate-900 mt-1">${escapeHtml(r.machineName || "-")}</div>
                 ${r.equipmentGroup ? `<div class="text-[11px] text-slate-500 font-semibold">${escapeHtml(r.equipmentGroup)}</div>` : ""}
               </div>
-              <div class="flex items-center gap-1.5 flex-shrink-0">
+              <div class="flex flex-wrap items-center gap-1.5 flex-shrink-0">
+                <button type="button" onclick="printSinglePkgPeriodicById('${safeId}')" title="Bakım Kaydını Yazdır / PDF" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg text-[11px] font-bold">🖨️ PDF</button>
+                <button type="button" onclick="emailSinglePkgPeriodicById('${safeId}')" title="Bakım PDF'ini Mail Gönder" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-lg text-[11px] font-bold">✉️ Mail</button>
                 ${canEdit ? `<button type="button" onclick="openPackagingPeriodicModal('${safeId}')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-[11px] font-bold">Düzenle</button>` : ""}
                 ${canEdit ? `<button type="button" onclick="deletePackagingPeriodicRecord('${safeId}')" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-bold">Sil</button>` : ""}
               </div>
@@ -16233,11 +17158,9 @@
       }
     };
 
-    window.printPackagingPeriodicList = function() {
-      const list = window.lastFilteredPkgPm || window.allPackagingPeriodic || [];
+    window.printPackagingPeriodicList = function(customRecords = null) {
+      const list = Array.isArray(customRecords) ? customRecords : (window.lastFilteredPkgPm || window.allPackagingPeriodic || []);
       if (list.length === 0) { alert("Yazdırılacak periyodik bakım kaydı bulunmuyor."); return; }
-      const w = window.open("", "_blank");
-      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
       const blocks = list.map(r => {
         const notesText = r.summaryWorkDone || r.notes || "-";
         return `
@@ -16255,8 +17178,12 @@
             </table>
           </div>`;
       }).join("");
-      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Paketleme Periyodik Bakım Raporu</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:8px;margin:0 0 10px 0;}.blk{break-inside:avoid;margin-bottom:10px;}.tbl{width:100%;border-collapse:collapse;}.tbl td{border:1px solid #000;padding:4px 6px;vertical-align:top;}.lbl{background:#f1f5f9;font-weight:700;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Yazdır / PDF</button></div><h2>TEKİNAK GIDA — PAKETLEME BİRİMİ PERİYODİK BAKIM FORMU</h2>${blocks}</body></html>`);
-      w.document.close();
+      const pmHtml = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Paketleme Periyodik Bakım Raporu</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:8px;margin:0 0 10px 0;}.blk{break-inside:avoid;margin-bottom:10px;}.tbl{width:100%;border-collapse:collapse;}.tbl td{border:1px solid #000;padding:4px 6px;vertical-align:top;}.lbl{background:#f1f5f9;font-weight:700;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Yazdır / PDF</button></div><h2>TEKİNAK GIDA — PAKETLEME BİRİMİ PERİYODİK BAKIM FORMU</h2>${blocks}</body></html>`;
+      window.deliverWebPrintableHtml({
+        html: pmHtml,
+        title: "Paketleme Periyodik Bakım Raporu",
+        landscape: false
+      });
     };
 
     // ================= PAKETLEME AY SONU SARF MALZEME TABLOSU =================
@@ -16778,8 +17705,6 @@
       };
       const counterTime = fmtSignTime(sheet.countedSignedAtMillis);
       const checkerTime = fmtSignTime(sheet.checkedSignedAtMillis);
-      const w = window.open("", "_blank");
-      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
       const trs = rows.map((r, i) => `
         <tr style="${i % 2 === 1 ? "background:#f8fafc;" : ""}">
           <td style="text-align:center;">${i + 1}</td>
@@ -16788,8 +17713,12 @@
           <td style="font-weight:700;">${escapeHtml(r.pieceInfo || "-")}</td>
           <td style="font-weight:700;color:#b45309;">${escapeHtml(r.orderInfo || "-")}</td>
         </tr>`).join("");
-      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${escapeHtml(sheet.countDateDisplay)} ${escapeHtml(sheet.title)}</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10.5px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:8px;margin:0 0 8px 0;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #000;padding:5px 7px;}th{background:#1e3a8a;color:#fff;text-align:left;}.sigs{display:flex;gap:12px;margin-top:14px;}.sig{flex:1;border:1px solid #000;padding:8px;min-height:80px;}.sig-foot{font-size:9px;color:#334155;margin-top:4px;font-weight:700;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Yazdır / PDF</button></div><h2>${escapeHtml(sheet.countDateDisplay || "")} ${escapeHtml(sheet.title || "AY SONU SARF MALZEME")} — TEKİNAK GIDA PAKETLEME</h2><table><thead><tr><th style="width:28px;text-align:center;">#</th><th>ÜRÜN ADI</th><th style="width:18%;">KOLİ</th><th style="width:15%;">ADET</th><th style="width:20%;">SİPARİŞ</th></tr></thead><tbody>${trs}</tbody></table><div class="sigs"><div class="sig"><div><b>SAYIMI YAPAN:</b> ${escapeHtml(counterDisplay || "-")}</div>${sheet.countedSignature ? `<img src="${sheet.countedSignature}" style="height:42px;max-width:160px;object-fit:contain;margin-top:5px;"><div class="sig-foot">İmzalayan: ${escapeHtml(counterDisplay || "-")}${counterTime ? ` • ${escapeHtml(counterTime)}` : ""}</div>` : ""}</div><div class="sig"><div><b>KONTROL EDEN (YETKİLİ):</b> ${escapeHtml(checkerDisplay || "-")}</div>${sheet.checkedSignature ? `<img src="${sheet.checkedSignature}" style="height:42px;max-width:160px;object-fit:contain;margin-top:5px;"><div class="sig-foot">Kontrol Eden: ${escapeHtml(checkerDisplay || "-")}${checkerTime ? ` • ${escapeHtml(checkerTime)}` : ""}</div>` : ""}</div></div></body></html>`);
-      w.document.close();
+      const pkgConsHtml = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${escapeHtml(sheet.countDateDisplay)} ${escapeHtml(sheet.title)}</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10.5px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:8px;margin:0 0 8px 0;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #000;padding:5px 7px;}th{background:#1e3a8a;color:#fff;text-align:left;}.sigs{display:flex;gap:12px;margin-top:14px;}.sig{flex:1;border:1px solid #000;padding:8px;min-height:80px;}.sig-foot{font-size:9px;color:#334155;margin-top:4px;font-weight:700;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Yazdır / PDF</button></div><h2>${escapeHtml(sheet.countDateDisplay || "")} ${escapeHtml(sheet.title || "AY SONU SARF MALZEME")} — TEKİNAK GIDA PAKETLEME</h2><table><thead><tr><th style="width:28px;text-align:center;">#</th><th>ÜRÜN ADI</th><th style="width:18%;">KOLİ</th><th style="width:15%;">ADET</th><th style="width:20%;">SİPARİŞ</th></tr></thead><tbody>${trs}</tbody></table><div class="sigs"><div class="sig"><div><b>SAYIMI YAPAN:</b> ${escapeHtml(counterDisplay || "-")}</div>${sheet.countedSignature ? `<img src="${sheet.countedSignature}" style="height:42px;max-width:160px;object-fit:contain;margin-top:5px;"><div class="sig-foot">İmzalayan: ${escapeHtml(counterDisplay || "-")}${counterTime ? ` • ${escapeHtml(counterTime)}` : ""}</div>` : ""}</div><div class="sig"><div><b>KONTROL EDEN (YETKİLİ):</b> ${escapeHtml(checkerDisplay || "-")}</div>${sheet.checkedSignature ? `<img src="${sheet.checkedSignature}" style="height:42px;max-width:160px;object-fit:contain;margin-top:5px;"><div class="sig-foot">Kontrol Eden: ${escapeHtml(checkerDisplay || "-")}${checkerTime ? ` • ${escapeHtml(checkerTime)}` : ""}</div>` : ""}</div></div></body></html>`;
+      window.deliverWebPrintableHtml({
+        html: pkgConsHtml,
+        title: `${sheet.countDateDisplay || ""} ${sheet.title || "Paketleme Sarf Malzeme Sayımı"}`.trim(),
+        landscape: false
+      });
     };
 
     // ================= YAN TESİSLER REFERANS LİMİT DEĞERLENDİRİCİ & DİKKAT BİLDİRİMLERİ =================
@@ -19041,8 +19970,6 @@
     window.printUtilityConsumablesList = function() {
       const sheet = window.getActiveUtilConsSheet();
       const rows = sheet.rows || [];
-      const w = window.open("", "_blank");
-      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
       const trs = rows.map((r, i) => `
         <tr style="${i % 2 === 1 ? "background:#f8fafc;" : ""}">
           <td style="text-align:center;">${i + 1}</td>
@@ -19051,8 +19978,12 @@
           <td style="font-weight:700;color:#1e3a8a;">${escapeHtml(r.quantityInfo || "-")}</td>
           <td style="${String(r.orderNote || "").toLowerCase().includes("sipariş") || String(r.orderNote || "").toLowerCase().includes("alalım") ? "color:#b45309;font-weight:700;" : "color:#475569;"}">${escapeHtml(r.orderNote || "-")}</td>
         </tr>`).join("");
-      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${escapeHtml(sheet.countDateDisplay)} ${escapeHtml(sheet.title)}</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10.5px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:8px;margin:0 0 8px 0;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #000;padding:5px 7px;}th{background:#1e3a8a;color:#fff;text-align:left;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Yazdır / PDF</button></div><h2>${escapeHtml(sheet.countDateDisplay || "")} • ${escapeHtml(sheet.title || "ARITMA & TESİS SARF MALZEME SAYIMI")} — TEKİNAK GIDA</h2><table><thead><tr><th style="width:28px;text-align:center;">#</th><th style="width:24%;">BİRİM / KATEGORİ</th><th>MALZEME / KİMYASAL</th><th style="width:18%;">MEVCUT MİKTAR</th><th style="width:24%;">SİPARİŞ / NOT</th></tr></thead><tbody>${trs}</tbody></table></body></html>`);
-      w.document.close();
+      const utilConsHtml = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${escapeHtml(sheet.countDateDisplay)} ${escapeHtml(sheet.title)}</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10.5px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:8px;margin:0 0 8px 0;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #000;padding:5px 7px;}th{background:#1e3a8a;color:#fff;text-align:left;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Yazdır / PDF</button></div><h2>${escapeHtml(sheet.countDateDisplay || "")} • ${escapeHtml(sheet.title || "ARITMA & TESİS SARF MALZEME SAYIMI")} — TEKİNAK GIDA</h2><table><thead><tr><th style="width:28px;text-align:center;">#</th><th style="width:24%;">BİRİM / KATEGORİ</th><th>MALZEME / KİMYASAL</th><th style="width:18%;">MEVCUT MİKTAR</th><th style="width:24%;">SİPARİŞ / NOT</th></tr></thead><tbody>${trs}</tbody></table></body></html>`;
+      window.deliverWebPrintableHtml({
+        html: utilConsHtml,
+        title: `${sheet.countDateDisplay || ""} ${sheet.title || "Arıtma & Tesis Sarf Malzeme Sayımı"}`.trim(),
+        landscape: false
+      });
     };
 
     window.onUtilConsCellInput = function(rowId, field, value) {
@@ -19205,6 +20136,9 @@
               ${orderAlertCount > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold">⚠️ ${orderAlertCount} Sipariş Notu</span>` : ""}
               <button type="button" onclick="printUtilityConsumablesList()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
                 🖨️ PDF / Yazdır
+              </button>
+              <button type="button" onclick="emailUtilityConsumablesList()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs font-bold transition">
+                ✉️ Mail Gönder
               </button>
               ${canEdit ? `
                 <button type="button" onclick="addUtilConsumableRowInline()" class="px-3.5 py-1.5 rounded-xl bg-[#1E3A8A] hover:bg-blue-800 text-amber-300 text-xs font-extrabold shadow-sm transition">
@@ -21296,8 +22230,6 @@
       if (st.dirtyScopes.electric) window.flushBillingAutoSave("electric", false);
       const rec = window.getActiveBoilerBillRecord();
       const calc = window.calculateBoilerEnergyBill(rec);
-      const w = window.open("", "_blank");
-      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
       const isIndexMode = calc.totalElectric.meterMode === "INDEX";
       const isSktt = calc.totalElectric.tariffMode === "SKTT";
       const allRows = Array.isArray(rec.dailyElectricRows) ? rec.dailyElectricRows : [];
@@ -21357,7 +22289,7 @@
         ? `<tr class="tot"><td colspan="3">📅 30 GÜNLÜK TAM AY PROJEKSİYONU (Makarna ${calc.makarnaElectric.measuredDays}g→30g • Değirmen ${calc.degirmenElectric.measuredDays}g→30g • ~${window.formatTrNum(calc.totalElectric.projected30DayKwh, 0)} kWh)</td><td class="num">${window.formatTrTl(calc.totalElectric.projected30DayTotalTl)}</td></tr>`
         : "";
 
-      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Enerjisa Elektrik e-Faturası - ${escapeHtml(rec.periodLabel)}</title><style>@page{size:A4 landscape;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10px;color:#0f172a;}h2{background:#1e3a8a;color:#fff;padding:10px;text-align:center;margin:0 0 8px 0;}h3{color:#1e3a8a;margin:10px 0 5px 0;font-size:11px;}.meta{background:#f8fafc;border:1px solid #cbd5e1;padding:6px 10px;margin-bottom:8px;font-size:10px;}table{width:100%;border-collapse:collapse;margin-bottom:10px;}th,td{border:1px solid #334155;padding:4px 6px;}th{background:#1e3a8a;color:#fff;text-align:left;font-size:9.5px;}.num{text-align:right;font-variant-numeric:tabular-nums;}.tot{background:#f1f5f9;font-weight:700;}.warn{color:#b91c1c;font-weight:700;}.grand{background:#0f172a;color:#fbbf24;font-weight:700;font-size:12px;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Elektrik Faturası PDF / Yazdır</button></div><h2>TEKİNAK GIDA • ENERJİSA OG ÇİFT TERİMLİ MÜSTAKİL TRAFO e-FATURALARI (${escapeHtml(rec.periodLabel)})</h2>
+      const elecBillHtml = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Enerjisa Elektrik e-Faturası - ${escapeHtml(rec.periodLabel)}</title><style>@page{size:A4 landscape;margin:10mm;}body{font-family:Arial,sans-serif;font-size:10px;color:#0f172a;}h2{background:#1e3a8a;color:#fff;padding:10px;text-align:center;margin:0 0 8px 0;}h3{color:#1e3a8a;margin:10px 0 5px 0;font-size:11px;}.meta{background:#f8fafc;border:1px solid #cbd5e1;padding:6px 10px;margin-bottom:8px;font-size:10px;}table{width:100%;border-collapse:collapse;margin-bottom:10px;}th,td{border:1px solid #334155;padding:4px 6px;}th{background:#1e3a8a;color:#fff;text-align:left;font-size:9.5px;}.num{text-align:right;font-variant-numeric:tabular-nums;}.tot{background:#f1f5f9;font-weight:700;}.warn{color:#b91c1c;font-weight:700;}.grand{background:#0f172a;color:#fbbf24;font-weight:700;font-size:12px;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Elektrik Faturası PDF / Yazdır</button></div><h2>TEKİNAK GIDA • ENERJİSA OG ÇİFT TERİMLİ MÜSTAKİL TRAFO e-FATURALARI (${escapeHtml(rec.periodLabel)})</h2>
       <div class="meta"><b>Okuma Modu:</b> ${isIndexMode ? "Kümülatif Sayaç Endeksi ((Son − İlk) × Çarpan)" : "Doğrudan Günlük Tüketim"} &nbsp;•&nbsp; <b>Abonelikler:</b> Makarna Sözl. 1024846135 (${window.formatTrNum(calc.makarnaElectric.installedKva, 0)} kVA / ${window.formatTrNum(calc.makarnaElectric.contractPowerKw, 0)} kW • ×${window.formatTrNum(rec.makarnaMultiplier, 0)}) | Değirmen Sözl. 1024846136 (${window.formatTrNum(calc.degirmenElectric.installedKva, 0)} kVA / ${window.formatTrNum(calc.degirmenElectric.contractPowerKw, 0)} kW • ×${window.formatTrNum(rec.degirmenMultiplier, 0)}) &nbsp;•&nbsp; <b>Tarife:</b> ${tariffSummary}</div>
       ${dailyHtml}
       <h3>ENERJİSA OG ÇİFT TERİMLİ MÜSTAKİL TRAFO e-FATURALARI &amp; FABRİKA GENEL TOPLAMI</h3>
@@ -21388,8 +22320,12 @@
       ${calc.makarnaElectric.actualInvoiceTl > 0 ? `<tr><td><b>1. Makarna Trafosu</b></td><td class="num">${window.formatTrTl(calc.makarnaElectric.grandTotalTl)}</td><td class="num">${window.formatTrTl(calc.makarnaElectric.actualInvoiceTl)}</td><td class="num">${calc.makarnaElectric.invoiceDiffTl > 0.005 ? '+' : ''}${window.formatTrTl(calc.makarnaElectric.invoiceDiffTl)}</td><td class="num">${calc.makarnaElectric.invoiceDiffTl > 0.005 ? '+' : ''}%${window.formatTrNum(calc.makarnaElectric.invoiceDiffPct, 2)}</td></tr>` : ''}
       ${calc.degirmenElectric.actualInvoiceTl > 0 ? `<tr><td><b>2. Değirmen Trafosu</b></td><td class="num">${window.formatTrTl(calc.degirmenElectric.grandTotalTl)}</td><td class="num">${window.formatTrTl(calc.degirmenElectric.actualInvoiceTl)}</td><td class="num">${calc.degirmenElectric.invoiceDiffTl > 0.005 ? '+' : ''}${window.formatTrTl(calc.degirmenElectric.invoiceDiffTl)}</td><td class="num">${calc.degirmenElectric.invoiceDiffTl > 0.005 ? '+' : ''}%${window.formatTrNum(calc.degirmenElectric.invoiceDiffPct, 2)}</td></tr>` : ''}
       ${(calc.makarnaElectric.actualInvoiceTl > 0 && calc.degirmenElectric.actualInvoiceTl > 0) ? `<tr class="tot"><td>FABRİKA GENEL TOPLAMI</td><td class="num">${window.formatTrTl(calc.totalElectric.grandTotalTl)}</td><td class="num">${window.formatTrTl(calc.totalElectric.actualInvoiceTl)}</td><td class="num">${calc.totalElectric.invoiceDiffTl > 0.005 ? '+' : ''}${window.formatTrTl(calc.totalElectric.invoiceDiffTl)}</td><td class="num">${calc.totalElectric.invoiceDiffTl > 0.005 ? '+' : ''}%${window.formatTrNum(calc.totalElectric.invoiceDiffPct, 2)}</td></tr>` : ''}
-      </tbody></table>` : ''}<p style="font-size:9px;color:#64748b;">Kaydeden Yetkili: ${escapeHtml(rec.updatedByName || "-")}</p></body></html>`);
-      w.document.close();
+      </tbody></table>` : ''}<p style="font-size:9px;color:#64748b;">Kaydeden Yetkili: ${escapeHtml(rec.updatedByName || "-")}</p></body></html>`;
+      window.deliverWebPrintableHtml({
+        html: elecBillHtml,
+        title: `Enerjisa Elektrik Faturası — ${rec.periodLabel || rec.periodKey || ""}`,
+        landscape: true
+      });
     };
 
     window.printGasBillInvoice = function() {
@@ -21397,9 +22333,7 @@
       if (st.dirtyScopes.gas) window.flushBillingAutoSave("gas", false);
       const rec = window.getActiveBoilerBillRecord();
       const calc = window.calculateBoilerEnergyBill(rec);
-      const w = window.open("", "_blank");
-      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
-      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Doğalgaz Ay Sonu Faturası - ${escapeHtml(rec.periodLabel)}</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:11px;color:#0f172a;}h2{background:#9a3412;color:#fff;padding:10px;text-align:center;margin:0 0 12px 0;}table{width:100%;border-collapse:collapse;margin-bottom:10px;}th,td{border:1px solid #334155;padding:6px 8px;}th{background:#9a3412;color:#fff;text-align:left;font-size:10.5px;}.num{text-align:right;font-variant-numeric:tabular-nums;}.grand{background:#0f172a;color:#fbbf24;font-weight:700;font-size:13px;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#9a3412;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Doğalgaz Faturası PDF / Yazdır</button></div><h2>TEKİNAK GIDA • KAZAN DAİRESİ DOĞALGAZ (KARGAZ) AY SONU FATURASI (${escapeHtml(rec.periodLabel)})</h2>
+      const gasBillHtml = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Doğalgaz Ay Sonu Faturası - ${escapeHtml(rec.periodLabel)}</title><style>@page{size:A4 portrait;margin:10mm;}body{font-family:Arial,sans-serif;font-size:11px;color:#0f172a;}h2{background:#9a3412;color:#fff;padding:10px;text-align:center;margin:0 0 12px 0;}table{width:100%;border-collapse:collapse;margin-bottom:10px;}th,td{border:1px solid #334155;padding:6px 8px;}th{background:#9a3412;color:#fff;text-align:left;font-size:10.5px;}.num{text-align:right;font-variant-numeric:tabular-nums;}.grand{background:#0f172a;color:#fbbf24;font-weight:700;font-size:13px;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#9a3412;color:#fff;border:none;border-radius:6px;font-weight:700;">🖨️ Doğalgaz Faturası PDF / Yazdır</button></div><h2>TEKİNAK GIDA • KAZAN DAİRESİ DOĞALGAZ (KARGAZ) AY SONU FATURASI (${escapeHtml(rec.periodLabel)})</h2>
       <p><b>Fatura Tarihi:</b> ${escapeHtml(rec.gasInvoiceDateIso || "-")} &nbsp;•&nbsp; <b>Fatura / Sayaç No:</b> ${escapeHtml(rec.gasInvoiceNo || "-")} &nbsp;•&nbsp; <b>Katsayı (K):</b> ${window.formatTrNum(rec.gasCorrectionFactor || 1, 4)}</p>
       <table><thead><tr><th>DOĞALGAZ FATURA KALEMİ</th><th class="num">MİKTAR / ORAN</th><th class="num">BİRİM / DETAY</th><th class="num">TUTAR (TL)</th></tr></thead><tbody>
       <tr><td>Ay Sonu Doğalgaz Tüketim Bedeli</td><td class="num">${window.formatTrNum(calc.kazanGas.m3, 0)} m³ / ${window.formatTrNum(calc.kazanGas.correctedSm3, 0)} Sm³</td><td class="num">${window.formatTrNum(rec.gasUnitRateTl, 4)} TL/m³ (${window.formatTrNum(calc.kazanGas.energyKwh, 0)} kWh)</td><td class="num">${window.formatTrTl(calc.kazanGas.baseGasTl)}</td></tr>
@@ -21407,8 +22341,12 @@
       <tr><td>Doğalgaz ÖTV</td><td class="num">${window.formatTrNum(calc.kazanGas.correctedSm3, 0)} Sm³</td><td class="num">${window.formatTrNum(rec.gasOtvPerM3Tl, 4)} TL/m³</td><td class="num">${window.formatTrTl(calc.kazanGas.otvTl)}</td></tr>
       <tr><td>KDV (%${window.formatTrNum(rec.gasVatPercent, 0)})</td><td class="num">Matrah: ${window.formatTrTl(calc.kazanGas.subTotalTl)}</td><td class="num">Ort. ${window.formatTrNum(calc.kazanGas.avgUnitCostTl, 2)} TL/m³</td><td class="num">${window.formatTrTl(calc.kazanGas.vatTl)}</td></tr>
       <tr class="grand"><td colspan="3">TOPLAM AY SONU DOĞALGAZ FATURASI (KDV DAHİL)</td><td class="num">${window.formatTrTl(calc.kazanGas.grandTotalTl)}</td></tr>
-      </tbody></table>${rec.notes ? `<p><b>Not:</b> ${escapeHtml(rec.notes)}</p>` : ""}<p style="font-size:9.5px;color:#64748b;">Kaydeden Yetkili: ${escapeHtml(rec.updatedByName || "-")}</p></body></html>`);
-      w.document.close();
+      </tbody></table>${rec.notes ? `<p><b>Not:</b> ${escapeHtml(rec.notes)}</p>` : ""}<p style="font-size:9.5px;color:#64748b;">Kaydeden Yetkili: ${escapeHtml(rec.updatedByName || "-")}</p></body></html>`;
+      window.deliverWebPrintableHtml({
+        html: gasBillHtml,
+        title: `Doğalgaz Ay Sonu Faturası — ${rec.periodLabel || rec.periodKey || ""}`,
+        landscape: false
+      });
     };
 
     window.printBoilerEnergyBillInvoice = window.printGasBillInvoice;
@@ -21648,6 +22586,9 @@
                 </button>
                 <button type="button" onclick="printElectricBillInvoice()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
                   🖨️ Elektrik Faturası PDF
+                </button>
+                <button type="button" onclick="emailElectricBillInvoice()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs font-bold transition">
+                  ✉️ Mail Gönder
                 </button>
                 ${canEdit ? `
                   <span id="elAutoSaveStatusBadge" class="${window.getBillingAutoSaveBadgeVisual('electric').cls}">${window.getBillingAutoSaveBadgeVisual('electric').text}</span>
@@ -22226,6 +23167,9 @@
                 <button type="button" onclick="printGasBillInvoice()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
                   🖨️ Doğalgaz Faturası PDF
                 </button>
+                <button type="button" onclick="emailGasBillInvoice()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs font-bold transition">
+                  ✉️ Mail Gönder
+                </button>
                 ${canEdit ? `
                   <span id="bbAutoSaveStatusBadge" class="${window.getBillingAutoSaveBadgeVisual('gas').cls}">${window.getBillingAutoSaveBadgeVisual('gas').text}</span>
                   <button type="button" id="btnBoilerBillSave" onclick="saveBoilerGasBill(false)" class="px-4 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-sm transition">
@@ -22548,12 +23492,22 @@
       if (btnRef) btnRef.classList.toggle("hidden", isSpecialTab || !canEditRefs);
       const btnExcelAll = document.getElementById("btnUtilityExcelAll");
       if (btnExcelAll) btnExcelAll.classList.toggle("hidden", isSpecialTab || !canExport);
+      const btnMailAll = document.getElementById("btnUtilityMailAll");
+      if (btnMailAll) btnMailAll.classList.toggle("hidden", isSpecialTab || !canExport);
+      const showSingleUtilExport = canExport && (isWaterFilter || viewMode === "tables");
       const btnExcel = document.getElementById("btnUtilityExcel");
       if (btnExcel) {
-        btnExcel.classList.toggle("hidden", !(canExport && (isWaterFilter || viewMode === "tables")));
+        btnExcel.classList.toggle("hidden", !showSingleUtilExport);
         btnExcel.innerHTML = isWaterFilter
           ? `<i data-lucide="printer" class="w-3.5 h-3.5"></i> Filtre PDF / Yazdır`
           : `<i data-lucide="printer" class="w-3.5 h-3.5"></i> ${escapeHtml(utilityFormTabTitleWeb(formType))} PDF / Yazdır`;
+      }
+      const btnMail = document.getElementById("btnUtilityMail");
+      if (btnMail) {
+        btnMail.classList.toggle("hidden", !showSingleUtilExport);
+        btnMail.innerHTML = isWaterFilter
+          ? `<i data-lucide="mail" class="w-3.5 h-3.5"></i> Filtre Mail`
+          : `<i data-lucide="mail" class="w-3.5 h-3.5"></i> ${escapeHtml(utilityFormTabTitleWeb(formType))} Mail`;
       }
 
       const hourlyContainer = document.getElementById("utilityHourlyContainer");
@@ -23275,6 +24229,9 @@
             <button type="button" onclick="printElectricalMaterialsList(true)" class="px-3 py-1.5 rounded-xl bg-white border border-rose-300 hover:bg-rose-100 text-rose-800 text-xs font-extrabold transition">
               🖨️ Sipariş Çıktısı
             </button>
+            <button type="button" onclick="emailElectricalMaterialsList(true)" class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-300 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold transition">
+              ✉️ Sipariş Mail
+            </button>
           </div>
         </div>`;
     }
@@ -23846,25 +24803,27 @@
       await window.saveElectricalMaterialsToCloud(true);
     };
 
-    // Yazdır / PDF Seçim Modalı
-    window.openElecMatPrintModal = function() {
+    // Yazdır / Mail PDF Seçim Modalı
+    window.openElecMatPrintModal = function(forEmail = false) {
       const host = document.getElementById("electricalMaterialsModalHost");
       if (!host) return;
       const items = window.elecMaterialsState.items || [];
       const lowCnt = items.filter(elecMatIsLow).length;
+      const orderFn = forEmail ? "emailElectricalMaterialsList(true)" : "printElectricalMaterialsList(true)";
+      const fullFn = forEmail ? "emailElectricalMaterialsList(false)" : "printElectricalMaterialsList(false)";
       host.innerHTML = `
         <div class="fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
-            <div class="bg-[#1E3A8A] text-white px-5 py-3.5 flex items-center justify-between">
-              <div class="font-extrabold text-sm text-amber-300">🖨️ Yazdır / PDF Çıktısı Seçin</div>
+            <div class="${forEmail ? "bg-sky-700" : "bg-[#1E3A8A]"} text-white px-5 py-3.5 flex items-center justify-between">
+              <div class="font-extrabold text-sm ${forEmail ? "text-white" : "text-amber-300"}">${forEmail ? "✉️ Mail Gönderilecek PDF'i Seçin" : "🖨️ Yazdır / PDF Çıktısı Seçin"}</div>
               <button type="button" onclick="closeElecMatModal()" class="text-white/80 hover:text-white font-bold text-lg leading-none">&times;</button>
             </div>
             <div class="p-5 space-y-3 text-xs">
-              <p class="text-slate-600">Sadece kritik uyarı veren sipariş listesini veya tüm malzeme takip tablosunu A4 çıktı olarak alabilirsiniz.</p>
-              <button type="button" onclick="printElectricalMaterialsList(true)" class="w-full px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+              <p class="text-slate-600">${forEmail ? "Sadece kritik uyarı veren sipariş listesini veya tüm malzeme takip tablosunu A4 PDF olarak e-posta ile gönderebilirsiniz." : "Sadece kritik uyarı veren sipariş listesini veya tüm malzeme takip tablosunu A4 çıktı olarak alabilirsiniz."}</p>
+              <button type="button" onclick="${orderFn}" class="w-full px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition">
                 ⚠️ Sadece Sipariş Verilecek Malzemeler (${lowCnt})
               </button>
-              <button type="button" onclick="printElectricalMaterialsList(false)" class="w-full px-4 py-3 rounded-xl bg-[#1E3A8A] hover:bg-blue-900 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+              <button type="button" onclick="${fullFn}" class="w-full px-4 py-3 rounded-xl ${forEmail ? "bg-sky-600 hover:bg-sky-700 text-white" : "bg-[#1E3A8A] hover:bg-blue-900 text-amber-300"} font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition">
                 📋 Bütün Malzeme Listesi (${items.length})
               </button>
             </div>
@@ -23885,8 +24844,6 @@
         return;
       }
       const isEn = window.currentAppLanguage === "en";
-      const w = window.open("", "_blank");
-      if (!w) { alert("Yazdırma penceresi tarayıcı tarafından engellendi."); return; }
       const todayStr = new Date().toLocaleDateString(isEn ? "en-GB" : "tr-TR");
       const titleText = onlyOrderList
         ? (isEn ? "ELECTRICAL MAINTENANCE — MATERIAL ORDER LIST" : "ELEKTRİK BAKIM — SİPARİŞ VERİLECEK MALZEME LİSTESİ")
@@ -23902,8 +24859,12 @@
         }
         return `<tr style="${bg}"><td style="text-align:center;font-weight:700;">${escapeHtml(String(it.no))}</td><td style="font-weight:600;">${escapeHtml(it.name)}</td><td style="font-family:monospace;">${escapeHtml(it.orderNo || "-")}</td><td>${escapeHtml(it.brand || "-")}</td><td style="text-align:center;">${escapeHtml(it.unit)}</td><td style="text-align:center;font-weight:800;${low ? 'color:#b91c1c;' : 'color:#1e3a8a;'}">${escapeHtml(elecMatFmtQty(it.stockQty))}${low ? " (!)" : ""}</td></tr>`;
       }).join("");
-      w.document.write(`<!DOCTYPE html><html lang="${isEn ? "en" : "tr"}"><head><meta charset="UTF-8"><title>${escapeHtml(titleText)}</title><style>@page{size:A4 ${onlyOrderList ? "landscape" : "portrait"};margin:9mm;}body{font-family:Arial,sans-serif;font-size:10px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:7px;margin:0 0 6px 0;font-size:13px;}.meta{display:flex;justify-content:space-between;font-size:9.5px;color:#334155;margin-bottom:6px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #334155;padding:3.5px 6px;}th{background:#1e3a8a;color:#fff;text-align:left;font-size:9.5px;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">🖨️ ${isEn ? "Print / PDF" : "Yazdır / PDF"}</button></div><h2>TEKİNAK GIDA — ${escapeHtml(titleText)}</h2><div class="meta"><span>${isEn ? "Total Items" : "Toplam Kalem"}: <strong>${target.length}</strong></span><span>${isEn ? "Date" : "Tarih"}: <strong>${todayStr}</strong></span></div><table><thead>${headersHtml}</thead><tbody>${trs}</tbody></table></body></html>`);
-      w.document.close();
+      const elecMatHtml = `<!DOCTYPE html><html lang="${isEn ? "en" : "tr"}"><head><meta charset="UTF-8"><title>${escapeHtml(titleText)}</title><style>@page{size:A4 ${onlyOrderList ? "landscape" : "portrait"};margin:9mm;}body{font-family:Arial,sans-serif;font-size:10px;color:#000;}h2{text-align:center;background:#1e3a8a;color:#fff;padding:7px;margin:0 0 6px 0;font-size:13px;}.meta{display:flex;justify-content:space-between;font-size:9.5px;color:#334155;margin-bottom:6px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #334155;padding:3.5px 6px;}th{background:#1e3a8a;color:#fff;text-align:left;font-size:9.5px;}@media print{.no-print{display:none;}}</style></head><body onload="setTimeout(()=>window.print(),250)"><div class="no-print" style="text-align:right;margin-bottom:8px;"><button onclick="window.print()" style="padding:7px 14px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">🖨️ ${isEn ? "Print / PDF" : "Yazdır / PDF"}</button></div><h2>TEKİNAK GIDA — ${escapeHtml(titleText)}</h2><div class="meta"><span>${isEn ? "Total Items" : "Toplam Kalem"}: <strong>${target.length}</strong></span><span>${isEn ? "Date" : "Tarih"}: <strong>${todayStr}</strong></span></div><table><thead>${headersHtml}</thead><tbody>${trs}</tbody></table></body></html>`;
+      window.deliverWebPrintableHtml({
+        html: elecMatHtml,
+        title: titleText,
+        landscape: !!onlyOrderList
+      });
     };
 
     function elecMatRenderStatusBadge(it, canEdit) {
@@ -24002,6 +24963,7 @@
               <button type="button" id="btnSaveElecMaterials" onclick="saveElectricalMaterialsToCloud(true)" class="${st.hasUnsaved && canEdit ? '' : 'hidden'} px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm transition">💾 Kaydet</button>
               <button type="button" onclick="openElecMatReferenceModal()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[#1E3A8A] text-xs font-extrabold transition">⚙️ Referans &amp; Uyarı Ayarları</button>
               <button type="button" onclick="openElecMatPrintModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition">🖨️ Yazdır / PDF</button>
+              <button type="button" onclick="openElecMatPrintModal(true)" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs font-extrabold transition">✉️ Mail Gönder</button>
               ${canEdit ? `<button type="button" onclick="openElecMatAddModal()" class="px-3.5 py-1.5 rounded-xl bg-[#1E3A8A] hover:bg-blue-900 text-amber-300 text-xs font-extrabold shadow-sm transition">➕ Malzeme Ekle</button>` : ""}
             </div>
           </div>
@@ -24312,6 +25274,8 @@
       if (btnNew) btnNew.classList.toggle("hidden", !canEditFaults);
       const btnExcel = document.getElementById("btnProdFaultExcel");
       if (btnExcel) btnExcel.classList.toggle("hidden", !canExport);
+      const btnProdMail = document.getElementById("btnProdFaultMail");
+      if (btnProdMail) btnProdMail.classList.toggle("hidden", !canExport);
 
       const mode = window.productionUiState.faultViewMode;
       const btnList = document.getElementById("prodFaultViewBtn_list");
@@ -24378,7 +25342,11 @@
                       </div>
                       <div class="text-[11px] text-slate-500 mt-1.5">📅 Arıza Zamanı: <strong class="text-slate-800">${escapeHtml(formatProdDateTime(startMs))}</strong> • Bildiren: ${escapeHtml(f.reportedByName || "-")}</div>
                     </div>
-                    <div class="flex items-center gap-1 flex-shrink-0">
+                    <div class="flex flex-wrap items-center gap-1 flex-shrink-0">
+                      ${canExport ? `
+                        <button type="button" onclick="printSingleProdFaultById('${safeId}')" title="Üretim Arızasını Yazdır / PDF" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg text-[11px] font-bold">🖨️</button>
+                        <button type="button" onclick="emailSingleProdFaultById('${safeId}')" title="Üretim Arızası PDF'ini Mail Gönder" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-lg text-[11px] font-bold">✉️</button>
+                      ` : ''}
                       ${canEditFaults && !isResolved ? `<button type="button" onclick="openResolveProdFaultModal('${safeId}')" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-lg text-[11px] font-bold shadow-sm">Çöz</button>` : ''}
                       ${canEditFaults && isResolved && window.canUserReopenTickets(u) ? `<button type="button" onclick="reopenProdFault('${safeId}')" class="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-lg text-[11px] font-bold">Tekrar Aç</button>` : ''}
                       ${canEditFaults ? `<button type="button" onclick="deleteProdFault('${safeId}')" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-bold">Sil</button>` : ''}
@@ -24877,10 +25845,14 @@
       }
       document.getElementById("modalNewWo").classList.remove("hidden");
     };
-    window.openExcelDialog = () => {
+    window.openExcelDialog = (defaultScope) => {
       if (!window.canUserExportExcel(window.currentUser)) {
         alert("⚠️ PDF / Yazdır rapor çıktısı alma yetkiniz bulunmamaktadır. Lütfen sistem yöneticisi ile iletişime geçiniz.");
         return;
+      }
+      if (defaultScope) {
+        const sc = document.getElementById("excelScope");
+        if (sc) sc.value = defaultScope;
       }
       if (typeof window.ensureWebTabListeners === "function") {
         window.ensureWebTabListeners("excel_export");
@@ -24893,17 +25865,17 @@
 
     function renderAppVersionBadge() {
       const v = window.currentAppVersion || {
-        versionName: "2.1.7",
-        versionCode: 81,
-        releaseDate: "2026-12-30",
-        title: "Tekinak CMMS v2.1.7",
+        versionName: "2.1.8",
+        versionCode: 82,
+        releaseDate: "2026-12-31",
+        title: "Tekinak CMMS v2.1.8",
         changelog: [
-          "Paketleme sarf malzemelerine Sipariş sütunu, otomatik kaydetme ve Kontrol Eden imzalayan hesap adı gösterimi eklendi (v2.1.7 - Kod: 81)."
+          "Tüm PDF çıktıları (arıza, bakım, sarf, fatura, İSG) için Mail Gönder butonu eklendi: Android'de PDF doğrudan maile eklenir, Web'de PDF indirilip Gmail taslağı açılır (v2.1.8 - Kod: 82)."
         ]
       };
-      const vName = v.versionName || "2.1.7";
-      const vCode = Number(v.versionCode || 81);
-      const localApkHref = `tekinak-bakim-v2.1.7.apk?v=${vCode}`;
+      const vName = v.versionName || "2.1.8";
+      const vCode = Number(v.versionCode || 82);
+      const localApkHref = `tekinak-bakim-v2.1.8.apk?v=${vCode}`;
       const localApkFileName = `tekinak-bakim-v${vName}.apk`;
 
       const badgeText = document.getElementById("topVersionBadgeText");
@@ -24971,7 +25943,7 @@
     };
 
     window.dismissWebUpdateBanner = function() {
-      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 81);
+      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 82);
       localStorage.setItem("tekinak_dismissed_ver_" + vCode, "1");
       const banner = document.getElementById("webAppUpdateBanner");
       if (banner) banner.classList.add("hidden");
@@ -24980,15 +25952,15 @@
     async function seedInitialAppVersionInFirebase() {
       try {
         const initialData = {
-          versionCode: 81,
-          versionName: "2.1.7",
-          releaseTag: "v2.1.7",
+          versionCode: 82,
+          versionName: "2.1.8",
+          releaseTag: "v2.1.8",
           releaseDate: new Date().toISOString().slice(0, 10),
-          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.7.apk",
+          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.8.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v2.1.7",
+          title: "Tekinak CMMS v2.1.8",
           changelog: [
-            "Paketleme sarf malzemelerine Sipariş sütunu, otomatik kaydetme ve Kontrol Eden imzalayan hesap adı gösterimi eklendi (v2.1.7 - Kod: 81)."
+            "Tüm PDF çıktıları (arıza, bakım, sarf, fatura, İSG) için Mail Gönder butonu eklendi: Android'de PDF doğrudan maile eklenir, Web'de PDF indirilip Gmail taslağı açılır (v2.1.8 - Kod: 82)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -25007,11 +25979,11 @@
         alert("⛔ Yetkisiz İşlem: Mobil sürüm güncelleme yönetimi yalnızca usluozaykagan@gmail.com hesabına tanımlıdır.");
         return;
       }
-      const v = window.currentAppVersion || { versionCode: 81, versionName: "2.1.7", title: "Tekinak CMMS v2.1.7", apkUrl: "", changelog: [] };
-      document.getElementById("verFormCode").value = v.versionCode || 81;
-      document.getElementById("verFormName").value = v.versionName || "2.1.7";
-      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "2.1.7"})`;
-      document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.7.apk";
+      const v = window.currentAppVersion || { versionCode: 82, versionName: "2.1.8", title: "Tekinak CMMS v2.1.8", apkUrl: "", changelog: [] };
+      document.getElementById("verFormCode").value = v.versionCode || 82;
+      document.getElementById("verFormName").value = v.versionName || "2.1.8";
+      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "2.1.8"})`;
+      document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.8.apk";
       document.getElementById("verFormChangelog").value = (v.changelog && v.changelog.length) ? v.changelog.join("\n") : "Yeni bakım özellikleri ve performans iyileştirmeleri eklendi.";
       document.getElementById("modalAppVersion").classList.remove("hidden");
     };
@@ -25026,7 +25998,7 @@
       const code = parseInt(document.getElementById("verFormCode").value.trim(), 10);
       const name = document.getElementById("verFormName").value.trim();
       const title = document.getElementById("verFormTitle").value.trim();
-      const apkUrl = document.getElementById("verFormApkUrl").value.trim() || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.7.apk";
+      const apkUrl = document.getElementById("verFormApkUrl").value.trim() || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.8.apk";
       const changelogRaw = document.getElementById("verFormChangelog").value.trim();
       const changelog = changelogRaw.split("\n").map(s => s.trim()).filter(s => s.length > 0);
 
@@ -25035,7 +26007,7 @@
         return;
       }
       if (!name) {
-        alert("Lütfen sürüm adı giriniz (örn: 2.1.7).");
+        alert("Lütfen sürüm adı giriniz (örn: 2.1.8).");
         return;
       }
       const isTrustedApkUrl = (u) => typeof u === "string" && (
@@ -25104,15 +26076,15 @@
       }
       try {
         const payload = {
-          versionCode: 81,
-          versionName: "2.1.7",
-          releaseTag: "v2.1.7",
+          versionCode: 82,
+          versionName: "2.1.8",
+          releaseTag: "v2.1.8",
           releaseDate: new Date().toISOString().slice(0, 10),
-          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.7.apk",
+          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.8.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v2.1.7",
+          title: "Tekinak CMMS v2.1.8",
           changelog: [
-            "Paketleme sarf malzemelerine Sipariş sütunu, otomatik kaydetme ve Kontrol Eden imzalayan hesap adı gösterimi eklendi (v2.1.7 - Kod: 81)."
+            "Tüm PDF çıktıları (arıza, bakım, sarf, fatura, İSG) için Mail Gönder butonu eklendi: Android'de PDF doğrudan maile eklenir, Web'de PDF indirilip Gmail taslağı açılır (v2.1.8 - Kod: 82)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -25121,7 +26093,7 @@
         window.currentAppVersion = payload;
         renderAppVersionBadge();
         closeModal("modalAppVersion");
-        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v2.1.7 (Kod: 81) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
+        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v2.1.8 (Kod: 82) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
       } catch (err) {
         alert("Eşitleme hatası: " + err.message);
       }
@@ -28641,6 +29613,9 @@
                 <button type="button" onclick="printIsgFormById('${escapeJsSingle(f.id)}')" class="px-2.5 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 rounded-lg text-xs font-bold flex items-center gap-1">
                   <i data-lucide="printer" class="w-3.5 h-3.5"></i> Yazdır / PDF
                 </button>
+                <button type="button" onclick="emailIsgFormById('${escapeJsSingle(f.id)}')" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-800 rounded-lg text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="mail" class="w-3.5 h-3.5"></i> Mail Gönder
+                </button>
                 ${isMgr ? `
                   <button type="button" onclick="openIsgReassignModal('${escapeJsSingle(f.id)}')" class="ml-auto px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 rounded-lg text-xs font-bold" title="Başka Personele Yönlendir">👤 Yönlendir</button>
                   <button type="button" onclick="deleteIsgFormWeb('${escapeJsSingle(f.id)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Sil"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
@@ -31280,14 +32255,11 @@
 </html>`;
       }
 
-      const win = window.open("", "_blank");
-      if (win) {
-        win.document.open();
-        win.document.write(htmlDoc);
-        win.document.close();
-      } else {
-        alert("Yazdırma penceresi tarayıcı tarafından engellendi. Lütfen açılır pencerelere izin veriniz.");
-      }
+      window.deliverWebPrintableHtml({
+        html: htmlDoc,
+        title: `${f.templateTitle || tpl.title || "İSG Formu"} (Form No ${f.formNo || ""})`.trim(),
+        landscape: false
+      });
     };
 
     // ================= BİREBİR 1-TO-1 OOXML WORD (.docx) & EXCEL (.xlsx) ÇIKTI MOTORU =================
@@ -32371,6 +33343,7 @@
               <div class="flex items-center gap-1.5">
                 <button type="button" onclick="openIsgNonconformityModal('${escapeJsSingle(r.id)}')" class="px-3 py-1.5 rounded-lg bg-[#1E3A8A] hover:bg-blue-900 text-white font-bold text-[11px]">Evrakı Aç</button>
                 <button type="button" onclick="printIsgNonconformityPdf('${escapeJsSingle(r.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-[11px]">🖨️ PDF</button>
+                <button type="button" onclick="emailIsgNonconformityById('${escapeJsSingle(r.id)}')" class="px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-[11px]">✉️ Mail</button>
                 ${isMgr ? `<button type="button" onclick="deleteIsgNonconformityWeb('${escapeJsSingle(r.id)}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Sil"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ""}
               </div>
             </div>
@@ -33314,12 +34287,13 @@
         ${photoPagesHtml}
       </body></html>`;
 
-      const win = window.open("", "_blank", "width=900,height=780");
-      if (!win) { alert("Açılır pencere engellendi. Lütfen tarayıcı izinlerini kontrol edin."); return; }
-      win.document.open();
-      win.document.write(html);
-      win.document.close();
-      setTimeout(() => { try { win.focus(); win.print(); } catch (_) {} }, 400);
+      window.deliverWebPrintableHtml({
+        html,
+        title: `İSG Uygunsuzluk Bildirimi — ${rec.docNo || "FR-İSG-UYG"}`,
+        landscape: false,
+        windowFeatures: "width=900,height=780",
+        autoPrintAfterMs: 400
+      });
     };
 
     // ================= YARDIMCI TESİSLER / KAZAN DAİRESİ TÜM KAYITLI TARİHLER ARŞİVİ =================
