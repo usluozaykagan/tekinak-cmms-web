@@ -1,13 +1,13 @@
 {
-  "versionCode": 83,
-  "versionName": "2.1.9",
-  "releaseTag": "v2.1.9",
+  "versionCode": 84,
+  "versionName": "2.1.10",
+  "releaseTag": "v2.1.10",
   "releaseDate": "2026-12-31",
-  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.9.apk",
+  "apkUrl": "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.10.apk",
   "fallbackUrl": "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-  "title": "Yeni Sürüm Mevcut (v2.1.9)",
+  "title": "Yeni Sürüm Mevcut (v2.1.10)",
   "changelog": [
-    "Web'de Gmail OAuth entegrasyonu ile PDF raporları doğrudan Gmail taslağına gerçek dosya eki olarak yüklenir; Android'de Gmail/e-posta PDF ek paylaşımı Android 11+ uyumluluğu ve İSG uygunsuzluk dosya izinleriyle güçlendirildi (v2.1.9 - Kod: 83)."
+    "Doğalgaz faturasında ay sonu endeks hesabı ((Son Endeks − İlk Endeks) × Düzeltme Katsayısı) eklendi ve Web/Android bulut kayıt hatası giderildi (v2.1.10 - Kod: 84)."
   ],
   "forceUpdate": false
 }
