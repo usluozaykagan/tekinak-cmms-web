@@ -322,9 +322,9 @@
         </button>
 
         <div class="pt-3 text-center border-t border-slate-100 flex flex-col items-center justify-center gap-2">
-          <a href="tekinak-bakim-v2.1.10.apk?v=84" id="loginApkDownloadLink" download="tekinak-bakim-v2.1.10.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
+          <a href="tekinak-bakim-v2.1.11.apk?v=85" id="loginApkDownloadLink" download="tekinak-bakim-v2.1.11.apk" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-300 transition shadow-sm">
             <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span id="loginApkBtnText">Android APK İndir (v2.1.10)</span>
+            <span id="loginApkBtnText">Android APK İndir (v2.1.11)</span>
           </a>
           <div class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -375,15 +375,15 @@
         </div>
 
         <!-- Android APK İndir Butonu (Tüm Kullanıcılar Görür) -->
-        <a href="tekinak-bakim-v2.1.10.apk?v=84" id="topApkDownloadLink" download="tekinak-bakim-v2.1.10.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
+        <a href="tekinak-bakim-v2.1.11.apk?v=85" id="topApkDownloadLink" download="tekinak-bakim-v2.1.11.apk" class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-blue-700/60 hover:bg-blue-600 text-white border border-blue-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Android Mobil APK İndir">
           <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topApkBtnText">APK İndir (v2.1.10)</span>
+          <span id="topApkBtnText">APK İndir (v2.1.11)</span>
         </a>
 
         <!-- Mobil Sürüm Yönetimi Butonu (Sadece usluozaykagan@gmail.com için görünür) -->
         <button id="topAppVersionBtn" onclick="openAppVersionModal()" style="display: none;" class="hidden items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-600/70 hover:bg-emerald-600 text-white border border-emerald-400/40 transition shadow-sm whitespace-nowrap flex-shrink-0" title="Firebase Mobil Sürüm Kontrolü ve Güncelleme">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
-          <span id="topVersionBadgeText">Sürüm: v2.1.10</span>
+          <span id="topVersionBadgeText">Sürüm: v2.1.11</span>
         </button>
 
         <!-- Saha Chatbox Butonu (Badged) -->
@@ -422,6 +422,10 @@
             <button onclick="switchTab('packagingUnit')" id="nav-packagingUnit" class="nav-btn px-3 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap">
               <i data-lucide="package" class="w-4 h-4 text-amber-300"></i> Paketleme Birimi
               <span id="tabPackagingBadge" class="bg-amber-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold ml-1 hidden">0</span>
+            </button>
+            <button onclick="switchTab('millUnit')" id="nav-millUnit" class="nav-btn px-3 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="wheat" class="w-4 h-4 text-amber-300"></i> Değirmen
+              <span id="tabMillBadge" class="bg-amber-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold ml-1 hidden">0</span>
             </button>
             <button onclick="switchTab('utilityControls')" id="nav-utilityControls" class="nav-btn px-3 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap">
               <i data-lucide="gauge" class="w-4 h-4 text-sky-400"></i> Yardımcı Tesisler
@@ -477,11 +481,11 @@
         </span>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 font-extrabold text-blue-950">
-              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v2.1.10</span>
-              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v2.1.10 (Kod: 84)</span>
+              <span id="webUpdateBannerTitle" class="break-words">🚀 Yeni Mobil Sürüm Yayında: Tekinak CMMS v2.1.11</span>
+              <span id="webUpdateBannerCodeBadge" class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap">v2.1.11 (Kod: 85)</span>
             </div>
             <div id="webUpdateBannerSummary" class="text-[11px] text-slate-600 mt-0.5 break-words">
-              Doğalgaz faturasında (Son Endeks − İlk Endeks) × Düzeltme Katsayısı hesabı eklendi ve bulut kayıt hatası giderildi.
+              Değirmen bölümü (FR-59 Arıza Kayıtları) ve Üretim FR-59 Arıza Tablosu hem Web hem Android'e eklendi.
             </div>
           </div>
         </div>
@@ -489,9 +493,9 @@
           <button type="button" onclick="toggleWebUpdateChangelog()" class="px-2.5 py-1.5 bg-white hover:bg-slate-100 text-blue-800 border border-blue-200 rounded-lg font-bold text-[11px] transition">
             Yenilikler
           </button>
-          <a id="webUpdateBannerDownloadBtn" href="tekinak-bakim-v2.1.10.apk?v=84" download="tekinak-bakim-v2.1.10.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
+          <a id="webUpdateBannerDownloadBtn" href="tekinak-bakim-v2.1.11.apk?v=85" download="tekinak-bakim-v2.1.11.apk" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span id="webUpdateBannerDownloadText">APK İndir (v2.1.10)</span>
+            <span id="webUpdateBannerDownloadText">APK İndir (v2.1.11)</span>
           </a>
         <button type="button" onclick="dismissWebUpdateBanner()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg" title="Bu sürüm için gizle">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -1290,6 +1294,73 @@
       </div><!-- /pkgShiftsSection -->
     </section>
 
+    <!-- 5.45 TAB: DEĞİRMEN BÖLÜMÜ (ARIZA KAYITLARI - FR-59) -->
+    <section id="pane-millUnit" class="tab-pane hidden w-full min-w-0 space-y-4">
+      <div id="millReadOnlyBanner" class="hidden bg-amber-50 border border-amber-200 text-amber-900 px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
+        <i data-lucide="lock" class="w-4 h-4 text-amber-700 flex-shrink-0"></i>
+        <span>Salt Okunur (Sadece Görüntüleme): Değirmen arıza kayıtları ekleme, düzenleme veya silme yetkiniz kapalıdır.</span>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 custom-shadow">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-300 rounded text-[10px] font-black">🌾 DEĞİRMEN BÖLÜMÜ</span>
+              <h2 class="text-base font-extrabold text-slate-900">Değirmen — FR-59 Arıza ve Bakım Takip Formu</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Valsler, elekler, sasörler, elevatörler, temizleme ve irmik hatları arıza/bakım takip kayıtları</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <button type="button" id="btnMillFr59Print" onclick="openPackagingFr59PrintModal('mill')" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i> Yazdır / PDF (FR-59)
+            </button>
+            <button type="button" id="btnMillFr59Mail" onclick="openPackagingFr59PrintModal('mill')" class="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Mail Gönder
+            </button>
+            <button type="button" id="btnAddMillFr59" onclick="openPackagingFaultFormModal(null, 'mill')" class="px-4 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> + Yeni FR-59 Tablo Kaydı
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="millFr59Section" class="space-y-4">
+        <div class="bg-white p-4 rounded-2xl border-2 border-slate-300 custom-shadow space-y-3">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border border-slate-600 rounded-lg overflow-hidden">
+            <div class="bg-red-700 text-white font-black text-sm px-5 py-3 flex items-center justify-center tracking-wider">BERRAK</div>
+            <div class="flex-1 text-center py-2.5 px-4 bg-slate-50">
+              <div class="font-black text-base text-slate-900 tracking-wide">DEĞİRMEN ARIZA VE BAKIM TAKİP FORMU</div>
+              <div class="text-[11px] font-semibold text-slate-500">FR-59 07.07.2017/01/28.02.2025 • Değirmen Çift E-İmzalı Arıza &amp; Bakım Takip Tablosu</div>
+            </div>
+            <div class="flex items-center justify-center gap-3 px-4 py-2 bg-white border-t sm:border-t-0 sm:border-l border-slate-300 text-xs">
+              <div class="text-center"><div id="millFr59StatTotal" class="text-lg font-black text-[#1E3A8A]">0</div><div class="text-[10px] font-bold text-slate-500">Toplam</div></div>
+              <div class="w-px h-7 bg-slate-200"></div>
+              <div class="text-center"><div id="millFr59StatToday" class="text-lg font-black text-sky-700">0</div><div class="text-[10px] font-bold text-slate-500">Bugün</div></div>
+              <div class="w-px h-7 bg-slate-200"></div>
+              <div class="text-center"><div id="millFr59StatClean" class="text-lg font-black text-emerald-700">0</div><div class="text-[10px] font-bold text-slate-500">Temizlik ✓</div></div>
+              <div class="w-px h-7 bg-slate-200"></div>
+              <div class="text-center"><div id="millFr59StatSigned" class="text-lg font-black text-indigo-700">0</div><div class="text-[10px] font-bold text-slate-500">Kontrol İmza</div></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 text-xs">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="millFr59SearchInput" oninput="renderMillUnit()" placeholder="Değirmen arıza/bakım no, tarih, vals/elek yeri, neden, sonuç, gideren veya kontrol eden ara..." class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-[#1E3A8A]">
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="millFr59Period_ALL" onclick="setFr59Period('mill', 'ALL')" class="px-2.5 py-1.5 rounded-full font-bold bg-[#1E3A8A] text-amber-300 text-[11px] transition">Tüm Tarihler</button>
+              <button type="button" id="millFr59Period_TODAY" onclick="setFr59Period('mill', 'TODAY')" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] transition">Bugün</button>
+              <button type="button" id="millFr59Period_7D" onclick="setFr59Period('mill', '7D')" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] transition">Son 7 Gün</button>
+              <button type="button" id="millFr59Period_MONTH" onclick="setFr59Period('mill', 'MONTH')" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] transition">Bu Ay</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="millFr59Container" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
     <!-- 5.5 TAB: YARDIMCI TESİSLER KONTROL FORMLARI (FR-38, FR-129, FR-37, FR-41) -->
     <section id="pane-utilityControls" class="tab-pane hidden w-full min-w-0 space-y-4">
       <div id="utilityReadOnlyBanner" class="hidden bg-amber-50 border border-amber-200 text-amber-900 px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
@@ -1469,12 +1540,16 @@
           <i data-lucide="alert-triangle" class="w-4 h-4"></i> Üretim Arızaları
           <span id="prodBranchOpenBadge" class="bg-rose-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold hidden">0</span>
         </button>
+        <button type="button" id="prodSubBtn_fr59" onclick="selectProductionBranch('fr59')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1.5 transition">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i> Arıza Tablosu (FR-59)
+          <span id="prodFr59CountBadge" class="bg-amber-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">0</span>
+        </button>
       </div>
 
       <!-- Alt Sayfa Yetkisi Yoksa -->
       <div id="prodNoSubPagesNotice" class="hidden bg-white rounded-2xl border border-amber-200 p-8 text-center space-y-2 custom-shadow">
         <div class="text-sm font-bold text-amber-900">🔒 Üretim Alt Sayfa Yetkisi Kapalı</div>
-        <div class="text-xs text-slate-500">Üretim Verileri veya Üretim Arızaları alt sayfalarından en az birini görüntüleme yetkiniz bulunmamaktadır.</div>
+        <div class="text-xs text-slate-500">Üretim Verileri, Üretim Arızaları veya Arıza Tablosu (FR-59) alt sayfalarından en az birini görüntüleme yetkiniz bulunmamaktadır.</div>
       </div>
 
       <!-- DAL 1: ÜRETİM VERİLERİ (Şimdilik Boş) -->
@@ -1572,6 +1647,69 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- DAL 3: ÜRETİM ARIZA TABLOSU (FR-59) -->
+      <div id="prodFr59Pane" class="hidden space-y-4">
+        <div id="prodFr59ReadOnlyBanner" class="hidden bg-amber-50 border border-amber-200 text-amber-900 px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4 text-amber-700 flex-shrink-0"></i>
+          <span>Salt Okunur (Sadece Görüntüleme): Üretim FR-59 arıza tablosunda ekleme, düzenleme veya silme yetkiniz kapalıdır.</span>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 custom-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 bg-orange-100 text-orange-900 border border-orange-300 rounded text-[10px] font-black">🛠️ ÜRETİM FR-59 ARIZA TABLOSU</span>
+              <h2 class="text-base font-extrabold text-slate-900">Üretim — FR-59 Arıza ve Bakım Takip Formu</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">101 Buhler, 102 Anselmo, 103 Fava, 104 Buhler, 201/202 Kesme, pres ve kurutma hatları FR-59 kayıtları</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <button type="button" id="btnProdFr59Print" onclick="openPackagingFr59PrintModal('production')" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i> Yazdır / PDF (FR-59)
+            </button>
+            <button type="button" id="btnProdFr59Mail" onclick="openPackagingFr59PrintModal('production')" class="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i> Mail Gönder
+            </button>
+            <button type="button" id="btnAddProdFr59" onclick="openPackagingFaultFormModal(null, 'production')" class="px-4 py-2 bg-[#1E3A8A] hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow flex items-center gap-1.5 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> + Yeni FR-59 Tablo Kaydı
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border-2 border-slate-300 custom-shadow space-y-3">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border border-slate-600 rounded-lg overflow-hidden">
+            <div class="bg-red-700 text-white font-black text-sm px-5 py-3 flex items-center justify-center tracking-wider">BERRAK</div>
+            <div class="flex-1 text-center py-2.5 px-4 bg-slate-50">
+              <div class="font-black text-base text-slate-900 tracking-wide">ÜRETİM ARIZA VE BAKIM TAKİP FORMU</div>
+              <div class="text-[11px] font-semibold text-slate-500">FR-59 07.07.2017/01/28.02.2025 • Üretim Hatları Çift E-İmzalı Arıza &amp; Bakım Takip Tablosu</div>
+            </div>
+            <div class="flex items-center justify-center gap-3 px-4 py-2 bg-white border-t sm:border-t-0 sm:border-l border-slate-300 text-xs">
+              <div class="text-center"><div id="prodFr59StatTotal" class="text-lg font-black text-[#1E3A8A]">0</div><div class="text-[10px] font-bold text-slate-500">Toplam</div></div>
+              <div class="w-px h-7 bg-slate-200"></div>
+              <div class="text-center"><div id="prodFr59StatToday" class="text-lg font-black text-sky-700">0</div><div class="text-[10px] font-bold text-slate-500">Bugün</div></div>
+              <div class="w-px h-7 bg-slate-200"></div>
+              <div class="text-center"><div id="prodFr59StatClean" class="text-lg font-black text-emerald-700">0</div><div class="text-[10px] font-bold text-slate-500">Temizlik ✓</div></div>
+              <div class="w-px h-7 bg-slate-200"></div>
+              <div class="text-center"><div id="prodFr59StatSigned" class="text-lg font-black text-indigo-700">0</div><div class="text-[10px] font-bold text-slate-500">Kontrol İmza</div></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 text-xs">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="prodFr59SearchInput" oninput="renderProductionFr59()" placeholder="Üretim arıza/bakım no, tarih, hat/yer, neden, sonuç, gideren veya kontrol eden ara..." class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-[#1E3A8A]">
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="prodFr59Period_ALL" onclick="setFr59Period('production', 'ALL')" class="px-2.5 py-1.5 rounded-full font-bold bg-[#1E3A8A] text-amber-300 text-[11px] transition">Tüm Tarihler</button>
+              <button type="button" id="prodFr59Period_TODAY" onclick="setFr59Period('production', 'TODAY')" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] transition">Bugün</button>
+              <button type="button" id="prodFr59Period_7D" onclick="setFr59Period('production', '7D')" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] transition">Son 7 Gün</button>
+              <button type="button" id="prodFr59Period_MONTH" onclick="setFr59Period('production', 'MONTH')" class="px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] transition">Bu Ay</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="prodFr59Container" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
       </div>
     </section>
 
@@ -2232,7 +2370,7 @@
         <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-[11px] text-slate-600">
           <div class="flex items-center gap-1.5 font-semibold text-slate-700">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-            <span id="profSystemVersionText">Sistem Sürümü: v2.1.10</span>
+            <span id="profSystemVersionText">Sistem Sürümü: v2.1.11</span>
           </div>
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Güncel ✓</span>
         </div>
@@ -2466,8 +2604,8 @@
   <div id="modalPkgFr59Print" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="font-bold text-base text-[#1E3A8A] flex items-center gap-2">
-          <i data-lucide="printer" class="w-5 h-5 text-[#1E3A8A]"></i> FR-59 Yazdır / PDF
+        <h3 id="pkgFr59PrintModalTitle" class="font-bold text-base text-[#1E3A8A] flex items-center gap-2">
+          <i data-lucide="printer" class="w-5 h-5 text-[#1E3A8A]"></i> <span>FR-59 Yazdır / PDF</span>
         </h3>
         <button onclick="closeModal('modalPkgFr59Print')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -2706,6 +2844,7 @@
               <button type="button" onclick="applyTabMatrixPreset('adminNew', 'DASHBOARD_ONLY')" class="px-2 py-1 bg-white hover:bg-indigo-100 text-indigo-900 border border-indigo-300 rounded-lg text-[10px] font-bold transition">Genel Bakış</button>
               <button type="button" onclick="applyTabMatrixPreset('adminNew', 'ELECTRICAL_ONLY')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 rounded-lg text-[10px] font-bold transition">Elektrik Bakım</button>
               <button type="button" onclick="applyTabMatrixPreset('adminNew', 'PACKAGING_ONLY')" class="px-2 py-1 bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-300 rounded-lg text-[10px] font-bold transition">Paketleme</button>
+              <button type="button" onclick="applyTabMatrixPreset('adminNew', 'MILL_ONLY')" class="px-2 py-1 bg-yellow-50 hover:bg-yellow-100 text-amber-900 border border-amber-300 rounded-lg text-[10px] font-bold transition">Değirmen</button>
               <button type="button" onclick="applyTabMatrixPreset('adminNew', 'UTILITY_ONLY')" class="px-2 py-1 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 rounded-lg text-[10px] font-bold transition">Yardımcı Tesisler</button>
               <button type="button" onclick="applyTabMatrixPreset('adminNew', 'PRODUCTION_ONLY')" class="px-2 py-1 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-300 rounded-lg text-[10px] font-bold transition">Üretim</button>
               <button type="button" onclick="applyTabMatrixPreset('adminNew', 'NONE')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[10px] font-bold transition">Tümünü Kapat</button>
@@ -2851,6 +2990,7 @@
               <button type="button" onclick="applyTabMatrixPreset('editPerm', 'DASHBOARD_ONLY')" class="px-2 py-1 bg-white hover:bg-indigo-100 text-indigo-900 border border-indigo-300 rounded-lg text-[10px] font-bold transition">Genel Bakış</button>
               <button type="button" onclick="applyTabMatrixPreset('editPerm', 'ELECTRICAL_ONLY')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 rounded-lg text-[10px] font-bold transition">Elektrik Bakım</button>
               <button type="button" onclick="applyTabMatrixPreset('editPerm', 'PACKAGING_ONLY')" class="px-2 py-1 bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-300 rounded-lg text-[10px] font-bold transition">Paketleme</button>
+              <button type="button" onclick="applyTabMatrixPreset('editPerm', 'MILL_ONLY')" class="px-2 py-1 bg-yellow-50 hover:bg-yellow-100 text-amber-900 border border-amber-300 rounded-lg text-[10px] font-bold transition">Değirmen</button>
               <button type="button" onclick="applyTabMatrixPreset('editPerm', 'UTILITY_ONLY')" class="px-2 py-1 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 rounded-lg text-[10px] font-bold transition">Yardımcı Tesisler</button>
               <button type="button" onclick="applyTabMatrixPreset('editPerm', 'PRODUCTION_ONLY')" class="px-2 py-1 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-300 rounded-lg text-[10px] font-bold transition">Üretim</button>
               <button type="button" onclick="applyTabMatrixPreset('editPerm', 'NONE')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[10px] font-bold transition">Tümünü Kapat</button>
@@ -2976,6 +3116,7 @@
             </div>
             <div class="flex flex-wrap gap-1">
               <button type="button" onclick="applyTabMatrixPreset('roleEdit', 'DASHBOARD_ONLY')" class="px-2 py-1 bg-white hover:bg-indigo-100 text-indigo-900 border border-indigo-300 rounded-lg text-[10px] font-bold">Genel Bakış</button>
+              <button type="button" onclick="applyTabMatrixPreset('roleEdit', 'MILL_ONLY')" class="px-2 py-1 bg-yellow-50 hover:bg-yellow-100 text-amber-900 border border-amber-300 rounded-lg text-[10px] font-bold">Değirmen</button>
               <button type="button" onclick="applyTabMatrixPreset('roleEdit', 'PRODUCTION_ONLY')" class="px-2 py-1 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-300 rounded-lg text-[10px] font-bold">Üretim</button>
               <button type="button" onclick="applyTabMatrixPreset('roleEdit', 'NONE')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[10px] font-bold">Tümünü Kapat</button>
               <button type="button" onclick="applyTabMatrixPreset('roleEdit', 'ALL')" class="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-[10px] font-bold">Tümünü Aç</button>
@@ -3121,12 +3262,12 @@
         <div>
           <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Aktif Firebase Sürümü</div>
           <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2" id="verModalCurrentBadge">
-            <span id="verModalVersionName">v2.1.10</span>
-            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 84</span>
+            <span id="verModalVersionName">v2.1.11</span>
+            <span id="verModalVersionCode" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-md font-semibold">Kod: 85</span>
           </div>
         </div>
         <div class="text-right text-[11px] text-emerald-700">
-          <div>Son Yayın: <span id="verModalReleaseDate" class="font-semibold">2026-12-31</span></div>
+          <div>Son Yayın: <span id="verModalReleaseDate" class="font-semibold">2027-01-01</span></div>
           <div class="text-emerald-600 font-medium flex items-center justify-end gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Anlık Dinlemede</div>
         </div>
       </div>
@@ -3135,23 +3276,23 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Kodu (Build Code) *</label>
-            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 84" min="1">
+            <input type="number" id="verFormCode" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 85" min="1">
             <span class="text-[10px] text-slate-400">Yeni sürüm için kod mevcut koddan büyük olmalıdır</span>
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Yeni Sürüm Adı (Version Name) *</label>
-            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 2.1.10">
+            <input type="text" id="verFormName" required class="w-full px-3 py-2 border rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: 2.1.11">
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Güncelleme Bildirim Başlığı *</label>
-          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v2.1.10)">
+          <input type="text" id="verFormTitle" required class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="Örn: Yeni Sürüm Yayınlandı (v2.1.11)">
         </div>
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">APK İndirme Doğrudan Linki</label>
-          <input type="url" id="verFormApkUrl" class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.10.apk">
+          <input type="url" id="verFormApkUrl" class="w-full px-3 py-2 border rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500" placeholder="https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.11.apk">
         </div>
 
         <div>
@@ -3165,9 +3306,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-2 border-t">
-          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v2.1.10 (Kod: 84) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
+          <button type="button" onclick="syncWithDeployedApk()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-xl font-bold border border-slate-300 flex items-center gap-1.5" title="Firebase'i şu an dağıtılan v2.1.11 (Kod: 85) APK ile eşitler ve güncellenen telefonlardaki popup'ı kapatır">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>Mevcut APK ile Eşitle (v2.1.10 - Kod: 84)</span>
+            <span>Mevcut APK ile Eşitle (v2.1.11 - Kod: 85)</span>
           </button>
           <div class="flex gap-2">
             <button type="button" onclick="closeModal('modalAppVersion')" class="px-4 py-2 border rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Kapat</button>
@@ -3562,6 +3703,7 @@
         <button type="button" onclick="closeModal('modalPackagingFaultForm')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="fr59EditId">
+      <input type="hidden" id="fr59DepartmentScope" value="packaging">
       <div class="space-y-3 text-xs">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -4509,8 +4651,8 @@
 
     // ================= MERKEZİ YETKİ & GÖRME/DÜZENLEME MOTORU =================
     window.LEGACY_ELECTRICAL_TABS = ["fault_reports", "work_orders", "schedule", "analytics"];
-    window.MASTER_ALL_TABS = ["dashboard", "electrical_maintenance", "production", "packaging_unit", "utility_controls", "isg", "members", "energy_management", "team"];
-    window.ALL_CONFIGURABLE_TABS = ["dashboard", "electrical_maintenance", "production", "packaging_unit", "utility_controls", "isg", "members"];
+    window.MASTER_ALL_TABS = ["dashboard", "electrical_maintenance", "production", "packaging_unit", "mill_unit", "utility_controls", "isg", "members", "energy_management", "team"];
+    window.ALL_CONFIGURABLE_TABS = ["dashboard", "electrical_maintenance", "production", "packaging_unit", "mill_unit", "utility_controls", "isg", "members"];
     window.globalTabOrder = [...window.MASTER_ALL_TABS];
     window.allIsgForms = [];
 
@@ -4527,6 +4669,8 @@
       schedule: "electrical_maintenance",
       packagingUnit: "packaging_unit",
       packaging_unit: "packaging_unit",
+      millUnit: "mill_unit",
+      mill_unit: "mill_unit",
       utilityControls: "utility_controls",
       utility_controls: "utility_controls",
       production: "production",
@@ -4544,6 +4688,7 @@
       schedule: "electricalMaintenance",
       analytics: "electricalMaintenance",
       packaging_unit: "packagingUnit",
+      mill_unit: "millUnit",
       utility_controls: "utilityControls",
       production: "production",
       isg: "isg",
@@ -4555,8 +4700,9 @@
       { suffix: "Dash", id: "dashboard", icon: "🏠", title: "Genel Bakış", hint: "Departman KPI, hızlı işlemler ve özet listeleri" },
       { suffix: "Electrical", id: "electrical_maintenance", icon: "⚡", title: "Elektrik Bakım", hint: "Arıza, İş Emirleri, Periyodik Bakım ve Analiz" },
       { suffix: "Packaging", id: "packaging_unit", icon: "📦", title: "Paketleme Birimi", hint: "Makarna hatları vardiya, gramaj ve KKN kontrolleri" },
+      { suffix: "Mill", id: "mill_unit", icon: "🌾", title: "Değirmen", hint: "Değirmen bölümü FR-59 arıza ve bakım takip kayıtları" },
       { suffix: "Utility", id: "utility_controls", icon: "🏭", title: "Yardımcı Tesisler", hint: "FR-38, FR-129, FR-37, FR-41 ve Referans Limitleri" },
-      { suffix: "Production", id: "production", icon: "⚙️", title: "Üretim", hint: "Üretim Verileri ve Bağımsız Üretim Arızaları" },
+      { suffix: "Production", id: "production", icon: "⚙️", title: "Üretim", hint: "Üretim Verileri, Üretim Arızaları ve FR-59 Arıza Tablosu" },
       { suffix: "Isg", id: "isg", icon: "🦺", title: "İSG", hint: "İş Sağlığı ve Güvenliği Kontrol Formları, Yönlendirme ve Bildirim" },
       { suffix: "Members", id: "members", icon: "👥", title: "Üyeler", hint: "Personel rehberi ve üye gizlilik / silme yönetimi" }
     ];
@@ -4565,6 +4711,7 @@
     window.ALL_FACTORY_LABEL = "Tüm Fabrika";
     window.BUILT_IN_DEPARTMENTS = [
       "Üretim & Operasyon",
+      "Değirmen",
       "Mekanik Bakım",
       "Elektrik & Otomasyon",
       "Yardımcı Tesisler Teknisyeni",
@@ -4573,6 +4720,7 @@
     ];
     window.BUILT_IN_DEPARTMENTS_SEED = [
       { id: "dept_uretim", name: "Üretim & Operasyon", description: "Üretim hatları ve vardiya operasyonları" },
+      { id: "dept_degirmen", name: "Değirmen", description: "Değirmen bölümü, vals, elek ve irmik hatları" },
       { id: "dept_mekanik", name: "Mekanik Bakım", description: "Mekanik arıza ve hat bakımı" },
       { id: "dept_elektrik", name: "Elektrik & Otomasyon", description: "Elektrik panoları, sensör ve otomasyon" },
       { id: "dept_yardimci", name: "Yardımcı Tesisler Teknisyeni", description: "Kompresör, chiller, kazan ve jeneratör" },
@@ -5010,6 +5158,9 @@
       { id: "pkg_consumables", parentTab: "packaging_unit", title: "📋 Sarf Malzeme — Ay Sonu Sayım Tablosu", hint: "Gör: Sarf Malzeme sekmesi ve stok tablosu • Düzenle: Sayım/kalem düzenleme, kaydetme ve sayan imzası" },
       { id: "pkg_control_sign", parentTab: "packaging_unit", title: "✍️ Kontrol Eden E-İmza Yetkisi (Özel)", hint: "Gör: Kontrol imzalarını görür • Düzenle: FR-59 / Periyodik / Sarf Malzeme 'Kontrol Eden' imzası atabilir" },
 
+      { id: "mill_faults_fr59", parentTab: "mill_unit", title: "🛠️ Değirmen Arıza Kayıtları (FR-59)", hint: "Gör: Değirmen arıza kayıtları tablosu • Düzenle: FR-59 kayıt ekleme, düzenleme, silme ve gideren imzası" },
+      { id: "mill_control_sign", parentTab: "mill_unit", title: "✍️ Değirmen Kontrol Eden E-İmza (Özel)", hint: "Gör: Kontrol imzalarını görür • Düzenle: Değirmen FR-59 'Kontrol Eden' imzası atabilir" },
+
       { id: "util_compressor", parentTab: "utility_controls", title: "Kompresör Kontrolü (FR-38)", hint: "Gör: FR-38 kompresör tablosu • Düzenle: Veri girişi ve buluta kayıt" },
       { id: "util_chiller", parentTab: "utility_controls", title: "Chiller Soğutma Sistemi (FR-129)", hint: "Gör: FR-129 chiller tablosu • Düzenle: Veri girişi ve buluta kayıt" },
       { id: "util_boiler", parentTab: "utility_controls", title: "Kazan & Buhar Dairesi (FR-37)", hint: "Gör: FR-37 kazan/buhar tablosu • Düzenle: Veri girişi ve buluta kayıt" },
@@ -5020,6 +5171,8 @@
 
       { id: "prod_data", parentTab: "production", title: "Üretim Verileri", hint: "Gör: Üretim verileri sekmesi • Düzenle: Üretim verisi ekleme ve düzenleme" },
       { id: "prod_faults", parentTab: "production", title: "Üretim Arızaları", hint: "Gör: Üretim arızaları ve duruş KPI raporları • Düzenle: Kayıt, çözüm ve silme" },
+      { id: "prod_faults_fr59", parentTab: "production", title: "🛠️ Üretim Arıza Tablosu (FR-59)", hint: "Gör: Üretim FR-59 arıza & bakım takip tablosu • Düzenle: FR-59 kayıt ekleme, düzenleme, silme ve gideren imzası" },
+      { id: "prod_control_sign", parentTab: "production", title: "✍️ Üretim FR-59 Kontrol Eden E-İmza (Özel)", hint: "Gör: Kontrol imzalarını görür • Düzenle: Üretim FR-59 'Kontrol Eden' imzası atabilir" },
 
       { id: "isg_forms", parentTab: "isg", title: "İSG Kontrol Formları", hint: "Gör: İSG formlarını görüntüler • Düzenle: Form doldurma, fotoğraf ekleme ve tamamlama" },
       { id: "isg_nonconformity", parentTab: "isg", title: "Uygunsuzluk Bildirimi", hint: "Gör: Uygunsuzluk bildirim evraklarını görüntüler • Düzenle: Yeni uygunsuzluk bildirimi açma ve fotoğraf ekleme" },
@@ -5166,6 +5319,8 @@
         if (!allowedSubSet.has(s.id)) return false;
         if (s.id === "util_references") return u.canEditUtilityReferences === true;
         if (s.id === "pkg_control_sign") return window.canSignPackagingControl(u);
+        if (s.id === "mill_control_sign") return window.canSignMillControl(u);
+        if (s.id === "prod_control_sign") return window.canSignProductionControl(u);
         if (s.id === "util_boiler_billing") return window.canEditBoilerEnergyBilling(u);
         if (s.id === "elec_billing") return window.canEditElectricBilling(u);
         if (s.id === "elec_schedules") return window.canUserEditTab("electrical_maintenance", u) || u.canManageSchedules === true;
@@ -5190,6 +5345,47 @@
         }
       }
       return Array.isArray(u.editableSubPages) && u.editableSubPages.includes("pkg_control_sign");
+    };
+
+    window.canSignMillControl = function(u = window.currentUser) {
+      if (!u) return false;
+      if (window.isMasterUser(u)) return true;
+      if (String(u.role || "").trim().toUpperCase() === "ADMIN") return true;
+      if (!window.getUserAllowedTabs(u).includes("mill_unit")) return false;
+      if (u.hasSubPagePermissions === true) {
+        return Array.isArray(u.editableSubPages) && u.editableSubPages.includes("mill_control_sign");
+      }
+      if (u.hasExplicitPermissions !== true) {
+        const roleDef = window.findRoleDefinition(u.role);
+        if (roleDef && Array.isArray(roleDef.editableSubPages) && roleDef.editableSubPages.includes("mill_control_sign")) {
+          return true;
+        }
+      }
+      return Array.isArray(u.editableSubPages) && u.editableSubPages.includes("mill_control_sign");
+    };
+
+    window.canSignProductionControl = function(u = window.currentUser) {
+      if (!u) return false;
+      if (window.isMasterUser(u)) return true;
+      if (String(u.role || "").trim().toUpperCase() === "ADMIN") return true;
+      if (!window.getUserAllowedTabs(u).includes("production")) return false;
+      if (u.hasSubPagePermissions === true) {
+        return Array.isArray(u.editableSubPages) && u.editableSubPages.includes("prod_control_sign");
+      }
+      if (u.hasExplicitPermissions !== true) {
+        const roleDef = window.findRoleDefinition(u.role);
+        if (roleDef && Array.isArray(roleDef.editableSubPages) && roleDef.editableSubPages.includes("prod_control_sign")) {
+          return true;
+        }
+      }
+      return Array.isArray(u.editableSubPages) && u.editableSubPages.includes("prod_control_sign");
+    };
+
+    window.canSignFr59Control = function(scope = "packaging", u = window.currentUser) {
+      const s = String(scope || "packaging").trim().toLowerCase();
+      if (s === "mill") return window.canSignMillControl(u);
+      if (s === "production") return window.canSignProductionControl(u);
+      return window.canSignPackagingControl(u);
     };
 
     // Kazan Dairesi Doğalgaz (Kargaz Ay Sonu) Fatura Sıkı Veri Giriş Yetkisi:
@@ -5402,6 +5598,8 @@
       if (subId === "elec_billing") return window.canEditElectricBilling(u);
       if (subId === "util_boiler_billing") return window.canEditBoilerEnergyBilling(u);
       if (subId === "pkg_control_sign") return window.canSignPackagingControl(u);
+      if (subId === "mill_control_sign") return window.canSignMillControl(u);
+      if (subId === "prod_control_sign") return window.canSignProductionControl(u);
       if (!window.canUserViewSubPage(subId, u)) return false;
       const def = window.SUB_PAGE_MAP[subId];
       if (!def) return false;
@@ -5821,6 +6019,7 @@
       const dashSubs = window.getSubPagesForTab("dashboard").map(s => s.id);
       const elecSubs = window.getSubPagesForTab("electrical_maintenance").map(s => s.id);
       const pkgSubs = window.getSubPagesForTab("packaging_unit").map(s => s.id);
+      const millSubs = window.getSubPagesForTab("mill_unit").map(s => s.id);
       const utilViewSubs = window.getSubPagesForTab("utility_controls").map(s => s.id);
       const utilEditSubs = utilViewSubs.filter(id => id !== "util_references");
       const prodSubs = window.getSubPagesForTab("production").map(s => s.id);
@@ -5841,6 +6040,13 @@
         eSubs = pkgSubs.filter(id => id !== "pkg_control_sign");
         const stPkg = window.permMatrixState[prefix];
         if (stPkg && stPkg.expandedTabs) stPkg.expandedTabs.add("packaging_unit");
+      } else if (preset === "MILL_ONLY") {
+        aTabs = ["dashboard", "mill_unit"];
+        eTabs = ["mill_unit"];
+        aSubs = [...dashSubs, ...millSubs];
+        eSubs = millSubs.filter(id => id !== "mill_control_sign");
+        const stMill = window.permMatrixState[prefix];
+        if (stMill && stMill.expandedTabs) stMill.expandedTabs.add("mill_unit");
       } else if (preset === "UTILITY_ONLY") {
         aTabs = ["dashboard", "utility_controls"];
         eTabs = ["utility_controls"];
@@ -5850,7 +6056,7 @@
         aTabs = ["dashboard", "production"];
         eTabs = ["production"];
         aSubs = [...dashSubs, ...prodSubs];
-        eSubs = [...prodSubs];
+        eSubs = prodSubs.filter(id => id !== "prod_control_sign");
       } else if (preset === "ALL") {
         aTabs = [...window.ALL_CONFIGURABLE_TABS];
         eTabs = [...window.ALL_CONFIGURABLE_TABS];
@@ -5989,7 +6195,7 @@
         ? window.SUB_PAGE_SCHEMA.filter(s => (roleDef.allowedTabs || []).includes(s.parentTab)).map(s => s.id)
         : (roleDef?.allowedSubPages || []);
       const editSubsFallback = (roleDef && (!roleDef.editableSubPages || roleDef.editableSubPages.length === 0) && (roleDef.editableTabs || []).length > 0)
-        ? window.SUB_PAGE_SCHEMA.filter(s => (roleDef.editableTabs || []).includes(s.parentTab) && (s.id !== "util_references" || isUtil) && (s.id !== "pkg_control_sign" || roleVal === "ADMIN")).map(s => s.id)
+        ? window.SUB_PAGE_SCHEMA.filter(s => (roleDef.editableTabs || []).includes(s.parentTab) && (s.id !== "util_references" || isUtil) && ((s.id !== "pkg_control_sign" && s.id !== "mill_control_sign" && s.id !== "prod_control_sign") || roleVal === "ADMIN")).map(s => s.id)
         : (roleDef?.editableSubPages || []);
 
       if (roleVal === "ADMIN") {
@@ -6329,6 +6535,7 @@
       setTabVisibility("nav-dashboard", window.canUserViewTab("dashboard", u));
       setTabVisibility("nav-electricalMaintenance", window.canUserViewTab("electrical_maintenance", u));
       setTabVisibility("nav-packagingUnit", window.canUserViewTab("packaging_unit", u));
+      setTabVisibility("nav-millUnit", window.canUserViewTab("mill_unit", u));
       setTabVisibility("nav-utilityControls", window.canUserViewTab("utility_controls", u));
       setTabVisibility("nav-production", window.canUserViewTab("production", u));
       setTabVisibility("nav-isg", window.canUserViewTab("isg", u));
@@ -7401,8 +7608,8 @@
           window.currentAppVersion = data;
           renderAppVersionBadge();
           const verCodeNum = Number(data.versionCode || 0);
-          const expectedApkUrl = "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.10.apk";
-          if (isMasterNow && (verCodeNum < 84 || data.apkUrl !== expectedApkUrl)) {
+          const expectedApkUrl = "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.11.apk";
+          if (isMasterNow && (verCodeNum < 85 || data.apkUrl !== expectedApkUrl)) {
             seedInitialAppVersionInFirebase();
           }
         } else if (isMasterNow) {
@@ -7688,7 +7895,7 @@
       if (window._webStartedGroups.has("packaging_faults")) return;
       window._webStartedGroups.add("packaging_faults");
       try {
-        registerWebUnsub(onSnapshot(query(collection(db, "packaging_fault_forms"), orderBy("updatedAtMillis", "desc"), limit(120)), (snapshot) => {
+        registerWebUnsub(onSnapshot(query(collection(db, "packaging_fault_forms"), orderBy("updatedAtMillis", "desc"), limit(300)), (snapshot) => {
           const list = [];
           snapshot.forEach(docSnap => list.push({ ...docSnap.data(), docId: docSnap.id, id: docSnap.id }));
           list.sort((a, b) => {
@@ -7700,7 +7907,10 @@
             return (b.updatedAtMillis || 0) - (a.updatedAtMillis || 0);
           });
           window.allPackagingFaultForms = list;
+          if (typeof window.updateMillTabBadge === "function") window.updateMillTabBadge();
           if (typeof window.renderPackagingFaultForms === "function") window.renderPackagingFaultForms();
+          if (typeof window.renderMillUnit === "function") window.renderMillUnit();
+          if (typeof window.renderProductionFr59 === "function") window.renderProductionFr59();
         }, (err) => console.warn("packaging_fault_forms listener error:", err)));
       } catch (e) {
         console.warn("Failed to listen to packaging_fault_forms:", e);
@@ -7966,6 +8176,9 @@
         if (!u || window.isMasterUser(u) || window.canUserViewTab("packagingUnit", u)) {
           ensureWebPackagingLogsListener();
         }
+        if (!u || window.isMasterUser(u) || window.canUserViewTab("millUnit", u)) {
+          ensureWebPackagingFaultsListener();
+        }
         if (!u || window.isMasterUser(u) || window.canUserViewTab("utilityControls", u)) {
           ensureWebUtilityListeners();
         }
@@ -7975,10 +8188,13 @@
       } else if (tabId === "packagingUnit") {
         ensureWebPackagingLogsListener();
         ensureWebPackagingFaultsListener();
+      } else if (tabId === "millUnit") {
+        ensureWebPackagingFaultsListener();
       } else if (tabId === "utilityControls") {
         ensureWebUtilityListeners();
       } else if (tabId === "production") {
         ensureWebProductionListeners();
+        ensureWebPackagingFaultsListener();
         ensureWebSparePartsOnce();
       } else if (tabId === "isg") {
         ensureWebIsgListeners();
@@ -7992,6 +8208,9 @@
         ensureWebElectricalListeners();
         if (!u || window.isMasterUser(u) || window.canUserViewTab("packagingUnit", u)) {
           ensureWebPackagingLogsListener();
+          ensureWebPackagingFaultsListener();
+        }
+        if (!u || window.isMasterUser(u) || window.canUserViewTab("millUnit", u) || window.canUserViewTab("production", u)) {
           ensureWebPackagingFaultsListener();
         }
         if (!u || window.isMasterUser(u) || window.canUserViewTab("utilityControls", u)) {
@@ -8072,6 +8291,7 @@
             } else {
               if (currentTabId === "electricalMaintenance") window.selectElectricalSubTab(window.selectedElectricalSubTab || "faults");
               if (currentTabId === "packagingUnit" && typeof window.renderPackagingUnit === "function") window.renderPackagingUnit();
+              if (currentTabId === "millUnit" && typeof window.renderMillUnit === "function") window.renderMillUnit();
               if (currentTabId === "utilityControls" && typeof window.renderUtilityControls === "function") window.renderUtilityControls();
               if (currentTabId === "production" && typeof window.renderProductionTab === "function") window.renderProductionTab();
               if (currentTabId === "members") renderMembers();
@@ -10279,6 +10499,7 @@
         { id: "dashboard", title: "Genel Bakış", icon: "🏠" },
         { id: "electrical_maintenance", title: "Elektrik Bakım", icon: "⚡" },
         { id: "packaging_unit", title: "Paketleme Birimi", icon: "📦" },
+        { id: "mill_unit", title: "Değirmen", icon: "🌾" },
         { id: "utility_controls", title: "Yardımcı Tesisler", icon: "🏭" },
         { id: "production", title: "Üretim", icon: "⚙️" },
         { id: "members", title: "Üyeler", icon: "👥" },
@@ -10849,7 +11070,7 @@
           : window.SUB_PAGE_SCHEMA.filter(s => aTabs.includes(s.parentTab)).map(s => s.id);
         const eSubs = (Array.isArray(roleObj.editableSubPages) && roleObj.editableSubPages.length)
           ? roleObj.editableSubPages
-          : window.SUB_PAGE_SCHEMA.filter(s => eTabs.includes(s.parentTab) && (s.id !== "util_references" || roleObj.canEditUtilityReferences === true) && (s.id !== "pkg_control_sign" || roleObj.id === "ADMIN")).map(s => s.id);
+          : window.SUB_PAGE_SCHEMA.filter(s => eTabs.includes(s.parentTab) && (s.id !== "util_references" || roleObj.canEditUtilityReferences === true) && ((s.id !== "pkg_control_sign" && s.id !== "mill_control_sign" && s.id !== "prod_control_sign") || roleObj.id === "ADMIN")).map(s => s.id);
         window.setPermMatrixStateFromLists("roleEdit", aTabs, eTabs, aSubs, eSubs);
       } else {
         window.applyTabMatrixPreset("roleEdit", "DASHBOARD_ONLY");
@@ -14767,17 +14988,24 @@
     window.printSinglePkgFr59ById = function(recId) {
       const rec = (window.allPackagingFaultForms || []).find(x => x.id === recId || x.docId === recId);
       if (!rec) { alert("FR-59 kaydı bulunamadı."); return; }
-      window.printPackagingFaultForms("", true, [rec]);
+      const sc = typeof window.normalizeFr59Scope === "function"
+        ? window.normalizeFr59Scope(rec.departmentScope, rec.id || rec.docId)
+        : "packaging";
+      window.printPackagingFaultForms("", true, [rec], sc);
     };
 
     window.emailSinglePkgFr59ById = function(recId) {
       const rec = (window.allPackagingFaultForms || []).find(x => x.id === recId || x.docId === recId);
       if (!rec) { alert("FR-59 kaydı bulunamadı."); return; }
+      const sc = typeof window.normalizeFr59Scope === "function"
+        ? window.normalizeFr59Scope(rec.departmentScope, rec.id || rec.docId)
+        : "packaging";
+      const label = sc === "mill" ? "Değirmen" : (sc === "production" ? "Üretim" : "Paketleme");
       window.emailWebPdfViaTrigger({
-        title: `Paketleme FR-59 Arıza Formu (No: ${rec.faultNo || "-"})`,
+        title: `${label} FR-59 Arıza Formu (No: ${rec.faultNo || "-"})`,
         summary: `${rec.displayDate || formatDisplayDateTr(rec.dateIso || "")} • ${rec.location || "-"}`,
         landscape: false,
-        triggerFn: () => window.printPackagingFaultForms("", true, [rec])
+        triggerFn: () => window.printPackagingFaultForms("", true, [rec], sc)
       });
     };
 
@@ -16534,17 +16762,141 @@
       lucide.createIcons();
     };
 
-    window.setPkgFr59Period = function(period) {
-      window.pkgFr59PeriodFilter = period || "ALL";
+    window.normalizeFr59Scope = function(rawScope, docId = "") {
+      const s = String(rawScope || "").trim().toLowerCase();
+      if (s === "mill" || s === "degirmen" || s === "değirmen") return "mill";
+      if (s === "production" || s === "uretim" || s === "üretim") return "production";
+      if (s === "packaging" || s === "paketleme") return "packaging";
+      const idLow = String(docId || "").trim().toLowerCase();
+      if (idLow.startsWith("mill_fr59_")) return "mill";
+      if (idLow.startsWith("prod_fr59_")) return "production";
+      return "packaging";
+    };
+
+    window.FR59_SCOPE_META = {
+      packaging: {
+        scope: "packaging",
+        label: "Paketleme",
+        formTitle: "ARIZA VE BAKIM TAKİP FORMU",
+        modalTitle: "Paketleme FR-59 Arıza ve Bakım Takip Formu",
+        subPageId: "pkg_faults_fr59",
+        docPrefix: "pkg_fr59_",
+        placeholder: "Örn: Anselmo 104, Dikey Dolum Hattı 1...",
+        quickLocations: [
+          "Anselmo 104", "101 Buhler", "102 Anselmo", "103 Fava", "104 Buhler",
+          "Dikey Dolum Hattı 1", "Dikey Dolum Hattı 2", "Dikey Dolum Hattı 3",
+          "Kartonlama & Koli Hattı 4", "5 Kg Çuval Hattı 5"
+        ],
+        ids: {
+          search: "pkgFr59SearchInput",
+          periodPrefix: "pkgFr59Period_",
+          statTotal: "pkgFr59StatTotal",
+          statToday: "pkgFr59StatToday",
+          statClean: "pkgFr59StatClean",
+          statSigned: "pkgFr59StatSigned",
+          container: "pkgFr59Container",
+          addBtn: "btnAddPackagingFr59",
+          countBadge: "pkgFr59CountBadge",
+          roBanner: null
+        }
+      },
+      mill: {
+        scope: "mill",
+        label: "Değirmen",
+        formTitle: "DEĞİRMEN ARIZA VE BAKIM TAKİP FORMU",
+        modalTitle: "Değirmen FR-59 Arıza ve Bakım Takip Formu",
+        subPageId: "mill_faults_fr59",
+        docPrefix: "mill_fr59_",
+        placeholder: "Örn: B1 Valsi, Elek 1, Sasör 1, Buğday Temizleme...",
+        quickLocations: [
+          "B1 Valsi", "B2 Valsi", "B3 Valsi", "B4 Valsi", "C1 Valsi", "C2 Valsi",
+          "Elek 1", "Elek 2", "Sasör 1", "Sasör 2", "Buğday Temizleme",
+          "Elevatör Hattı", "Hava Kilidi & Pnömatik", "İrmik Silosu"
+        ],
+        ids: {
+          search: "millFr59SearchInput",
+          periodPrefix: "millFr59Period_",
+          statTotal: "millFr59StatTotal",
+          statToday: "millFr59StatToday",
+          statClean: "millFr59StatClean",
+          statSigned: "millFr59StatSigned",
+          container: "millFr59Container",
+          addBtn: "btnAddMillFr59",
+          countBadge: null,
+          roBanner: "millReadOnlyBanner"
+        }
+      },
+      production: {
+        scope: "production",
+        label: "Üretim",
+        formTitle: "ÜRETİM ARIZA VE BAKIM TAKİP FORMU",
+        modalTitle: "Üretim FR-59 Arıza ve Bakım Takip Formu",
+        subPageId: "prod_faults_fr59",
+        docPrefix: "prod_fr59_",
+        placeholder: "Örn: 101 Buhler, 102 Anselmo, Pres Ünitesi...",
+        quickLocations: [
+          "101 Buhler", "102 Anselmo", "103 Fava", "104 Buhler", "201 Kesme", "202 Kesme",
+          "Pres Ünitesi", "Kurutma Hattı", "Soğutma & Elevatör", "Silolar & Dozajlama"
+        ],
+        ids: {
+          search: "prodFr59SearchInput",
+          periodPrefix: "prodFr59Period_",
+          statTotal: "prodFr59StatTotal",
+          statToday: "prodFr59StatToday",
+          statClean: "prodFr59StatClean",
+          statSigned: "prodFr59StatSigned",
+          container: "prodFr59Container",
+          addBtn: "btnAddProdFr59",
+          countBadge: "prodFr59CountBadge",
+          roBanner: "prodFr59ReadOnlyBanner"
+        }
+      }
+    };
+
+    window.fr59PeriodFilters = { packaging: "ALL", mill: "ALL", production: "ALL" };
+    window.lastFilteredFr59ByScope = { packaging: [], mill: [], production: [] };
+    window._fr59ActivePrintScope = "packaging";
+
+    function getFr59Meta(scope) {
+      const sc = window.normalizeFr59Scope(scope);
+      return window.FR59_SCOPE_META[sc] || window.FR59_SCOPE_META.packaging;
+    }
+
+    function getFr59RecordsForScope(scope) {
+      const sc = window.normalizeFr59Scope(scope);
+      return (window.allPackagingFaultForms || []).filter(r =>
+        window.normalizeFr59Scope(r.departmentScope, r.id || r.docId) === sc
+      );
+    }
+
+    window.updateMillTabBadge = function() {
+      const millRecords = getFr59RecordsForScope("mill");
+      const pendingControl = millRecords.filter(r => !r.checkedSignature).length;
+      const badge = document.getElementById("tabMillBadge");
+      if (badge) {
+        badge.innerText = pendingControl > 99 ? "99+" : String(pendingControl);
+        badge.classList.toggle("hidden", pendingControl <= 0);
+      }
+    };
+
+    window.setFr59Period = function(scope, period) {
+      const sc = window.normalizeFr59Scope(scope);
+      const meta = getFr59Meta(sc);
+      window.fr59PeriodFilters[sc] = period || "ALL";
+      if (sc === "packaging") window.pkgFr59PeriodFilter = window.fr59PeriodFilters[sc];
       ["ALL", "TODAY", "7D", "MONTH"].forEach(p => {
-        const btn = document.getElementById(`pkgFr59Period_${p}`);
+        const btn = document.getElementById(`${meta.ids.periodPrefix}${p}`);
         if (!btn) return;
-        const active = window.pkgFr59PeriodFilter === p;
+        const active = window.fr59PeriodFilters[sc] === p;
         btn.className = active
           ? "px-2.5 py-1.5 rounded-full font-bold bg-[#1E3A8A] text-amber-300 text-[11px] transition"
           : "px-2.5 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] transition";
       });
-      window.renderPackagingFaultForms();
+      window.renderFr59ScopeBoard(sc);
+    };
+
+    window.setPkgFr59Period = function(period) {
+      window.setFr59Period("packaging", period);
     };
 
     function isFr59CleaningApproved(val) {
@@ -16552,34 +16904,52 @@
       return norm.startsWith("yapıldı") || norm.startsWith("yapildi") || norm === "uygun" || norm === "ok" || norm === "✓";
     }
 
-    function nextPkgFr59FaultNo() {
-      const maxNo = (window.allPackagingFaultForms || []).reduce((mx, r) => {
+    function nextPkgFr59FaultNo(scope = "packaging") {
+      const scopedList = getFr59RecordsForScope(scope);
+      const maxNo = scopedList.reduce((mx, r) => {
         const n = parseInt(String(r.faultNo || "").replace(/\D/g, ""), 10) || 0;
         return Math.max(mx, n);
       }, 0);
       return String(maxNo + 1);
     }
 
-    window.renderPackagingFaultForms = function() {
-      const allForms = window.allPackagingFaultForms || [];
-      const shiftsCountEl = document.getElementById("pkgShiftsCountBadge");
-      const fr59CountEl = document.getElementById("pkgFr59CountBadge");
-      if (shiftsCountEl) shiftsCountEl.innerText = String((window.allPackagingLogs || []).length);
-      if (fr59CountEl) fr59CountEl.innerText = String(allForms.length);
+    window.renderFr59ScopeBoard = function(scope = "packaging") {
+      const sc = window.normalizeFr59Scope(scope);
+      const meta = getFr59Meta(sc);
+      const allForms = getFr59RecordsForScope(sc);
 
-      const canView = window.canUserViewSubPage("pkg_faults_fr59", window.currentUser);
-      const canEdit = window.canUserEditSubPage("pkg_faults_fr59", window.currentUser);
-      const canSignControl = window.canSignPackagingControl(window.currentUser);
-      const addBtn = document.getElementById("btnAddPackagingFr59");
+      if (sc === "packaging") {
+        const shiftsCountEl = document.getElementById("pkgShiftsCountBadge");
+        if (shiftsCountEl) shiftsCountEl.innerText = String((window.allPackagingLogs || []).length);
+      }
+      if (meta.ids.countBadge) {
+        const countEl = document.getElementById(meta.ids.countBadge);
+        if (countEl) countEl.innerText = String(allForms.length);
+      }
+      if (sc === "mill") {
+        window.updateMillTabBadge();
+      }
+
+      const canView = window.canUserViewSubPage(meta.subPageId, window.currentUser);
+      const canEdit = window.canUserEditSubPage(meta.subPageId, window.currentUser);
+      const canSignControl = window.canSignFr59Control(sc, window.currentUser);
+      const addBtn = document.getElementById(meta.ids.addBtn);
       if (addBtn) addBtn.classList.toggle("hidden", !(canView && canEdit));
+      if (meta.ids.roBanner) {
+        const roBanner = document.getElementById(meta.ids.roBanner);
+        if (roBanner) roBanner.classList.toggle("hidden", canEdit);
+      }
+
+      const container = document.getElementById(meta.ids.container);
       if (!canView) {
-        const c = document.getElementById("pkgFr59Container");
-        if (c) c.innerHTML = `<div class="col-span-full py-10 text-center bg-amber-50 rounded-2xl border border-amber-300 text-amber-900 text-xs font-semibold">🔒 Paketleme Arıza FR-59 alt sekmesi için görüntüleme yetkiniz bulunmuyor.</div>`;
+        if (container) {
+          container.innerHTML = `<div class="col-span-full py-10 text-center bg-amber-50 rounded-2xl border border-amber-300 text-amber-900 text-xs font-semibold">🔒 ${escapeHtml(meta.label)} Arıza FR-59 bölümü için görüntüleme yetkiniz bulunmuyor.</div>`;
+        }
         return;
       }
 
-      const q = (document.getElementById("pkgFr59SearchInput")?.value || "").trim().toLowerCase();
-      const period = window.pkgFr59PeriodFilter || "ALL";
+      const q = (document.getElementById(meta.ids.search)?.value || "").trim().toLowerCase();
+      const period = window.fr59PeriodFilters[sc] || "ALL";
       const todayIso = getLocalTodayIso();
       const d7 = new Date(); d7.setDate(d7.getDate() - 6);
       const sevenDaysAgoIso = `${d7.getFullYear()}-${String(d7.getMonth()+1).padStart(2,"0")}-${String(d7.getDate()).padStart(2,"0")}`;
@@ -16596,21 +16966,21 @@
         const hay = `${r.faultNo || ""} ${r.displayDate || formatDisplayDateTr(dIso)} ${r.timeRange || ""} ${r.location || ""} ${r.reason || ""} ${r.result || ""} ${r.cleaningControl || ""} ${r.resolvedBy || ""} ${r.checkedBy || ""}`.toLowerCase();
         return hay.includes(q);
       });
-      window.lastFilteredPkgFr59 = filtered;
+      window.lastFilteredFr59ByScope[sc] = filtered;
+      if (sc === "packaging") window.lastFilteredPkgFr59 = filtered;
 
-      const statTotal = document.getElementById("pkgFr59StatTotal");
-      const statToday = document.getElementById("pkgFr59StatToday");
-      const statClean = document.getElementById("pkgFr59StatClean");
-      const statSigned = document.getElementById("pkgFr59StatSigned");
+      const statTotal = document.getElementById(meta.ids.statTotal);
+      const statToday = document.getElementById(meta.ids.statToday);
+      const statClean = document.getElementById(meta.ids.statClean);
+      const statSigned = document.getElementById(meta.ids.statSigned);
       if (statTotal) statTotal.innerText = String(filtered.length);
       if (statToday) statToday.innerText = String(allForms.filter(r => r.dateIso === todayIso).length);
       if (statClean) statClean.innerText = String(filtered.filter(r => isFr59CleaningApproved(r.cleaningControl)).length);
       if (statSigned) statSigned.innerText = `${filtered.filter(r => !!r.checkedSignature).length}/${filtered.length}`;
 
-      const container = document.getElementById("pkgFr59Container");
       if (!container) return;
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="col-span-full py-12 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs">Henüz bu filtrelere uygun Paketleme Arıza &amp; Bakım Takip Formu (FR-59) kaydı bulunmuyor.</div>`;
+        container.innerHTML = `<div class="col-span-full py-12 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-xs">Henüz bu filtrelere uygun ${escapeHtml(meta.label)} Arıza &amp; Bakım Takip Formu (FR-59) kaydı bulunmuyor.</div>`;
         return;
       }
 
@@ -16636,7 +17006,7 @@
               <div class="flex flex-wrap items-center gap-1.5">
                 <button type="button" onclick="printSinglePkgFr59ById('${safeId}')" title="FR-59 Kaydını Yazdır / PDF" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg text-[11px] font-bold">🖨️ PDF</button>
                 <button type="button" onclick="emailSinglePkgFr59ById('${safeId}')" title="FR-59 PDF'ini Mail Gönder" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-lg text-[11px] font-bold">✉️ Mail</button>
-                ${canEdit ? `<button type="button" onclick="openPackagingFaultFormModal('${safeId}')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-[11px] font-bold">Düzenle</button>` : `<span class="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-semibold">🔒 Salt Okunur</span>`}
+                ${canEdit ? `<button type="button" onclick="openPackagingFaultFormModal('${safeId}', '${sc}')" class="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-[11px] font-bold">Düzenle</button>` : `<span class="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-semibold">🔒 Salt Okunur</span>`}
                 ${canEdit ? `<button type="button" onclick="deletePackagingFaultForm('${safeId}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-bold">Sil</button>` : ""}
               </div>
             </div>
@@ -16700,12 +17070,31 @@
       lucide.createIcons();
     };
 
+    window.renderPackagingFaultForms = function() {
+      window.renderFr59ScopeBoard("packaging");
+    };
+
+    window.renderMillUnit = function() {
+      window.renderFr59ScopeBoard("mill");
+    };
+
+    window.renderProductionFr59 = function() {
+      window.renderFr59ScopeBoard("production");
+    };
+
+    function getActiveModalFr59Scope() {
+      return window.normalizeFr59Scope(document.getElementById("fr59DepartmentScope")?.value || "packaging");
+    }
+
     window.quickSignFr59 = function(formId, isChecker) {
-      if (isChecker && !window.canSignPackagingControl(window.currentUser)) {
+      const rec = (window.allPackagingFaultForms || []).find(x => x.id === formId || x.docId === formId);
+      const sc = window.normalizeFr59Scope(rec?.departmentScope, formId);
+      const meta = getFr59Meta(sc);
+      if (isChecker && !window.canSignFr59Control(sc, window.currentUser)) {
         alert("⛔ Yetkisiz İşlem: 'Kontrol Eden' imzası yalnızca yetkilendirilmiş personel tarafından kendi hesabıyla atılabilir.");
         return;
       }
-      if (!isChecker && !window.canUserEditSubPage("pkg_faults_fr59", window.currentUser)) {
+      if (!isChecker && !window.canUserEditSubPage(meta.subPageId, window.currentUser)) {
         alert("⛔ Salt okunur yetki: FR-59 imza atma yetkiniz bulunmuyor.");
         return;
       }
@@ -16729,7 +17118,8 @@
     };
 
     window.renderFr59ModalSigBoxes = function() {
-      const canSignControl = window.canSignPackagingControl(window.currentUser);
+      const sc = getActiveModalFr59Scope();
+      const canSignControl = window.canSignFr59Control(sc, window.currentUser);
       const d = window.pkgFr59ModalSigDraft || {};
       const resBox = document.getElementById("fr59ResolverSigBox");
       const chkBox = document.getElementById("fr59CheckerSigBox");
@@ -16757,11 +17147,13 @@
     };
 
     window.signFr59InModal = function(isChecker) {
-      if (isChecker && !window.canSignPackagingControl(window.currentUser)) {
+      const sc = getActiveModalFr59Scope();
+      const meta = getFr59Meta(sc);
+      if (isChecker && !window.canSignFr59Control(sc, window.currentUser)) {
         alert("⛔ Kontrol Eden imzası için yetkiniz bulunmuyor.");
         return;
       }
-      if (!isChecker && !window.canUserEditSubPage("pkg_faults_fr59", window.currentUser)) {
+      if (!isChecker && !window.canUserEditSubPage(meta.subPageId, window.currentUser)) {
         alert("⛔ FR-59 düzenleme/imza yetkiniz kapalıdır.");
         return;
       }
@@ -16790,24 +17182,39 @@
     };
 
     window.clearFr59ModalSig = function(isChecker) {
+      const sc = getActiveModalFr59Scope();
+      const meta = getFr59Meta(sc);
       if (isChecker) {
-        if (!window.canSignPackagingControl(window.currentUser)) return;
+        if (!window.canSignFr59Control(sc, window.currentUser)) return;
         window.pkgFr59ModalSigDraft.checkedSignature = "";
         window.pkgFr59ModalSigDraft.checkedSignedAtMillis = 0;
       } else {
-        if (!window.canUserEditSubPage("pkg_faults_fr59", window.currentUser)) return;
+        if (!window.canUserEditSubPage(meta.subPageId, window.currentUser)) return;
         window.pkgFr59ModalSigDraft.resolvedSignature = "";
         window.pkgFr59ModalSigDraft.resolvedSignedAtMillis = 0;
       }
       window.renderFr59ModalSigBoxes();
     };
 
-    window.openPackagingFaultFormModal = function(formId = null) {
-      if (!window.canUserEditSubPage("pkg_faults_fr59", window.currentUser)) {
-        alert("⛔ Salt Okunur Yetki: FR-59 kayıt ekleme/düzenleme yetkiniz kapalıdır.");
+    window.openPackagingFaultFormModal = function(formId = null, scope = null) {
+      const existing = formId ? (window.allPackagingFaultForms || []).find(x => x.id === formId || x.docId === formId) : null;
+      const sc = existing
+        ? window.normalizeFr59Scope(existing.departmentScope, existing.id || existing.docId)
+        : window.normalizeFr59Scope(scope || "packaging");
+      const meta = getFr59Meta(sc);
+      if (!window.canUserEditSubPage(meta.subPageId, window.currentUser)) {
+        alert(`⛔ Salt Okunur Yetki: ${meta.label} FR-59 kayıt ekleme/düzenleme yetkiniz kapalıdır.`);
         return;
       }
-      const existing = formId ? (window.allPackagingFaultForms || []).find(x => x.id === formId || x.docId === formId) : null;
+      const scopeEl = document.getElementById("fr59DepartmentScope");
+      if (scopeEl) scopeEl.value = sc;
+      const locList = document.getElementById("fr59LocationOptions");
+      if (locList) {
+        locList.innerHTML = meta.quickLocations.map(l => `<option value="${escapeHtml(l)}"></option>`).join("");
+      }
+      const locInp = document.getElementById("fr59Location");
+      if (locInp) locInp.placeholder = meta.placeholder;
+
       const staffList = document.getElementById("fr59StaffOptions");
       if (staffList) {
         const names = (window.allUsers || [])
@@ -16819,7 +17226,7 @@
       }
       document.getElementById("fr59EditId").value = existing ? (existing.id || existing.docId) : "";
       document.getElementById("fr59DateIso").value = existing?.dateIso || getLocalTodayIso();
-      document.getElementById("fr59FaultNo").value = existing?.faultNo || nextPkgFr59FaultNo();
+      document.getElementById("fr59FaultNo").value = existing?.faultNo || nextPkgFr59FaultNo(sc);
       document.getElementById("fr59TimeRange").value = existing?.timeRange || "";
       document.getElementById("fr59Location").value = existing?.location || "";
       document.getElementById("fr59Reason").value = existing?.reason || "";
@@ -16838,39 +17245,44 @@
       window.renderFr59ModalSigBoxes();
       const titleEl = document.getElementById("pkgFr59ModalTitle");
       if (titleEl) {
-        titleEl.innerHTML = `<i data-lucide="clipboard-list" class="w-5 h-5 text-[#1E3A8A]"></i> <span>${existing ? "FR-59 Kaydını Düzenle" : "Yeni FR-59 Arıza ve Bakım Takip Formu"}</span>`;
+        titleEl.innerHTML = `<i data-lucide="clipboard-list" class="w-5 h-5 text-[#1E3A8A]"></i> <span>${existing ? `${escapeHtml(meta.label)} FR-59 Kaydını Düzenle` : `Yeni ${escapeHtml(meta.modalTitle)}`}</span>`;
       }
       document.getElementById("modalPackagingFaultForm").classList.remove("hidden");
       lucide.createIcons();
     };
 
     window.savePackagingFaultForm = async function() {
-      if (!window.canUserEditSubPage("pkg_faults_fr59", window.currentUser)) {
-        alert("⛔ FR-59 düzenleme yetkiniz kapalıdır.");
+      const existingId = document.getElementById("fr59EditId").value.trim();
+      const existing = existingId ? (window.allPackagingFaultForms || []).find(x => x.id === existingId || x.docId === existingId) : null;
+      const sc = existing
+        ? window.normalizeFr59Scope(existing.departmentScope, existing.id || existing.docId)
+        : getActiveModalFr59Scope();
+      const meta = getFr59Meta(sc);
+      if (!window.canUserEditSubPage(meta.subPageId, window.currentUser)) {
+        alert(`⛔ ${meta.label} FR-59 düzenleme yetkiniz kapalıdır.`);
         return;
       }
-      const existingId = document.getElementById("fr59EditId").value.trim();
       const dateIso = document.getElementById("fr59DateIso").value || getLocalTodayIso();
-      const faultNo = document.getElementById("fr59FaultNo").value.trim() || nextPkgFr59FaultNo();
+      const faultNo = document.getElementById("fr59FaultNo").value.trim() || nextPkgFr59FaultNo(sc);
       const timeRange = document.getElementById("fr59TimeRange").value.trim();
       const location = document.getElementById("fr59Location").value.trim();
       const reason = document.getElementById("fr59Reason").value.trim();
       const result = document.getElementById("fr59Result").value.trim();
       const cleaningControl = document.getElementById("fr59Cleaning").value.trim() || "Yapıldı";
       const resolvedBy = document.getElementById("fr59ResolvedBy").value.trim();
-      const canSignControl = window.canSignPackagingControl(window.currentUser);
-      const existing = existingId ? (window.allPackagingFaultForms || []).find(x => x.id === existingId || x.docId === existingId) : null;
+      const canSignControl = window.canSignFr59Control(sc, window.currentUser);
       const checkedBy = canSignControl ? document.getElementById("fr59CheckedBy").value.trim() : (existing?.checkedBy || "");
       const sig = window.pkgFr59ModalSigDraft || {};
 
       if (!location) { alert("Lütfen ARIZA / BAKIM YERİ alanını doldurun."); return; }
       if (!reason) { alert("Lütfen ARIZA NEDENİ alanını doldurun."); return; }
 
-      const docId = existingId || `pkg_fr59_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      const docId = existingId || `${meta.docPrefix}${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       const now = Date.now();
       const u = window.currentUser || {};
       const payload = {
         id: docId,
+        departmentScope: sc,
         formCode: existing?.formCode || PKG_FR59_FORM_CODE,
         dateIso,
         displayDate: formatDisplayDateTr(dateIso),
@@ -16906,8 +17318,11 @@
     };
 
     window.deletePackagingFaultForm = async function(formId) {
-      if (!window.canUserEditSubPage("pkg_faults_fr59", window.currentUser)) return;
-      if (!confirm("Bu FR-59 Arıza ve Bakım Takip Formu kaydını silmek istediğinize emin misiniz?")) return;
+      const existing = (window.allPackagingFaultForms || []).find(x => x.id === formId || x.docId === formId);
+      const sc = window.normalizeFr59Scope(existing?.departmentScope, formId);
+      const meta = getFr59Meta(sc);
+      if (!window.canUserEditSubPage(meta.subPageId, window.currentUser)) return;
+      if (!confirm(`Bu ${meta.label} FR-59 Arıza ve Bakım Takip Formu kaydını silmek istediğinize emin misiniz?`)) return;
       try {
         await deleteDoc(doc(db, "packaging_fault_forms", formId));
       } catch (err) {
@@ -16915,10 +17330,12 @@
       }
     };
 
-    window.getFr59PrintSourceList = function() {
-      return (Array.isArray(window.lastFilteredPkgFr59) && window.lastFilteredPkgFr59.length > 0)
-        ? window.lastFilteredPkgFr59
-        : (window.allPackagingFaultForms || []);
+    window.getFr59PrintSourceList = function(scope = null) {
+      const sc = window.normalizeFr59Scope(scope || window._fr59ActivePrintScope || "packaging");
+      const filtered = window.lastFilteredFr59ByScope[sc];
+      return (Array.isArray(filtered) && filtered.length > 0)
+        ? filtered
+        : getFr59RecordsForScope(sc);
     };
 
     window.filterFr59RecordsForPrint = function(list, startDateIso, allDates) {
@@ -16935,9 +17352,10 @@
     };
 
     window.updatePkgFr59PrintPreviewCount = function() {
+      const sc = window._fr59ActivePrintScope || "packaging";
       const allChk = document.getElementById("pkgFr59PrintAllDates")?.checked || false;
       const startIso = document.getElementById("pkgFr59PrintStartDate")?.value || "";
-      const matched = window.filterFr59RecordsForPrint(window.getFr59PrintSourceList(), startIso, allChk);
+      const matched = window.filterFr59RecordsForPrint(window.getFr59PrintSourceList(sc), startIso, allChk);
       const el = document.getElementById("pkgFr59PrintCountText");
       const btn = document.getElementById("btnPkgFr59ConfirmPrint");
       if (el) el.textContent = matched.length > 0
@@ -16971,11 +17389,18 @@
       window.updatePkgFr59PrintPreviewCount();
     };
 
-    window.openPackagingFr59PrintModal = function() {
-      const list = window.getFr59PrintSourceList();
+    window.openPackagingFr59PrintModal = function(scope = "packaging") {
+      const sc = window.normalizeFr59Scope(scope);
+      const meta = getFr59Meta(sc);
+      window._fr59ActivePrintScope = sc;
+      const list = window.getFr59PrintSourceList(sc);
       if (list.length === 0) {
-        alert("Yazdırılacak FR-59 kaydı bulunmuyor.");
+        alert(`Yazdırılacak ${meta.label} FR-59 kaydı bulunmuyor.`);
         return;
+      }
+      const titleEl = document.getElementById("pkgFr59PrintModalTitle");
+      if (titleEl) {
+        titleEl.innerHTML = `<i data-lucide="printer" class="w-5 h-5 text-[#1E3A8A]"></i> <span>${escapeHtml(meta.label)} FR-59 Yazdır / PDF</span>`;
       }
       const d = new Date();
       d.setDate(d.getDate() - 6);
@@ -16993,34 +17418,43 @@
     };
 
     window.executePackagingFr59Print = function() {
+      const sc = window._fr59ActivePrintScope || "packaging";
       const allChk = document.getElementById("pkgFr59PrintAllDates")?.checked || false;
       const startIso = document.getElementById("pkgFr59PrintStartDate")?.value || "";
       closeModal("modalPkgFr59Print");
-      window.printPackagingFaultForms(startIso, allChk);
+      window.printPackagingFaultForms(startIso, allChk, null, sc);
     };
 
     window.executePackagingFr59Email = async function() {
+      const sc = window._fr59ActivePrintScope || "packaging";
+      const meta = getFr59Meta(sc);
       const allChk = document.getElementById("pkgFr59PrintAllDates")?.checked || false;
       const startIso = document.getElementById("pkgFr59PrintStartDate")?.value || "";
       closeModal("modalPkgFr59Print");
       await window.emailWebPdfViaTrigger({
-        title: "Paketleme FR-59 Arıza ve Bakım Takip Formu",
+        title: `${meta.label} FR-59 Arıza ve Bakım Takip Formu`,
         summary: (!allChk && startIso) ? `${formatDisplayDateTr(startIso)} ve sonrası` : "Tüm Tarihler",
         landscape: false,
-        triggerFn: () => window.printPackagingFaultForms(startIso, allChk)
+        triggerFn: () => window.printPackagingFaultForms(startIso, allChk, null, sc)
       });
     };
 
-    window.exportPackagingFaultFormsExcel = function() {
-      window.openPackagingFr59PrintModal();
+    window.exportPackagingFaultFormsExcel = function(scope = "packaging") {
+      window.openPackagingFr59PrintModal(scope);
     };
 
-    window.printPackagingFaultForms = function(startDateIso = "", allDates = true, customRecords = null) {
+    window.printPackagingFaultForms = function(startDateIso = "", allDates = true, customRecords = null, scope = null) {
+      const inferredScope = scope
+        || (Array.isArray(customRecords) && customRecords.length > 0
+          ? window.normalizeFr59Scope(customRecords[0].departmentScope, customRecords[0].id || customRecords[0].docId)
+          : (window._fr59ActivePrintScope || "packaging"));
+      const sc = window.normalizeFr59Scope(inferredScope);
+      const meta = getFr59Meta(sc);
       const list = Array.isArray(customRecords)
         ? customRecords
-        : window.filterFr59RecordsForPrint(window.getFr59PrintSourceList(), startDateIso, allDates);
+        : window.filterFr59RecordsForPrint(window.getFr59PrintSourceList(sc), startDateIso, allDates);
       if (list.length === 0) {
-        alert("Seçilen tarih aralığında yazdırılacak FR-59 kaydı bulunmuyor.");
+        alert(`Seçilen tarih aralığında yazdırılacak ${meta.label} FR-59 kaydı bulunmuyor.`);
         return;
       }
       const blockHtml = (r) => `
@@ -17068,7 +17502,7 @@
       const rangeSubtitle = (!allDates && startDateIso)
         ? `Başlangıç Tarihi: ${formatDisplayDateTr(startDateIso)} ve sonrası • ${list.length} Kayıt`
         : `Tüm Tarihler • ${list.length} Kayıt`;
-      const fr59Html = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>FR-59 Arıza ve Bakım Takip Formu</title>
+      const fr59Html = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${escapeHtml(meta.label)} FR-59 Arıza ve Bakım Takip Formu</title>
       <style>
         @page { size: A4 portrait; margin: 8mm; }
         * { box-sizing: border-box; }
@@ -17097,7 +17531,7 @@
                 <tr>
                   <td style="width:105px;text-align:center;font-weight:900;color:#b91c1c;font-size:15px;">BERRAK</td>
                   <td style="text-align:center;">
-                    <div style="font-weight:900;font-size:15px;">ARIZA VE BAKIM TAKİP FORMU</div>
+                    <div style="font-weight:900;font-size:15px;">${escapeHtml(meta.formTitle)}</div>
                     <div style="font-size:9.5px;color:#334155;margin-top:2px;">${escapeHtml(rangeSubtitle)}</div>
                   </td>
                 </tr>
@@ -17114,7 +17548,7 @@
       </body></html>`;
       window.deliverWebPrintableHtml({
         html: fr59Html,
-        title: "FR-59 Arıza ve Bakım Takip Formu",
+        title: `${meta.label} FR-59 Arıza ve Bakım Takip Formu`,
         landscape: false
       });
     };
@@ -25659,6 +26093,7 @@
       if (resolvedTab === 'dashboard') refreshDashboard();
       if (resolvedTab === 'electricalMaintenance') window.selectElectricalSubTab(resolvedSub || window.selectedElectricalSubTab || 'faults');
       if (resolvedTab === 'packagingUnit') window.switchPackagingBranch(window.pkgActiveBranch || 'shifts');
+      if (resolvedTab === 'millUnit' && typeof window.renderMillUnit === "function") window.renderMillUnit();
       if (resolvedTab === 'utilityControls') window.renderUtilityControls();
       if (resolvedTab === 'production' && typeof window.renderProductionTab === "function") window.renderProductionTab();
       if (resolvedTab === 'isg' && typeof window.renderIsgTab === "function") window.renderIsgTab();
@@ -25726,7 +26161,7 @@
     };
 
     window.selectProductionBranch = function(branch) {
-      window.productionUiState.branch = branch === "data" ? "data" : "faults";
+      window.productionUiState.branch = (branch === "data" || branch === "fr59") ? branch : "faults";
       window.renderProductionTab();
     };
 
@@ -25739,46 +26174,69 @@
       const u = window.currentUser;
       const canData = window.canUserViewSubPage("prod_data", u);
       const canFaults = window.canUserViewSubPage("prod_faults", u);
+      const canFr59 = window.canUserViewSubPage("prod_faults_fr59", u);
       const canEditFaults = window.canUserEditSubPage("prod_faults", u);
       const canExport = window.canUserExportExcel(u);
 
       const btnData = document.getElementById("prodSubBtn_data");
       const btnFaults = document.getElementById("prodSubBtn_faults");
+      const btnFr59 = document.getElementById("prodSubBtn_fr59");
       const noNotice = document.getElementById("prodNoSubPagesNotice");
       const dataPane = document.getElementById("prodDataPane");
       const faultsPane = document.getElementById("prodFaultsPane");
+      const fr59Pane = document.getElementById("prodFr59Pane");
 
       if (btnData) btnData.classList.toggle("hidden", !canData);
       if (btnFaults) btnFaults.classList.toggle("hidden", !canFaults);
+      if (btnFr59) btnFr59.classList.toggle("hidden", !canFr59);
 
-      if (!canData && !canFaults) {
+      if (typeof window.renderProductionFr59 === "function") {
+        const prodFr59Badge = document.getElementById("prodFr59CountBadge");
+        if (prodFr59Badge && typeof window.normalizeFr59Scope === "function") {
+          const cnt = (window.allPackagingFaultForms || []).filter(r => window.normalizeFr59Scope(r.departmentScope, r.id || r.docId) === "production").length;
+          prodFr59Badge.innerText = String(cnt);
+        }
+      }
+
+      if (!canData && !canFaults && !canFr59) {
         if (noNotice) noNotice.classList.remove("hidden");
         if (dataPane) dataPane.classList.add("hidden");
         if (faultsPane) faultsPane.classList.add("hidden");
+        if (fr59Pane) fr59Pane.classList.add("hidden");
         return;
       }
       if (noNotice) noNotice.classList.add("hidden");
 
       let branch = window.productionUiState.branch;
-      if (branch === "data" && !canData) branch = "faults";
-      if (branch === "faults" && !canFaults) branch = "data";
+      if (branch === "data" && !canData) branch = canFaults ? "faults" : "fr59";
+      if (branch === "faults" && !canFaults) branch = canFr59 ? "fr59" : "data";
+      if (branch === "fr59" && !canFr59) branch = canFaults ? "faults" : "data";
       window.productionUiState.branch = branch;
 
+      const activeBtnCls = "px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1E3A8A] text-amber-300 shadow-sm flex items-center gap-1.5 transition";
+      const idleBtnCls = "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1.5 transition";
       if (btnData) {
-        btnData.className = branch === "data"
-          ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1E3A8A] text-amber-300 shadow-sm flex items-center gap-1.5 transition"
-          : "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1.5 transition";
+        btnData.className = branch === "data" ? activeBtnCls : idleBtnCls;
         if (!canData) btnData.classList.add("hidden");
       }
       if (btnFaults) {
-        btnFaults.className = branch === "faults"
-          ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1E3A8A] text-amber-300 shadow-sm flex items-center gap-1.5 transition"
-          : "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-1.5 transition";
+        btnFaults.className = branch === "faults" ? activeBtnCls : idleBtnCls;
         if (!canFaults) btnFaults.classList.add("hidden");
+      }
+      if (btnFr59) {
+        btnFr59.className = branch === "fr59" ? activeBtnCls : idleBtnCls;
+        if (!canFr59) btnFr59.classList.add("hidden");
       }
 
       if (dataPane) dataPane.classList.toggle("hidden", branch !== "data");
       if (faultsPane) faultsPane.classList.toggle("hidden", branch !== "faults");
+      if (fr59Pane) fr59Pane.classList.toggle("hidden", branch !== "fr59");
+      if (branch === "fr59") {
+        ensureWebPackagingFaultsListener();
+        if (typeof window.renderProductionFr59 === "function") window.renderProductionFr59();
+        lucide.createIcons();
+        return;
+      }
       if (branch !== "faults") {
         lucide.createIcons();
         return;
@@ -26381,17 +26839,17 @@
 
     function renderAppVersionBadge() {
       const v = window.currentAppVersion || {
-        versionName: "2.1.10",
-        versionCode: 84,
-        releaseDate: "2026-12-31",
-        title: "Tekinak CMMS v2.1.10",
+        versionName: "2.1.11",
+        versionCode: 85,
+        releaseDate: "2027-01-01",
+        title: "Tekinak CMMS v2.1.11",
         changelog: [
-          "Doğalgaz faturasında ay sonu endeks hesabı ((Son Endeks − İlk Endeks) × Düzeltme Katsayısı) eklendi ve Web/Android bulut kayıt hatası giderildi (v2.1.10 - Kod: 84)."
+          "Değirmen bölümü (FR-59 Arıza Kayıtları) ve Üretim FR-59 Arıza Tablosu hem Web hem Android'e eklendi (v2.1.11 - Kod: 85)."
         ]
       };
-      const vName = v.versionName || "2.1.10";
-      const vCode = Number(v.versionCode || 84);
-      const localApkHref = `tekinak-bakim-v2.1.10.apk?v=${vCode}`;
+      const vName = v.versionName || "2.1.11";
+      const vCode = Number(v.versionCode || 85);
+      const localApkHref = `tekinak-bakim-v2.1.11.apk?v=${vCode}`;
       const localApkFileName = `tekinak-bakim-v${vName}.apk`;
 
       const badgeText = document.getElementById("topVersionBadgeText");
@@ -26459,7 +26917,7 @@
     };
 
     window.dismissWebUpdateBanner = function() {
-      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 84);
+      const vCode = Number((window.currentAppVersion && window.currentAppVersion.versionCode) || 85);
       localStorage.setItem("tekinak_dismissed_ver_" + vCode, "1");
       const banner = document.getElementById("webAppUpdateBanner");
       if (banner) banner.classList.add("hidden");
@@ -26468,15 +26926,15 @@
     async function seedInitialAppVersionInFirebase() {
       try {
         const initialData = {
-          versionCode: 84,
-          versionName: "2.1.10",
-          releaseTag: "v2.1.10",
+          versionCode: 85,
+          versionName: "2.1.11",
+          releaseTag: "v2.1.11",
           releaseDate: new Date().toISOString().slice(0, 10),
-          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.10.apk",
+          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.11.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v2.1.10",
+          title: "Tekinak CMMS v2.1.11",
           changelog: [
-            "Doğalgaz faturasında ay sonu endeks hesabı ((Son Endeks − İlk Endeks) × Düzeltme Katsayısı) eklendi ve Web/Android bulut kayıt hatası giderildi (v2.1.10 - Kod: 84)."
+            "Değirmen bölümü (FR-59 Arıza Kayıtları) ve Üretim FR-59 Arıza Tablosu hem Web hem Android'e eklendi (v2.1.11 - Kod: 85)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -26495,11 +26953,11 @@
         alert("⛔ Yetkisiz İşlem: Mobil sürüm güncelleme yönetimi yalnızca usluozaykagan@gmail.com hesabına tanımlıdır.");
         return;
       }
-      const v = window.currentAppVersion || { versionCode: 84, versionName: "2.1.10", title: "Tekinak CMMS v2.1.10", apkUrl: "", changelog: [] };
-      document.getElementById("verFormCode").value = v.versionCode || 84;
-      document.getElementById("verFormName").value = v.versionName || "2.1.10";
-      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "2.1.10"})`;
-      document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.10.apk";
+      const v = window.currentAppVersion || { versionCode: 85, versionName: "2.1.11", title: "Tekinak CMMS v2.1.11", apkUrl: "", changelog: [] };
+      document.getElementById("verFormCode").value = v.versionCode || 85;
+      document.getElementById("verFormName").value = v.versionName || "2.1.11";
+      document.getElementById("verFormTitle").value = `Yeni Sürüm Yayınlandı (v${v.versionName || "2.1.11"})`;
+      document.getElementById("verFormApkUrl").value = v.apkUrl || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.11.apk";
       document.getElementById("verFormChangelog").value = (v.changelog && v.changelog.length) ? v.changelog.join("\n") : "Yeni bakım özellikleri ve performans iyileştirmeleri eklendi.";
       document.getElementById("modalAppVersion").classList.remove("hidden");
     };
@@ -26514,7 +26972,7 @@
       const code = parseInt(document.getElementById("verFormCode").value.trim(), 10);
       const name = document.getElementById("verFormName").value.trim();
       const title = document.getElementById("verFormTitle").value.trim();
-      const apkUrl = document.getElementById("verFormApkUrl").value.trim() || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.10.apk";
+      const apkUrl = document.getElementById("verFormApkUrl").value.trim() || "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.11.apk";
       const changelogRaw = document.getElementById("verFormChangelog").value.trim();
       const changelog = changelogRaw.split("\n").map(s => s.trim()).filter(s => s.length > 0);
 
@@ -26523,7 +26981,7 @@
         return;
       }
       if (!name) {
-        alert("Lütfen sürüm adı giriniz (örn: 2.1.10).");
+        alert("Lütfen sürüm adı giriniz (örn: 2.1.11).");
         return;
       }
       const isTrustedApkUrl = (u) => typeof u === "string" && (
@@ -26592,15 +27050,15 @@
       }
       try {
         const payload = {
-          versionCode: 84,
-          versionName: "2.1.10",
-          releaseTag: "v2.1.10",
+          versionCode: 85,
+          versionName: "2.1.11",
+          releaseTag: "v2.1.11",
           releaseDate: new Date().toISOString().slice(0, 10),
-          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.10.apk",
+          apkUrl: "https://raw.githubusercontent.com/usluozaykagan/tekinak-cmms-web/main/tekinak-bakim-v2.1.11.apk",
           fallbackUrl: "https://github.com/usluozaykagan/tekinak-cmms-web/releases/latest",
-          title: "Tekinak CMMS v2.1.10",
+          title: "Tekinak CMMS v2.1.11",
           changelog: [
-            "Doğalgaz faturasında ay sonu endeks hesabı ((Son Endeks − İlk Endeks) × Düzeltme Katsayısı) eklendi ve Web/Android bulut kayıt hatası giderildi (v2.1.10 - Kod: 84)."
+            "Değirmen bölümü (FR-59 Arıza Kayıtları) ve Üretim FR-59 Arıza Tablosu hem Web hem Android'e eklendi (v2.1.11 - Kod: 85)."
           ],
           forceUpdate: false,
           updatedAtMillis: Date.now()
@@ -26609,7 +27067,7 @@
         window.currentAppVersion = payload;
         renderAppVersionBadge();
         closeModal("modalAppVersion");
-        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v2.1.10 (Kod: 84) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
+        alert("✅ Başarılı! Firebase sürümü şu an dağıtılan v2.1.11 (Kod: 85) APK ile eşitlendi.\n\nGüncellenen telefonlardaki popup penceresi anında kalktı.");
       } catch (err) {
         alert("Eşitleme hatası: " + err.message);
       }
@@ -29565,6 +30023,7 @@
       electrical_maintenance: "Elektrik Bakım",
       production: "Üretim",
       packaging_unit: "Paketleme Birimi",
+      mill_unit: "Değirmen",
       utility_controls: "Yardımcı Tesisler",
       isg: "İSG",
       members: "Üyeler",
@@ -35004,6 +35463,10 @@
       "Elektrik Bakım": "Electrical Maintenance",
       "Paketleme & Hat Operasyonu": "Packaging & Line Operations",
       "Paketleme Birimi": "Packaging Unit",
+      "Değirmen": "Mill",
+      "Arıza Tablosu (FR-59)": "Fault Table (FR-59)",
+      "Değirmen — FR-59 Arıza ve Bakım Takip Formu": "Mill — FR-59 Fault & Maintenance Tracking Form",
+      "Üretim — FR-59 Arıza ve Bakım Takip Formu": "Production — FR-59 Fault & Maintenance Tracking Form",
       "Yardımcı Tesisler": "Utilities & Boiler Room",
       "Yardımcı İşletmeler": "Utilities & Boiler Room",
       "Yardımcı Tesisler Teknisyeni": "Utilities Technician",
